@@ -296,7 +296,7 @@ const maxPrice = Math.ceil(
                   <!-- Botão Favoritos -->
                   <button
                     type="button"
-                    class="wish-btn absolute top-3 right-3 z-10 p-2 rounded-full bg-black/30 backdrop-blur text-gray-300 hover:text-white hover:bg-black/60 transition"
+                    class="wish-btn absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 backdrop-blur text-slate-600 border border-slate-200 hover:text-[var(--commerce-accent)] hover:border-[var(--commerce-accent)] shadow-sm transition"
                     aria-label={`Salvar ${product.name}`}
                     data-wish-id={product.id}
                   >
@@ -522,15 +522,114 @@ const maxPrice = Math.ceil(
     saveWishlist,
     loadCatalogFromStorage,
   } from "../lib/storefrontStorage";
+  import { getProducts, isSupabaseConfigured } from "../lib/supabase";
   import type { Product } from "../data/products";
 
   const WHATSAPP_PHONE = "5551993257923";
+
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderProductCardHtml(product: Product): string {
+    const safeName = escapeHtml(product.name);
+    const safeCategory = escapeHtml(product.category || "Geral");
+    const safeId = escapeHtml(product.id);
+    const safeImage = escapeHtml(product.image || "/images/shop/cosmic-products.png");
+    const safeBadge = product.badge ? escapeHtml(product.badge) : "";
+    const price = Number(product.price || 0);
+    const rating = product.rating ? Number(product.rating).toFixed(1) : "4.9";
+    const reviews = product.reviews || 18;
+
+    return `
+      <article
+        class="product-card group relative bg-[var(--commerce-surface)] rounded-2xl overflow-hidden border border-[var(--commerce-border)] hover:border-[var(--commerce-accent)] transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1"
+        data-product-id="${safeId}"
+        data-product-name="${safeName.toLowerCase()}"
+        data-product-category="${safeCategory}"
+        data-product-price="${price}"
+        data-product-rating="${product.rating || 5}"
+        data-product-featured="${product.featured ? "true" : "false"}"
+      >
+        ${safeBadge ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-[var(--commerce-accent)] text-white text-[10px] font-black uppercase tracking-wider shadow">${safeBadge}</span>` : ""}
+        <button
+          type="button"
+          class="wish-btn absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 backdrop-blur text-slate-600 border border-slate-200 hover:text-[var(--commerce-accent)] hover:border-[var(--commerce-accent)] shadow-sm transition"
+          aria-label="Salvar ${safeName}"
+          data-wish-id="${safeId}"
+        >
+          <svg height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5a5.5 5.5 0 0 0 1.1-8.9Z" />
+          </svg>
+        </button>
+        <div
+          class="relative aspect-square bg-[var(--commerce-surface-raised)] overflow-hidden flex items-center justify-center p-2.5 sm:p-3 cursor-pointer"
+          data-product-link="/produto/${safeId}"
+        >
+          <img
+            src="${safeImage}"
+            alt="${safeName}"
+            loading="lazy"
+            class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+            onerror="this.src='/images/shop/cosmic-products.png'"
+          />
+        </div>
+        <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between">
+          <div>
+            <span class="hidden sm:block text-[10px] font-bold uppercase tracking-wider text-[var(--commerce-accent)] mb-1">
+              ${safeCategory}
+            </span>
+            <h3
+              class="font-semibold text-xs sm:text-sm text-[var(--commerce-foreground)] line-clamp-2 group-hover:text-[var(--commerce-accent)] transition-colors leading-snug cursor-pointer min-h-[2.2rem] sm:min-h-[2.5rem]"
+              data-product-link="/produto/${safeId}"
+              title="${safeName}"
+            >
+              ${safeName}
+            </h3>
+            <div class="flex items-center gap-1.5 mt-1.5 text-xs">
+              <span class="inline-flex items-center gap-1 font-bold text-[#d97706] text-xs">
+                <svg class="size-3 fill-[#d97706] inline" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                ${rating}
+              </span>
+              <span class="text-[var(--commerce-muted)] text-[11px]">(${reviews})</span>
+            </div>
+          </div>
+          <div class="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-[var(--commerce-border)]">
+            <div class="mb-2 sm:mb-2.5">
+              <span class="text-sm sm:text-lg font-black text-[var(--commerce-foreground)]">
+                R$ ${price.toFixed(2).replace(".", ",")}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="btn-add-cart w-full flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-2.5 rounded-xl bg-[var(--commerce-surface-raised)] hover:bg-[var(--commerce-accent)] hover:text-white border border-[var(--commerce-border)] hover:border-[var(--commerce-accent)] text-[var(--commerce-foreground)] text-xs font-bold transition shadow-xs active:scale-95 cursor-pointer"
+              data-add-cart
+              data-id="${safeId}"
+              data-name="${safeName}"
+              data-price="${price}"
+              title="Adicionar à sacola de compras"
+            >
+              <svg class="size-3.5 sm:size-4 stroke-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              <span>+ Sacola</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
 
   function initCatalog() {
     const embeddedCatalogEl = document.getElementById("embedded-catalog");
     const defaultCatalog: Product[] = JSON.parse(embeddedCatalogEl?.textContent || "[]");
     const customCatalog = loadCatalogFromStorage<Product>();
-    const catalog: Product[] = customCatalog || defaultCatalog;
+    let catalog: Product[] = customCatalog || defaultCatalog;
 
     const cart = loadCart(catalog.map((p) => p.id));
     let wishlist = loadWishlist();
@@ -1095,6 +1194,22 @@ const maxPrice = Math.ceil(
     applyFilters();
     renderCart();
     syncWishlist();
+
+    // Sincroniza catálogo vivo do Supabase (se configurado) sem travar a renderização inicial
+    if (isSupabaseConfigured && grid) {
+      getProducts()
+        .then((remoteProducts) => {
+          if (!Array.isArray(remoteProducts) || remoteProducts.length === 0) return;
+          catalog = remoteProducts;
+          grid.innerHTML = catalog.map(renderProductCardHtml).join("");
+          applyFilters(false);
+          renderCart();
+          syncWishlist();
+        })
+        .catch((err) => {
+          console.warn("[catalogo] Falha ao sincronizar produtos do Supabase:", err);
+        });
+    }
   }
 
   initCatalog();
