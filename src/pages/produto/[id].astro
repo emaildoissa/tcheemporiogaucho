@@ -39,11 +39,11 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
         <span class="text-[var(--commerce-border)]">/</span>
         <a href="/catalogo" class="hover:text-[var(--commerce-foreground)] transition">Catálogo</a>
         <span class="text-[var(--commerce-border)]">/</span>
-        <a href={`/catalogo?cat=${encodeURIComponent(product.category)}`} class="hover:text-[var(--commerce-foreground)] transition">
+        <a id="product-breadcrumb-cat" href={`/catalogo?cat=${encodeURIComponent(product.category)}`} class="hover:text-[var(--commerce-foreground)] transition">
           {product.category}
         </a>
         <span class="text-[var(--commerce-border)]">/</span>
-        <span class="text-[var(--commerce-foreground)] font-semibold truncate max-w-[200px] sm:max-w-none">{product.name}</span>
+        <span id="product-breadcrumb-name" class="text-[var(--commerce-foreground)] font-semibold truncate max-w-[200px] sm:max-w-none">{product.name}</span>
       </nav>
 
       <!-- Grid Principal do Produto: Imagem + Detalhes Técnicos e Ações -->
@@ -51,12 +51,17 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
         <!-- Coluna da Foto -->
         <div class="lg:col-span-6">
           <div class="relative aspect-square sm:aspect-[4/3] lg:aspect-square bg-[var(--commerce-surface)] border border-[var(--commerce-border)] rounded-3xl overflow-hidden p-6 sm:p-10 flex items-center justify-center shadow-xl transition-all duration-300">
-            {product.badge && (
-              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-md bg-[var(--commerce-accent)] text-white text-xs font-black uppercase tracking-wider shadow">
-                {product.badge}
-              </span>
-            )}
+            <span
+              id="product-badge"
+              class:list={[
+                "absolute top-4 left-4 z-10 px-3 py-1 rounded-md bg-[var(--commerce-accent)] text-white text-xs font-black uppercase tracking-wider shadow",
+                !product.badge && "hidden",
+              ]}
+            >
+              {product.badge || ""}
+            </span>
             <img
+              id="product-image"
               src={product.image || "/images/shop/cosmic-products.png"}
               alt={product.name}
               class="max-h-full max-w-full object-contain transition-transform duration-500 hover:scale-105"
@@ -85,13 +90,13 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
         <div class="lg:col-span-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-4 mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-accent)] bg-[var(--commerce-surface-raised)] px-3.5 py-1.5 rounded-full border border-[var(--commerce-border)]">
+              <span id="product-category-pill" class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-accent)] bg-[var(--commerce-surface-raised)] px-3.5 py-1.5 rounded-full border border-[var(--commerce-border)]">
                 {product.category}
               </span>
               <span class="text-xs text-[var(--commerce-muted)]">Cód: #{product.id}</span>
             </div>
 
-            <h1 class="text-2xl sm:text-4xl font-black text-[var(--commerce-foreground)] tracking-tight leading-tight mb-3">
+            <h1 id="product-title" class="text-2xl sm:text-4xl font-black text-[var(--commerce-foreground)] tracking-tight leading-tight mb-3">
               {product.name}
             </h1>
 
@@ -106,7 +111,7 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
             <div class="p-6 rounded-2xl bg-[var(--commerce-surface)] border border-[var(--commerce-border)] shadow-sm mb-6 transition-colors duration-300">
               <div class="text-xs text-[var(--commerce-muted)] uppercase tracking-wider mb-1 font-semibold">Valor Unitário</div>
               <div class="flex items-baseline gap-3">
-                <span class="text-3xl sm:text-4xl font-black text-[var(--commerce-foreground)]">
+                <span id="product-price" class="text-3xl sm:text-4xl font-black text-[var(--commerce-foreground)]">
                   R$ {product.price.toFixed(2).replace(".", ",")}
                 </span>
                 <span class="text-xs text-[var(--commerce-muted)]">à vista ou via PIX</span>
@@ -116,7 +121,7 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
             <!-- Descrição Completa -->
             <div class="space-y-3 mb-8">
               <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-foreground)]">Sobre este Produto</h2>
-              <div class="p-5 rounded-2xl bg-[var(--commerce-surface-raised)] border border-[var(--commerce-border)] text-sm sm:text-base text-[var(--commerce-foreground)] leading-relaxed whitespace-pre-line">
+              <div id="product-description" class="p-5 rounded-2xl bg-[var(--commerce-surface-raised)] border border-[var(--commerce-border)] text-sm sm:text-base text-[var(--commerce-foreground)] leading-relaxed whitespace-pre-line">
                 {product.description}
               </div>
             </div>
@@ -264,6 +269,7 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
 
 <script>
   import { loadCart, saveCart, loadCatalogFromStorage } from "../../lib/storefrontStorage";
+  import { isSupabaseConfigured, supabase, toProduct } from "../../lib/supabase";
   import type { Product } from "../../data/products";
 
   const WHATSAPP_PHONE = "5551993257923";
@@ -435,6 +441,77 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
     });
 
     renderCart();
+
+    // Sincroniza o produto atual ao vivo com o Supabase (preço, nome, descrição, foto, selo)
+    const currentId = addBtn?.getAttribute("data-id") || singleWaBtn?.getAttribute("data-id");
+    if (isSupabaseConfigured && supabase && currentId) {
+      supabase
+        .from("products")
+        .select("*")
+        .eq("id", currentId)
+        .maybeSingle()
+        .then(({ data, error }) => {
+          if (error || !data) return;
+          const live = toProduct(data);
+
+          document.title = `${live.name} — Tchê Empório Gaúcho`;
+
+          const titleEl = document.getElementById("product-title");
+          if (titleEl) titleEl.textContent = live.name;
+
+          const crumbName = document.getElementById("product-breadcrumb-name");
+          if (crumbName) crumbName.textContent = live.name;
+
+          const crumbCat = document.getElementById("product-breadcrumb-cat") as HTMLAnchorElement | null;
+          if (crumbCat) {
+            crumbCat.textContent = live.category;
+            crumbCat.href = `/catalogo?cat=${encodeURIComponent(live.category)}`;
+          }
+
+          const catPill = document.getElementById("product-category-pill");
+          if (catPill) catPill.textContent = live.category;
+
+          const priceEl = document.getElementById("product-price");
+          if (priceEl) priceEl.textContent = formatBRL(live.price);
+
+          const descEl = document.getElementById("product-description");
+          if (descEl) descEl.textContent = live.description;
+
+          const imgEl = document.getElementById("product-image") as HTMLImageElement | null;
+          if (imgEl && live.image) {
+            imgEl.src = live.image;
+            imgEl.alt = live.name;
+          }
+
+          const badgeEl = document.getElementById("product-badge");
+          if (badgeEl) {
+            if (live.badge) {
+              badgeEl.textContent = live.badge;
+              badgeEl.classList.remove("hidden");
+            } else {
+              badgeEl.classList.add("hidden");
+            }
+          }
+
+          if (singleWaBtn) {
+            singleWaBtn.setAttribute("data-name", live.name);
+            singleWaBtn.setAttribute("data-price", String(live.price));
+          }
+          if (addBtn) {
+            addBtn.setAttribute("data-name", live.name);
+            addBtn.setAttribute("data-price", String(live.price));
+          }
+
+          const idx = catalog.findIndex((p) => p.id === live.id);
+          if (idx >= 0) {
+            catalog[idx] = live;
+            renderCart();
+          }
+        })
+        .catch(() => {
+          // Mantém os dados estáticos se houver falha de rede
+        });
+    }
   }
 
   initProductPage();
