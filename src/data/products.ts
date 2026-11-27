@@ -22,7 +22,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 27,
     "image": "/uploads/2025/07/amendoim-cru-500g.png",
-    "description": "Feito com grãos selecionados, o amendoim cru Amebom é para aqueles que gostam de torrar o próprio amendoim em casa e sentir o maravilhoso cheirinho de amendoim assado que exala do forno e se espalh...",
+    "description": "Feito com grãos selecionados, o amendoim cru Amebom é para aqueles que gostam de torrar o próprio amendoim em casa e sentir o maravilhoso cheirinho de amendoim assado que exala do forno e se espalha pela casa! O que dizer ainda do \"ritual\" de se tirar a pele do amendoim, ainda quentinho, enquanto aprecia esse delicioso aperitivo? O amendoim cru ainda pode ser usado no preparo de sobremesas, como o pé-de-moleque. Com ou sem pele, vai do gosto de cada um!",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -35,7 +35,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 37,
     "image": "/uploads/2025/06/farinha-de-amendoim-integral.png",
-    "description": "A farinha de amendoim Amebom é feita a partir de grãos selecionados, que são torrados e moídos até uma textura levemente granulada. É ideal para confecção de paçoquinha, bolos, tortas, biscoitos e ...",
+    "description": "A farinha de amendoim Amebom é feita a partir de grãos selecionados, que são torrados e moídos até uma textura levemente granulada. É ideal para confecção de paçoquinha, bolos, tortas, biscoitos e diversas sobremesas. Muito bom também na banana amassada, por cima do açaí, ou enriquecendo a sua granola preferida. Juntamente com outras farinhas, é também ingrediente alternativo para confecção de pães e bolos sem glúten.",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -48,7 +48,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 80,
     "image": "/uploads/2025/06/amendoim-torrado-500g.png",
-    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e sem adição de sal. É uma rica fonte de energia e proteínas, podendo ser consumido como ...",
+    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e sem adição de sal. É uma rica fonte de energia e proteínas, podendo ser consumido como petisco ou um nutritivo lanche. É também ingrediente para saborosos pratos salgados orientais, ou ainda na confecção de deliciosas sobremesas, tais como: pé-de-moleque, pé-de-moça, pavê, bolos, tortas e biscoitos.",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -61,7 +61,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 74,
     "image": "/uploads/2025/07/amendoim-salgado-500g.png",
-    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e salgado na medida certa. É uma rica fonte de energia e proteínas, perfeito como um nutr...",
+    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e salgado na medida certa. É uma rica fonte de energia e proteínas, perfeito como um nutritivo lanche. É também ingrediente para saborosos pratos salgados orientais. Como petisco não pode faltar no seu churrasco, sendo o par ideal de uma cerveja bem gelada!",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -74,7 +74,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 93,
     "image": "/uploads/2025/07/amendoim-doce-500g.png",
-    "description": "O amendoim doce da Amebom é provavelmente o mais gostoso do mercado! Sua receita garante uma combinação perfeita entre doçura e crocância. Sua casca é fininha, sem aqueles aglomerados de amendoim c...",
+    "description": "O amendoim doce da Amebom é provavelmente o mais gostoso do mercado! Sua receita garante uma combinação perfeita entre doçura e crocância. Sua casca é fininha, sem aqueles aglomerados de amendoim cheios de açúcar, garantindo um petisco sempre soltinho e crocante! Além disso, é uma rica fonte de energia e proteínas, perfeito como um lanche da tarde, ou acompanhando um divertido filme na televisão. Conhecido no sul do país como \"cri-cri\", é uma das estrelas das festas juninas!",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -87,7 +87,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 36,
     "image": "/uploads/2025/07/amendoim-torrado-120g.png",
-    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e sem adição de sal. É uma rica fonte de energia e proteínas, podendo ser consumido como ...",
+    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e sem adição de sal. É uma rica fonte de energia e proteínas, podendo ser consumido como petisco ou um nutritivo lanche. É também ingrediente para saborosos pratos salgados orientais, ou ainda na confecção de deliciosas sobremesas, tais como: pé-de-moleque, pé-de-moça, pavê, bolos, tortas e biscoitos.",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -100,7 +100,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 63,
     "image": "/uploads/2025/06/amendoim-salgado-120g.png",
-    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e salgado na medida certa. É uma rica fonte de energia e proteínas, perfeito como um nutr...",
+    "description": "Sempre fresquinho e crocante, o amendoim torrado da Amebom é feito a partir de grãos selecionados, sem pele e salgado na medida certa. É uma rica fonte de energia e proteínas, perfeito como um nutritivo lanche. É também ingrediente para saborosos pratos salgados orientais. Como petisco não pode faltar no seu churrasco, sendo o par ideal de uma cerveja bem gelada!",
     "badge": null,
     "featured": false
   },
@@ -113,7 +113,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 30,
     "image": "/uploads/2025/07/amendoim-doce-120g.png",
-    "description": "O amendoim doce da Amebom é provavelmente o mais gostoso do mercado! Sua receita garante uma combinação perfeita entre doçura e crocância. Sua casca é fininha, sem aqueles aglomerados de amendoim c...",
+    "description": "O amendoim doce da Amebom é provavelmente o mais gostoso do mercado! Sua receita garante uma combinação perfeita entre doçura e crocância. Sua casca é fininha, sem aqueles aglomerados de amendoim cheios de açúcar, garantindo um petisco sempre soltinho e crocante! Além disso, é uma rica fonte de energia e proteínas, perfeito como um lanche da tarde, ou acompanhando um divertido filme na televisão. Conhecido no sul do país como \"cri-cri\", é uma das estrelas das festas juninas!",
     "badge": null,
     "featured": false
   },
@@ -126,7 +126,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 21,
     "image": "/uploads/2025/06/pasta-de-amendoim-integral-cremosa-500g.png",
-    "description": "A pasta de amendoim Cremosa Amebom é uma excelente fonte de energia e proteínas. Cremosa, é excelente como recheios e coberturas de bolos, pizzas doces e com banana amassada e granola. Experimente ...",
+    "description": "A pasta de amendoim Cremosa Amebom é uma excelente fonte de energia e proteínas. Cremosa, é excelente como recheios e coberturas de bolos, pizzas doces e com banana amassada e granola. Experimente ainda no pão juntamente com manteiga e mel e leve ao forno! Uma delícia!",
     "badge": null,
     "featured": false
   },
@@ -139,7 +139,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 24,
     "image": "/uploads/2025/06/Pasta-de-amendoim-Crunchy-500g.png",
-    "description": "A pasta de amendoim \\\"Crunchy\\\" da Amebom possui pedacinhos crocantes de amendoim e é uma excelente fonte de energia e proteínas. Cremosa, é excelente como recheios e coberturas de bolos, pizzas do...",
+    "description": "A pasta de amendoim \"Crunchy\" da Amebom possui pedacinhos crocantes de amendoim e é uma excelente fonte de energia e proteínas. Cremosa, é excelente como recheios e coberturas de bolos, pizzas doces e com banana amassada e granola. Experimente ainda no pão juntamente com manteiga e mel e leve ao forno! Uma delícia!",
     "badge": null,
     "featured": false
   },
@@ -152,7 +152,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 72,
     "image": "/uploads/2025/06/pasta-de-amendoim-integral-com-cacau-500g.png",
-    "description": "A pasta de amendoim com cacau Amebom é uma excelente fonte de energia e proteínas. Cremosa, é excelente como recheios e coberturas de bolos, pizzas doces e com banana amassada e granola. Experiment...",
+    "description": "A pasta de amendoim com cacau Amebom é uma excelente fonte de energia e proteínas. Cremosa, é excelente como recheios e coberturas de bolos, pizzas doces e com banana amassada e granola. Experimente ainda no pão juntamente com manteiga e mel e leve ao forno! Uma delícia!",
     "badge": null,
     "featured": false
   },
@@ -191,7 +191,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 31,
     "image": "/uploads/2025/06/figada.brehm_.png",
-    "description": "Esta figada cremosa, ou chimia de figo, é uma das preferidas pelos consumidores. Sua textura meio \\\"puxenta\\\" e suas sementinhas são um toque especial a este doce tão saboroso! Vai bem com tudo: pã...",
+    "description": "Esta figada cremosa, ou chimia de figo, é uma das preferidas pelos consumidores. Sua textura meio \"puxenta\" e suas sementinhas são um toque especial a este doce tão saboroso! Vai bem com tudo: pães, bolos, queijos, recheio de tortas, sorvetes... experimente também com nata!",
     "badge": "Receita Tradicional",
     "featured": true
   },
@@ -204,7 +204,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 46,
     "image": "/uploads/2025/06/geleia.de_.figo_.e.nozes_.brehm_.png",
-    "description": "Esta figada cremosa, ou chimia de figo, é uma das preferidas pelos consumidores. Sua textura meio \\\"puxenta\\\" e a adição de nozes são um toque especial a este doce tão saboroso! Vai bem com tudo: p...",
+    "description": "Esta figada cremosa, ou chimia de figo, é uma das preferidas pelos consumidores. Sua textura meio \"puxenta\" e a adição de nozes são um toque especial a este doce tão saboroso! Vai bem com tudo: pães, bolos, queijos, recheio de tortas, sorvetes... experimente também com nata!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -217,7 +217,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 80,
     "image": "/uploads/2025/08/Doce-de-Banana-Brehm-300g.png",
-    "description": "Este doce, ou chimia de banana, é mais um produto da Brehm para tornar seu café da manhã e da tarde ainda mais saboroso! Experimente com pães, biscoitos, bolos e queijos.\\r\\n\\r\\n",
+    "description": "Este doce, ou chimia de banana, é mais um produto da Brehm para tornar seu café da manhã e da tarde ainda mais saboroso! Experimente com pães, biscoitos, bolos e queijos.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -230,7 +230,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 73,
     "image": "/uploads/2025/06/geleia.de_.uva_.brehm_.png",
-    "description": "Uma das geléias mais tradicionais e também uma das preferidas entre os consumidores, a geléia de uva Brehm combina sabor, doçura e a acidez da fruta. Combina com pães, bolos, biscoitos, iogurtes na...",
+    "description": "Uma das geléias mais tradicionais e também uma das preferidas entre os consumidores, a geléia de uva Brehm combina sabor, doçura e a acidez da fruta. Combina com pães, bolos, biscoitos, iogurtes naturais e queijos.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -243,7 +243,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 67,
     "image": "/uploads/2025/06/geleia.de_.amora_.brehm_.png",
-    "description": "Elaborada com amoras negras silvestres (aquelas que dão em arbustos, não em árvore), frutos esses ricos em antioxidantes e baixa frutose. Deliciosa no pão, combinada com nata, ou um queijo cremoso,...",
+    "description": "Elaborada com amoras negras silvestres (aquelas que dão em arbustos, não em árvore), frutos esses ricos em antioxidantes e baixa frutose. Deliciosa no pão, combinada com nata, ou um queijo cremoso, também pode ser adicionada a iogurtes integrais, ou como cobertura de cheesecakes, recheio de tortas. Experimente também com carnes de caça como a de javali!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -256,7 +256,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 26,
     "image": "/uploads/2025/06/geleia.de_.pessego.brehm_.png",
-    "description": "A geléia de pêssego é muito tradicional, porém nunca sai de moda. Saborosa, de textura muito agradável, combina perfeitamente com pães, biscoitos, ou um bolo de milho quentinho!\\r\\n\\r\\n",
+    "description": "A geléia de pêssego é muito tradicional, porém nunca sai de moda. Saborosa, de textura muito agradável, combina perfeitamente com pães, biscoitos, ou um bolo de milho quentinho!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -282,7 +282,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 18,
     "image": "/uploads/2025/06/geleia.de_.morango.brehm_.png",
-    "description": "A geléia de morango é a queridinha das geléias, aliando sabor e doçura, com um toque de acidez do morango. Excelente no pão, sozinha ou com nata, decorando tortas e bolos, misturada a iogurtes natu...",
+    "description": "A geléia de morango é a queridinha das geléias, aliando sabor e doçura, com um toque de acidez do morango. Excelente no pão, sozinha ou com nata, decorando tortas e bolos, misturada a iogurtes naturais... essa geléia não pode faltar na sua casa!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -308,7 +308,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 83,
     "image": "/uploads/2025/06/geleia.de_.abacaxi.brehm_.png",
-    "description": "Saborosa geléia feita com frutas selecionadas, muito versátil, acompanhando tanto produtos de panificação, como carnes de frango, porco e peixe, além de culinária oriental, recheio de tortas e dive...",
+    "description": "Saborosa geléia feita com frutas selecionadas, muito versátil, acompanhando tanto produtos de panificação, como carnes de frango, porco e peixe, além de culinária oriental, recheio de tortas e diversos queijos.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -321,7 +321,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 20,
     "image": "/uploads/2025/06/geleia.de_.abacaxi.e.gengibre.brehm_.png",
-    "description": "Para aqueles fãs de gengibre, esta é, sem dúvidas, uma ótima combinação de geléia. Versátil, além de pães,  acompanha diversos pratos, como saladas, queijos frescos, culinária oriental, frango, por...",
+    "description": "Para aqueles fãs de gengibre, esta é, sem dúvidas, uma ótima combinação de geléia. Versátil, além de pães, acompanha diversos pratos, como saladas, queijos frescos, culinária oriental, frango, porco e peixes assados.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -334,7 +334,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 26,
     "image": "/uploads/2025/06/geleia.de_.abacaxi.com_.hortela.brehm_.png",
-    "description": "Esta geléia combina um toque de acidez do abacaxi com o frescor do hortelã. Além do uso com pães, biscoitos e bolos, experimente também com queijos, ou com uma deliciosa carne de cordeiro assada!\\r...",
+    "description": "Esta geléia combina um toque de acidez do abacaxi com o frescor do hortelã. Além do uso com pães, biscoitos e bolos, experimente também com queijos, ou com uma deliciosa carne de cordeiro assada!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -347,7 +347,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 85,
     "image": "/uploads/2025/06/geleia.de_.laranja.brehm_.png",
-    "description": "A geléia de laranja é bastante tradicional, possuindo um equilíbrio entre doçura, acidez e um leve toque característico de amargor, tornando-a uma geléia em nada enjoativa e que combina não apenas ...",
+    "description": "A geléia de laranja é bastante tradicional, possuindo um equilíbrio entre doçura, acidez e um leve toque característico de amargor, tornando-a uma geléia em nada enjoativa e que combina não apenas com pães, bolos e biscoitos, mas também com pratos de culinária oriental, frango, porco, peixes e queijos!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -360,7 +360,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 52,
     "image": "/uploads/2025/06/geleia.de_.frutas.vermelhas.com_.pedacos.de_.frutas.brehm_.png",
-    "description": "A geléia de frutas vermelhas da Brehm é diferenciada; nesta receita temos: morango, amora, jabuticaba, cereja e mirtilo. A geléia é com pedaços de frutas, deixando-a ainda mais saborosa! Deliciosa ...",
+    "description": "A geléia de frutas vermelhas da Brehm é diferenciada; nesta receita temos: morango, amora, jabuticaba, cereja e mirtilo. A geléia é com pedaços de frutas, deixando-a ainda mais saborosa! Deliciosa no pão, combinada com nata, ou um queijo cremoso, também pode ser adicionada a iogurtes integrais, ou como cobertura de cheesecakes, recheio de tortas. Experimente também com carnes de caça como a de javali!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -373,7 +373,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 50,
     "image": "/uploads/2025/06/geleia.de_.maca_.brehm_.png",
-    "description": "A geléia de maçã possui um sabor mais delicado e é por isso que ela combina tão bem com diversos alimentos, pois não se sobrepõe ao sabor deles; ou seja, ela é um coadjuvante que contribui no todo....",
+    "description": "A geléia de maçã possui um sabor mais delicado e é por isso que ela combina tão bem com diversos alimentos, pois não se sobrepõe ao sabor deles; ou seja, ela é um coadjuvante que contribui no todo. É ótima recheando bolos e tortas, acompanhando carne porco e queijos.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -386,7 +386,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 85,
     "image": "/uploads/2025/06/geleia.de_.pera_.brehm_.png",
-    "description": "A geléia de Pêra possui um sabor mais delicado, lembrando maçã. Faça seu café da manhã ou da tarde mais saboroso passando no pão, bolo ou biscoitos. pode ainda ser servida com iogurte natural e tam...",
+    "description": "A geléia de Pêra possui um sabor mais delicado, lembrando maçã. Faça seu café da manhã ou da tarde mais saboroso passando no pão, bolo ou biscoitos. pode ainda ser servida com iogurte natural e também acompanhando carne de frango.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -412,7 +412,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 74,
     "image": "/uploads/2025/06/geleia.de_.damasco.brehm_.png",
-    "description": "A geléia de Damasco Brehm possui um perfeito equilíbrio entre doçura e acidez. O damasco é um tipo de pêssego, porém sua geléia é mais consistente. Além de deliciosa no pão, ou em bolos, é uma comb...",
+    "description": "A geléia de Damasco Brehm possui um perfeito equilíbrio entre doçura e acidez. O damasco é um tipo de pêssego, porém sua geléia é mais consistente. Além de deliciosa no pão, ou em bolos, é uma combinação perfeita com queijos cremosos, especialmente o brie .",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -425,7 +425,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 88,
     "image": "/uploads/2025/06/geleia.de_.mirtilo.brehm_.png",
-    "description": "Mirtilo, a famosa blueberry, é uma \\\"super fruta\\\", deliciosa, riquíssima em antioxidantes. Além de pães, bolos e biscoitos, é excelente para rechear tortas, cobrir cheesecakes, colocar em iogurtes...",
+    "description": "Mirtilo, a famosa blueberry , é uma \"super fruta\", deliciosa, riquíssima em antioxidantes. Além de pães, bolos e biscoitos, é excelente para rechear tortas, cobrir cheesecakes , colocar em iogurtes naturais, queijos, sorvetes e saladas de frutas.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -438,7 +438,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 51,
     "image": "/uploads/2025/07/AMBROSIA-2.png",
-    "description": "A ambrosia é um doce originário da Península ibérica, feito de leite, ovos e açúcar. É um dos doces mais típicos da culinária do Rio Grande do Sul, mas também é popular no interior do Brasil, onde ...",
+    "description": "A ambrosia é um doce originário da Península ibérica, feito de leite, ovos e açúcar. É um dos doces mais típicos da culinária do Rio Grande do Sul, mas também é popular no interior do Brasil, onde é conhecido como \"doce de ovos\", ou \"doce de leite de bolinhas\", devido à forma que este possui quando pronto para consumo.\n\nPossui um sabor adocicado e cremoso, com um toque de canela. Sua textura é talhada, devido ao processo de cozimento em leite e adição de um componente ácido, no caso suco de limão, que acaba também equilibrando sua doçura.",
     "badge": "Receita Tradicional",
     "featured": true
   },
@@ -451,7 +451,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 31,
     "image": "/uploads/2025/07/DOCE-ANJO-2.png",
-    "description": "Papo de anjo é uma sobremesa tradicional portuguesa feita a partir de gemas de ovos batidas, cozidas e depois fervidas em calda de açúcar. Tal como os fios de ovos, pensa-se que o papo de anjo tenh...",
+    "description": "Papo de anjo é uma sobremesa tradicional portuguesa feita a partir de gemas de ovos batidas, cozidas e depois fervidas em calda de açúcar. Tal como os fios de ovos, pensa-se que o papo de anjo tenha sido criado por freiras portuguesas por volta dos séculos XIV ou XV.\n\nPossui um sabor doce e delicado, caracterizado pela presença marcante das gemas de ovos e pela calda açucarada que o envolve. Sua textura é macia e úmida.",
     "badge": "Receita Tradicional",
     "featured": true
   },
@@ -464,7 +464,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 77,
     "image": "/uploads/2025/06/chardonnay.png",
-    "description": "Vinho de coloração amarela palha límpido. Ao nariz apresenta aroma marcante, onde ressalta frutas como abacaxi e pêssego, além de compota. Em boca é fresco, equilibrado e com bom volume de boca, on...",
+    "description": "Vinho de coloração amarela palha límpido. Ao nariz apresenta aroma marcante, onde ressalta frutas como abacaxi e pêssego, além de compota. Em boca é fresco, equilibrado e com bom volume de boca, onde o carvalho francês entrega um amanteigado e um toque de baunilha. Acompanha bem carnes brancas, massas com molhos leves, entradas e frutos do mar.\n\nSuas 3 safras anteriores são Medalha de Ouro na Seleção dos Melhores Vinhos, realizado pela AVIGA (Associação do Vinicultores de Garibaldi).",
     "badge": "Reserva Especial",
     "featured": true
   },
@@ -477,7 +477,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 91,
     "image": "/uploads/2025/06/malbec.png",
-    "description": "Vinho de cor violeta intensa, com reflexos roxos. Ao nariz é tipicamente frutado, lembrando ameixa preta maduras, além de especiarias. Em boca possui corpo médio, com taninos presentes. A passagem ...",
+    "description": "Vinho de cor violeta intensa, com reflexos roxos. Ao nariz é tipicamente frutado, lembrando ameixa preta maduras, além de especiarias. Em boca possui corpo médio, com taninos presentes. A passagem por carvalho lhe confere complexidade ao paladar, com notas de especiarias, baunilha e madeira. Acompanha carnes assadas e grelhadas, massas com molhos densos, queijos amarelos, fiambres e embutidos defumados.",
     "badge": "Reserva Especial",
     "featured": true
   },
@@ -490,7 +490,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 22,
     "image": "/uploads/2025/06/pinot-noir-1.png",
-    "description": "Elaborado com uvas provenientes de Encruzilhada do Sul (região da Serra do Sudeste - RS), este vinho apresenta uma leve coloração rubi. Em boca tem corpo médio, com taninos sedosos, bastante agradá...",
+    "description": "Elaborado com uvas provenientes de Encruzilhada do Sul (região da Serra do Sudeste - RS), este vinho apresenta uma leve coloração rubi. Em boca tem corpo médio, com taninos sedosos, bastante agradável ao paladar. Ao paladar lembra frutas vermelhas como morangos maduros, além de um toque de caramelo. Trata-se de um vinho versátil, que harmoniza perfeitamente com salmão, ensopados, massa com molho de tomate, sopa de capeletti , carnes magras grelhadas e moqueca de peixe.",
     "badge": "Reserva Especial",
     "featured": true
   },
@@ -503,7 +503,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 59,
     "image": "/uploads/2025/06/tanat.png",
-    "description": "Vinho de coloração rubi intensa, com reflexos violáceos. Possui aromas a chocolate, frutas maduras (como ameixa e amoras), frutas secas e especiarias. Ao paladar se mostra equilibrado, com muito co...",
+    "description": "Vinho de coloração rubi intensa, com reflexos violáceos. Possui aromas a chocolate, frutas maduras (como ameixa e amoras), frutas secas e especiarias. Ao paladar se mostra equilibrado, com muito corpo e boa permanência em boca, com retrogosto que lembra notas de chocolate. Acompanha bem carnes vermelhas, massas com molhos bem condimentados e queijos maturados.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -516,7 +516,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 60,
     "image": "/uploads/2025/06/cabernet-franc.png",
-    "description": "A Cabernet Franc é uma uva precoce, que costuma gerar vinhos de menos acidez e taninos, com aroma bastante exuberante. Elaborado com uvas provenientes de Pinheiro Machado, na Serra do Sudeste - RS....",
+    "description": "A Cabernet Franc é uma uva precoce, que costuma gerar vinhos de menos acidez e taninos, com aroma bastante exuberante. Elaborado com uvas provenientes de Pinheiro Machado, na Serra do Sudeste - RS. Este vinho apresenta uma intensa cor rubi, com reflexos violáceos. Ao nariz, notas frutadas a cereja e ameixa, com toque de chocolate e especiarias como pimenta negra. Em boca está maduro, tem corpo médio e aveludado, lembrando fruta madura e algo de caramelo. Harmoniza perfeitamente com carne de porco, carneiro, cabrito e ensopados com molhos a base de tomate e pimentão.\n\nMedalha de Ouro pela 18ª Seleção dos Melhores Vinhos, Espumantes e Sucos de Garibaldi-RS",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -529,7 +529,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 24,
     "image": "/uploads/2025/06/alicante.png",
-    "description": "Vinho Santa Bárbara Alicante Bouschet 750ml\\r\\nEste Alicante Bouschet, da histórica safra de 2018, reúne todas as características de um vinho de excelência. Visualmente, uma coloração especialmente...",
+    "description": "Vinho Santa Bárbara Alicante Bouschet 750ml\n\nEste Alicante Bouschet, da histórica safra de 2018, reúne todas as características de um vinho de excelência. Visualmente, uma coloração especialmente tintória, com traços violáceos profundos. seus aromas remetem a frutas negras (ameixa, mirtilo, amora), terroso, defumado e chocolate escuro. Ao paladar tem tanino fino, é fresco, encorpado e com bom retrogosto. Harmoniza carnes de caça e cordeiro, cortes bovinos gordos e comida regional brasileira (rabada, mocotó, vaca atolada).\n\nPremiado com OURO, ainda em tanque, pela AVIGA na 17ª Seleção dos Melhores Vinhos, Espumantes e Sucos de Garibaldi-RS.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -542,7 +542,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 58,
     "image": "/uploads/2025/06/merlot-tannat.png",
-    "description": "Este vinho é um corte de 50% Tannat e 50% Merlot, e apresenta uma coloração púrpura intensa, com aromas de frutas maduras (ameixa, cereja e amora), além de notas de tostados e amêndoas. Ao paladar ...",
+    "description": "Este vinho é um corte de 50% Tannat e 50% Merlot, e apresenta uma coloração púrpura intensa, com aromas de frutas maduras (ameixa, cereja e amora), além de notas de tostados e amêndoas. Ao paladar é agradável, mostrando taninos maduros e macios, num final com bia persistência. Harmoniza bem com carnes de churrasco, massas com molhos densos, fiambres, defumados e queijos maturados.\n\nUm vinho que já nasceu premiado, faturando a medalha de ¨Gran Ouro¨ na Seleção dos Melhores Vinhos, realizado pela AVIGA, Garibaldi, 2024.",
     "badge": null,
     "featured": false
   },
@@ -555,7 +555,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 68,
     "image": "/uploads/2025/06/brut-branco.png",
-    "description": "Espumante jovem e refrescante, de coloração amarela com reflexos esverdeados. Seus aromas são complexos, lembrando frutas, com notas cítricas e de pão tostado. Ao paladar apresenta uma refrescância...",
+    "description": "Espumante jovem e refrescante, de coloração amarela com reflexos esverdeados. Seus aromas são complexos, lembrando frutas, com notas cítricas e de pão tostado. Ao paladar apresenta uma refrescância provocada pelo gás carbônico e acidez do produto, finalizando com muita maciez e equilíbrio. Harmoniza com aperitivos leves, massas, frutos do mar e pratos orientais.",
     "badge": null,
     "featured": false
   },
@@ -568,7 +568,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 53,
     "image": "/uploads/2025/06/brut-rose.png",
-    "description": "Espumante jovem e fresco, de coloração rosada, com aromas predominantemente frutados, com notas de frutas cítricas e vermelhas. Em boca é fresco e delicado, apresentando um agradável frescor provoc...",
+    "description": "Espumante jovem e fresco, de coloração rosada, com aromas predominantemente frutados, com notas de frutas cítricas e vermelhas. Em boca é fresco e delicado, apresentando um agradável frescor provocado pelo gás carbônico e sua boa persistência de perlage . É macio e bastante equilibrado. Bom para acompanhar aperitivos leves, massas, frutos do mar e pratos orientais.",
     "badge": null,
     "featured": false
   },
@@ -581,7 +581,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 63,
     "image": "/uploads/2025/06/RASMONA.png",
-    "description": "Espumante Nature Rosé, elaborado com uvas 100% Pinot Noir, através do método tradicional. Permaneceu por 36 meses nas caves. Apresenta cor rosada com reflexos dourados e aspecto límpido. Seu perlag...",
+    "description": "Espumante Nature Rosé, elaborado com uvas 100% Pinot Noir, através do método tradicional. Permaneceu por 36 meses nas caves. Apresenta cor rosada com reflexos dourados e aspecto límpido. Seu perlage é fino e persistente. Ao nariz expressa aromas de frutas vermelhas, como framboesa, além de leve amendoado. Em boca é delicado, encorpado e cremoso, com acidez equilibrada e intenso frescor. Harmoniza com saladas, canapés, presunto, salmão e frutos do mar. Produção limitada a APENAS 400 garrafas!",
     "badge": null,
     "featured": false
   },
@@ -607,7 +607,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 36,
     "image": "/uploads/2025/08/COUVE-FLOR-EM-CONSERVA-BREHM-VIDRO-300G.png",
-    "description": "Conserva de couve-flor que utiliza ingredientes frescos e bem novinhos, o que se nota por sua coloração branca, limpa, sem manchas. Cozidas no ponto certo, firmes e suaves no quesito vinagre e sal....",
+    "description": "Conserva de couve-flor que utiliza ingredientes frescos e bem novinhos, o que se nota por sua coloração branca, limpa, sem manchas. Cozidas no ponto certo, firmes e suaves no quesito vinagre e sal. Incremente suas saladas com esta deliciosa conserva!",
     "badge": null,
     "featured": false
   },
@@ -633,7 +633,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 34,
     "image": "/uploads/2025/08/BROCOLIS-EM-CONSERVA-BREHM-300G.png",
-    "description": "Conserva de brócolis da variedade \\\"ninja\\\", frescos e bem novinhos, o que se nota por sua intensa coloração verde. Cozidos no ponto certo, firmes e suaves no quesito vinagre e sal. Incremente suas...",
+    "description": "Conserva de brócolis da variedade \"ninja\", frescos e bem novinhos, o que se nota por sua intensa coloração verde. Cozidos no ponto certo, firmes e suaves no quesito vinagre e sal. Incremente suas saladas com esta deliciosa conserva!",
     "badge": null,
     "featured": false
   },
@@ -646,7 +646,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 59,
     "image": "/uploads/2025/06/cebola-branca-em-conserva-brehm-vidro-300g.png",
-    "description": "As cebolas em conserva da Brehm são uma delícia. Possuem tamanho de pequeno a médio, com uma acidez reduzida, comparado a outras conservas de cebola. São saborosas, cozidas no ponto ideal e bem equ...",
+    "description": "As cebolas em conserva da Brehm são uma delícia. Possuem tamanho de pequeno a médio, com uma acidez reduzida, comparado a outras conservas de cebola. São saborosas, cozidas no ponto ideal e bem equilibradas quanto ao sal e ao vinagre. Sirva em tábuas de frio, saladas churrascos e sanduíches.",
     "badge": null,
     "featured": false
   },
@@ -659,7 +659,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 60,
     "image": "/uploads/2025/08/CEBOLA-ROXA-EM-CONSERVA-BREHM-300G.png",
-    "description": "Conserva de cebolas brancas ao vinagre de vinho tinto, utiliza ingredientes frescos. Cozidas no ponto certo, firmes e suaves no quesito sal. Comparada a conserva de cebola branca, é um pouquinho ma...",
+    "description": "Conserva de cebolas brancas ao vinagre de vinho tinto, utiliza ingredientes frescos. Cozidas no ponto certo, firmes e suaves no quesito sal. Comparada a conserva de cebola branca, é um pouquinho mais ácida por causa do vinagre. Excelente como aperitivo, incremente também suas saladas com esta deliciosa conserva!",
     "badge": null,
     "featured": false
   },
@@ -672,7 +672,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 52,
     "image": "/uploads/2025/06/beterraba-em-conserva-vidro-brehm.jpg",
-    "description": "A Beterraba da Brehm é cozida no ponto ideal, ao dente,  e cortada em rodelas onduladas, o que garante uma textura deliciosa! O equilíbrio entre doçura, vinagre e sal é perfeito! Ideal para ser con...",
+    "description": "A Beterraba da Brehm é cozida no ponto ideal, ao dente, e cortada em rodelas onduladas, o que garante uma textura deliciosa! O equilíbrio entre doçura, vinagre e sal é perfeito! Ideal para ser consumida como entrada ou em saladas.",
     "badge": null,
     "featured": false
   },
@@ -685,7 +685,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 53,
     "image": "/uploads/2025/08/RABANETES-EM-CONSERVA-BREHM-300G.png",
-    "description": "Conserva de rabanetes de tamanho médio, selecionados, com uma linda cor rosa, sem manchas. cozidos no ponto ideal, suaves no quesito vinagre. Tenha sempre esta conserva para servir de aperitivo e i...",
+    "description": "Conserva de rabanetes de tamanho médio, selecionados, com uma linda cor rosa, sem manchas. cozidos no ponto ideal, suaves no quesito vinagre. Tenha sempre esta conserva para servir de aperitivo e incrementar suas saladas!",
     "badge": null,
     "featured": false
   },
@@ -698,7 +698,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 52,
     "image": "/uploads/2025/06/picles-em-conserva-brehm-vidro-350g.png",
-    "description": "O Picles da Brehm é um combinado de pepino, cebola branca, cenoura e couve-flor, pronto para o consumo. Sua conserva é bem equilibrada na medida do sal e do vinagre. Uma forma prática e rápida para...",
+    "description": "O Picles da Brehm é um combinado de pepino, cebola branca, cenoura e couve-flor, pronto para o consumo. Sua conserva é bem equilibrada na medida do sal e do vinagre. Uma forma prática e rápida para consumir seus legumes favoritos!",
     "badge": null,
     "featured": false
   },
@@ -711,7 +711,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 79,
     "image": "/uploads/2025/08/PEPINOS-EM-CONSERVA-BREHM-300G.png",
-    "description": "Conserva de pepinos frescos e selecionados, de tamanho pequeno. Sua textura é levemente crocante e seu sabor bastante equilibrado no quesito vinagre e sal. Ideal para serem servidos como entrada e ...",
+    "description": "Conserva de pepinos frescos e selecionados, de tamanho pequeno. Sua textura é levemente crocante e seu sabor bastante equilibrado no quesito vinagre e sal. Ideal para serem servidos como entrada e aperitivo, incrementando saladas e tábuas de frios. Tenha sempre um vidro em casa para receber seus amigos!",
     "badge": null,
     "featured": false
   },
@@ -724,7 +724,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 93,
     "image": "/uploads/2025/08/PEPINO-INTEIRO-AGRIDOCE-BREHM-300G.png",
-    "description": "Conserva de pepinos frescos e selecionados, de tamanho pequeno. Sua textura é levemente crocante e seu sabor tem um toque de doçura, bem equilibrado com o vinagre e o sal. Ideal para serem servidos...",
+    "description": "Conserva de pepinos frescos e selecionados, de tamanho pequeno. Sua textura é levemente crocante e seu sabor tem um toque de doçura, bem equilibrado com o vinagre e o sal. Ideal para serem servidos como entrada e aperitivo, incrementando saladas e tábuas de frios. Tenha sempre um vidro em casa para receber seus amigos!",
     "badge": null,
     "featured": false
   },
@@ -763,7 +763,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 57,
     "image": "/uploads/2025/08/PEPINO-CORNICHON-EM-CONSERVA-BREHM-180G.png",
-    "description": "A conserva de pepinos cornichon é elaborada com pepinos miúdos, que cabem inteiros na boca. São pepinos deliciosos e crocantes, especiais para serem consumidos como aperitivo, em tábuas de frios e ...",
+    "description": "A conserva de pepinos cornichon é elaborada com pepinos miúdos, que cabem inteiros na boca. São pepinos deliciosos e crocantes, especiais para serem consumidos como aperitivo, em tábuas de frios e saladas. São também uma ótima pedida para incrementar cestas de presente!\n\nRecomendamos colocar na geladeira antes de iniciar seu consumo, pois melhora a sua crocância.",
     "badge": null,
     "featured": false
   },
@@ -776,7 +776,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 28,
     "image": "/uploads/2025/06/ovos-de-codorna-em-conserva-sabor-defumado-com-especiarias-brehm-300g-vidro.png",
-    "description": "Os ovos de codorna da Brehm são uniformes, inteiros e conservados na medida certa entre água, sal e vinagre, com um toque de especiarias e um sabor especial de defumado. É bem equilibrado entre o v...",
+    "description": "Os ovos de codorna da Brehm são uniformes, inteiros e conservados na medida certa entre água, sal e vinagre, com um toque de especiarias e um sabor especial de defumado. É bem equilibrado entre o vinagre e o sal, sendo bastante suave nesses aspectos.\n\nAproveite numa tábua de frios, como aperitivo, em saladas, decorando pizzas ou ainda acompanhando pratos a base de bacalhau.",
     "badge": null,
     "featured": false
   },
@@ -789,7 +789,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 28,
     "image": "/uploads/2025/06/azeitona-preta-com-caroco-em-conserva-brehm-vidro-200g.png",
-    "description": "Azeitonas pretas ovaladas de tamanho médio, inteiras, com caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa par...",
+    "description": "Azeitonas pretas ovaladas de tamanho médio, inteiras, com caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa para receber seus amigos!",
     "badge": null,
     "featured": false
   },
@@ -815,7 +815,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 91,
     "image": "/uploads/2025/06/Azeitona-preta-s-caroco-Brehm-200g.png",
-    "description": "Azeitonas pretas ovaladas de tamanho médio, inteiras, sem caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa par...",
+    "description": "Azeitonas pretas ovaladas de tamanho médio, inteiras, sem caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa para receber seus amigos!",
     "badge": null,
     "featured": false
   },
@@ -828,7 +828,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 21,
     "image": "/uploads/2025/08/Azeitonas-com-Caroco-Brehm-300g.png",
-    "description": "Azeitonas verdes ovaladas de tamanho médio, inteiras, com caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa par...",
+    "description": "Azeitonas verdes ovaladas de tamanho médio, inteiras, com caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa para receber seus amigos!",
     "badge": null,
     "featured": false
   },
@@ -854,7 +854,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 60,
     "image": "/uploads/2025/08/Azeitonas-Verdes-em-Conserva-sem-Caroco-Brehm-medio.png",
-    "description": "Azeitonas verdes ovaladas de tamanho médio, inteiras, sem caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa par...",
+    "description": "Azeitonas verdes ovaladas de tamanho médio, inteiras, sem caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa para receber seus amigos!",
     "badge": null,
     "featured": false
   },
@@ -867,7 +867,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 88,
     "image": "/uploads/2025/08/AZEITONAS-EM-CONSERVA-RECHEADA-BREHM-300G.png",
-    "description": "Ingredientes: azeitonas verdes recheadas com pimentão vermelho, água, sal e acidulante ácido cítrico\\r\\n\\r\\nEmbalagem: vidro\\r\\n\\r\\nPeso líquido: 500g\\r\\n\\r\\nPeso drenado: 300g\\r\\n\\r\\nValidade: 3 anos",
+    "description": "Ingredientes: azeitonas verdes recheadas com pimentão vermelho, água, sal e acidulante ácido cítrico\n\nEmbalagem: vidro\n\nPeso líquido: 500g\n\nPeso drenado: 300g\n\nValidade: 3 anos",
     "badge": null,
     "featured": false
   },
@@ -880,7 +880,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 39,
     "image": "/uploads/2025/08/Azeitonas-Verdes-com-Caroco-Brehm-500g.png",
-    "description": "Azeitonas verdes ovaladas de tamanho médio, inteiras, com caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa par...",
+    "description": "Azeitonas verdes ovaladas de tamanho médio, inteiras, com caroço, macias e saborosas. Ideal para compor sua tábua de frios e decorar pratos como risotos, bacalhau e pizzas. Tenha sempre em casa para receber seus amigos!",
     "badge": null,
     "featured": false
   },
@@ -893,7 +893,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 20,
     "image": "/uploads/2025/06/tomate-seco-pequeno-100g-vidro-brehm.png",
-    "description": "Esta conserva da Brehm é feita com tomates bem selecionados e maduros, apresentando uma cor vermelha bastante intensa. Utiliza óleo de girassol de ótima qualidade, com um tempero que deixa a conser...",
+    "description": "Esta conserva da Brehm é feita com tomates bem selecionados e maduros, apresentando uma cor vermelha bastante intensa. Utiliza óleo de girassol de ótima qualidade, com um tempero que deixa a conserva muito saborosa. Aproveite para deixar sua salada e seus pratos mais deliciosos! Experimente numa salada verde com rúcula, em bruschettas , com queijos, em risotos, com massas e pizzas.",
     "badge": null,
     "featured": false
   },
@@ -906,7 +906,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 81,
     "image": "/uploads/2025/08/TOMATE-SECO-BREHM-VIDRO-PEQUENO.png",
-    "description": "Esta conserva da Brehm é feita com tomates bem selecionados e maduros, apresentando uma cor vermelha bastante intensa. Utiliza óleo de girassol de ótima qualidade, com um tempero que deixa a conser...",
+    "description": "Esta conserva da Brehm é feita com tomates bem selecionados e maduros, apresentando uma cor vermelha bastante intensa. Utiliza óleo de girassol de ótima qualidade, com um tempero que deixa a conserva muito saborosa. Aproveite para deixar sua salada e seus pratos mais deliciosos! Experimente numa salada verde com rúcula, em bruschettas , com queijos, em risotos, com massas e pizzas.",
     "badge": null,
     "featured": false
   },
@@ -919,7 +919,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 80,
     "image": "/uploads/2025/06/tomate-seco-medio-3000g-vidro-brehm.png",
-    "description": "Esta conserva da Brehm é feita com tomates bem selecionados e maduros, apresentando uma cor vermelha bastante intensa. Utiliza óleo de girassol de ótima qualidade, com um tempero que deixa a conser...",
+    "description": "Esta conserva da Brehm é feita com tomates bem selecionados e maduros, apresentando uma cor vermelha bastante intensa. Utiliza óleo de girassol de ótima qualidade, com um tempero que deixa a conserva muito saborosa. Aproveite para deixar sua salada e seus pratos mais deliciosos! Experimente numa salada verde com rúcula, em bruschettas , com queijos, em risotos, com massas e pizzas.",
     "badge": null,
     "featured": false
   },
@@ -932,7 +932,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 59,
     "image": "/uploads/2025/08/MINI-MILHO-EM-CONSERVA-BREHM-300G.png",
-    "description": "A conserva de mini-milho é feita com uma variedade especial de milho que cresce pouco e cuja espiga pode ser consumida inteira, após breve cozimento e feita sua conserva. Possui sabor delicado e su...",
+    "description": "A conserva de mini-milho é feita com uma variedade especial de milho que cresce pouco e cuja espiga pode ser consumida inteira, após breve cozimento e feita sua conserva. Possui sabor delicado e suave, com um excelente equilíbrio entre sal e acidez. Um delícia! Sirva como entrada, aperitivos e enriquecendo suas saladas e tábuas de frios.",
     "badge": null,
     "featured": false
   },
@@ -958,7 +958,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 89,
     "image": "/uploads/2025/08/PALMITO-PUPUNHA-EM-RODELAS-PICADO-BREHM-300G.png",
-    "description": "A espécie de palmito \\\"pupunha\\\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo,...",
+    "description": "A espécie de palmito \"pupunha\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo, além do seu corte mais precoce. Sua cor é de um marfim, a levemente amarelada, com sabor sutilmente adocicado e amanteigado. Sua textura é bastante macia. O palmito picado é perfeito para rechear pastéis e tortas salgadas, cobrir pizzas, preparar pratos como escondidinho, ou qualquer outro que sua criatividade inventar!",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -971,7 +971,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 68,
     "image": "/uploads/2025/08/PALMITO-PUPUNHA-EM-CONSERVA-RODELAS-BREHM-300G.png",
-    "description": "A espécie de palmito \\\"pupunha\\\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo,...",
+    "description": "A espécie de palmito \"pupunha\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo, além do seu corte mais precoce. Sua cor é de um marfim, a levemente amarelada, com sabor sutilmente adocicado e amanteigado. Sua textura é bastante macia. O palmito rodelas é ideal para enriquecer e criar saladas (experimente com tomate, manjericão, sal e azeite de oliva), incrementar tábuas de frios e acompanhar pratos com carnes.",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -984,7 +984,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 20,
     "image": "/uploads/2025/08/palmito-pupunha-espaguete-em-conserva-vidro-tres-forquilhas-300g.png",
-    "description": "A espécie de palmito \\\"pupunha\\\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo,...",
+    "description": "A espécie de palmito \"pupunha\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo, além do seu corte mais precoce. Sua cor é de um marfim, a levemente amarelada, com sabor sutilmente adocicado e amanteigado. Sua textura é bastante macia. O palmito espaguete é perfeito para aqueles que desejam e necessitam substituir o macarrão tradicional, feito com farinha de trigo, ou ainda ser consumido em saladas.",
     "badge": "Mais Vendido",
     "featured": true
   },
@@ -997,7 +997,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 49,
     "image": "/uploads/2025/08/PALMITO-PUPUNHA-EM-CONSERVA-TOLETE-BREHM-300G.png",
-    "description": "A espécie de palmito \\\"pupunha\\\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo,...",
+    "description": "A espécie de palmito \"pupunha\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo, além do seu corte mais precoce. Sua cor é de um marfim, a levemente amarelada, com sabor sutilmente adocicado e amanteigado. Sua textura é bastante macia. O \"tolete\", sendo a melhor parte do palmito, é especial para decorar pratos como saladas, filés e tábuas especiais de frios.",
     "badge": null,
     "featured": false
   },
@@ -1010,7 +1010,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 56,
     "image": "/uploads/2025/06/Palmito-pupunha-em-conserva-tolete-Brehm-180g.png",
-    "description": "A espécie de palmito \\\"pupunha\\\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo,...",
+    "description": "A espécie de palmito \"pupunha\" é o único tipo de palmeira cultivada que perfila; ou seja, emite brotações laterais após o corte. A difusão do seu plantio tem aumentado justamente por esse motivo, além do seu corte mais precoce. Sua cor é de um marfim, a levemente amarelada, com sabor sutilmente adocicado e amanteigado. Sua textura é bastante macia. O \"tolete\", sendo a melhor parte do palmito, é especial para decorar pratos como saladas, filés e tábuas especiais de frios.",
     "badge": null,
     "featured": false
   },
@@ -1023,7 +1023,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 79,
     "image": "/uploads/2025/08/PALMITO-REAL-ESPECIE-PICADO-BREHM-300G.png",
-    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \\\"Juçara\\\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor de...",
+    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \"Juçara\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor delicado. O \"picado\" vem das partes menos nobres do palmito, porém, tratando-se de ser da espécie real, todo ele tem uma ótima qualidade. O palmito picado é perfeito para rechear pastéis e tortas salgadas, cobrir pizzas, preparar pratos como escondidinho, ou qualquer outro que sua criatividade inventar!",
     "badge": null,
     "featured": false
   },
@@ -1036,7 +1036,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 41,
     "image": "/uploads/2025/08/PALMITO-RODELAS-ESPECIE-REAL-BREHM-300G.png",
-    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \\\"Juçara\\\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor de...",
+    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \"Juçara\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor delicado. As \"rodelas\" são uma ótima opção ao \"tolete\", mais econômico, mas com boa qualidade para ser consumido em saladas (experimente com rodelas de tomate, folhas de manjericão frescas, sal e azeite de oliva!), filés e tábuas especiais de frios. Um produto de qualidade, para consumidores exigentes!",
     "badge": null,
     "featured": false
   },
@@ -1049,7 +1049,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 88,
     "image": "/uploads/2025/08/PALMITO-TOLETE-EM-CONSERVA-BREHM-300G.png",
-    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \\\"Juçara\\\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor de...",
+    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \"Juçara\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor delicado. O \"tolete\" é a melhor parte do palmito, sendo mais carnudo e macio, com poucas fibras. Especiais para decorar pratos como saladas, filés e tábuas especiais de frios. Um produto nobre, para consumidores exigentes!",
     "badge": null,
     "featured": false
   },
@@ -1062,7 +1062,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 67,
     "image": "/uploads/2025/06/Palmito-Jucara-Tolete-em-Conserva-Brehm-300g.png",
-    "description": "A espécie \\\"juçara\\\" é a rainha dos palmitos, nativa da nossa mata atlântica. Seu extrativismo é controlado e mediante autorização dos órgãos competentes. Sua cor é branca, com boa massa, e com sab...",
+    "description": "A espécie \"juçara\" é a rainha dos palmitos, nativa da nossa mata atlântica. Seu extrativismo é controlado e mediante autorização dos órgãos competentes. Sua cor é branca, com boa massa, e com sabor delicado. O \"tolete\" é a melhor parte do palmito, sendo mais carnudo e macio, com poucas fibras. Especiais para decorar pratos como saladas, filés e tábuas especiais de frios. Um produto nobre, para consumidores exigentes!",
     "badge": null,
     "featured": false
   },
@@ -1075,7 +1075,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 58,
     "image": "/uploads/2025/06/alcaparras-conserva-brehm-vidro.png",
-    "description": "Alcaparras são flores imaturas, não desabrochadas, de um arbusto. Possuem um sabor salgado, picante e ligeiramente amargo, com um toque que lembra azeitonas verdes, porém com mais acidez, além de u...",
+    "description": "Alcaparras são flores imaturas, não desabrochadas, de um arbusto. Possuem um sabor salgado, picante e ligeiramente amargo, com um toque que lembra azeitonas verdes, porém com mais acidez, além de uma nota floral. São iguarias de sabor intenso, utilizadas para acrescentar sabor a diversos pratos, como peixes, carnes, pizzas, massas, molhos, sopas e saladas. Um prato clássico é o filé de peixe a belle meunière , onde, combinado com champignons, torna esse prato mundialmente famoso.",
     "badge": null,
     "featured": false
   },
@@ -1088,7 +1088,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 78,
     "image": "/uploads/2025/08/CEBOLINHA-CRISTAL-EM-CONSERVA-BREHM-VIDRO-300G.png",
-    "description": "Cebolinhas em conserva ideais para serem servidas como aperitivo, como entrada ou em tábua de frios. A cebolinha cristal, comparada a cebola branca tradicional, tende a ser levemente mais ácida. Em...",
+    "description": "Cebolinhas em conserva ideais para serem servidas como aperitivo, como entrada ou em tábua de frios. A cebolinha cristal, comparada a cebola branca tradicional, tende a ser levemente mais ácida. Embalagem ideal para compor cestas de presente!",
     "badge": null,
     "featured": false
   },
@@ -1114,7 +1114,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 34,
     "image": "/uploads/2025/06/champignon-fatiado-brehm-1.png",
-    "description": "O champignon em conserva, amplamente utilizado na culinária, é feito principalmente com o cogumelo Agaricus Bisporus, também conhecido como cogumelo Paris. Este cogumelo, de sabor suave e textura d...",
+    "description": "O champignon em conserva, amplamente utilizado na culinária, é feito principalmente com o cogumelo Agaricus Bisporus , também conhecido como cogumelo Paris. Este cogumelo, de sabor suave e textura delicada, é popular em diversas preparações, incluindo estrogonofe, saladas e recheios. Tenha sempre em casa para sofisticar ainda mais as suas receitas!",
     "badge": null,
     "featured": false
   },
@@ -1127,7 +1127,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 19,
     "image": "/uploads/2025/08/CHAMPIGNONS-INTEIROS-EM-CONSERVA-BREHM-180G.png",
-    "description": "O champignon em conserva, amplamente utilizado na culinária, é feito principalmente com o cogumelo Agaricus Bisporus, também conhecido como cogumelo Paris. Este cogumelo, de sabor suave e textura d...",
+    "description": "O champignon em conserva, amplamente utilizado na culinária, é feito principalmente com o cogumelo Agaricus Bisporus , também conhecido como cogumelo Paris. Este cogumelo, de sabor suave e textura delicada, é popular em diversas preparações, incluindo estrogonofe, saladas e recheios. Tenha sempre em casa para sofisticar ainda mais as suas receitas!",
     "badge": null,
     "featured": false
   },
@@ -1140,7 +1140,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 54,
     "image": "/uploads/2025/08/PIMENTA-DEDO-DE-MOCA-EM-CONSERVA-BREHM-350G.png",
-    "description": "Para quem quer praticidade na cozinha, a Pimenta Dedo-de-Moça Brehm já vem pronta para tu usares nas tuas receitas do dia-a-dia, como assados, carreteiros, risotos, sopas, massas.... enfim, a versa...",
+    "description": "Para quem quer praticidade na cozinha, a Pimenta Dedo-de-Moça Brehm já vem pronta para tu usares nas tuas receitas do dia-a-dia, como assados, carreteiros, risotos, sopas, massas.... enfim, a versatilidade do uso dessa pimenta é muito grande! Seu teor de ardência é de leve a moderado.",
     "badge": null,
     "featured": false
   },
@@ -1153,7 +1153,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 78,
     "image": "/uploads/2025/06/pimenta.biquinho.vermelha.brehm_.png",
-    "description": "A pimenta biquinho talvez seja a mais suave de todas, com um teor de ardência extremamente baixo, porém com muito sabor! Pode ser consumida pura, mas dá um toque especial em pratos como feijoada, c...",
+    "description": "A pimenta biquinho talvez seja a mais suave de todas, com um teor de ardência extremamente baixo, porém com muito sabor! Pode ser consumida pura, mas dá um toque especial em pratos como feijoada, couve refogada, escondidinhos, tortas frias e onde mais tu quiseres! Experimente também decorar uma tábua de frios com elas!",
     "badge": null,
     "featured": false
   },
@@ -1166,7 +1166,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 53,
     "image": "/uploads/2025/08/palmito-tolete-em-conserva-vidro-tres-forquilhas-1800g-1.png",
-    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \\\"Juçara\\\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor de...",
+    "description": "Palmeira Real é a espécie cultivada de palmito mais nobre, muito similar em sabor, aparência e textura do palmito espécie \"Juçara\", nativo de nossa mata atlântica. Sua cor é branca e seu sabor delicado. O \"tolete\" é a melhor parte do palmito, sendo mais carnudo e macio, com poucas fibras. Por estar em um vidro de 1,8kg, encontramos toletes de bitolas mais grossas, especiais para decorar pratos como saladas, filés e tábuas especiais de frios. Um produto nobre, para consumidores exigentes!",
     "badge": null,
     "featured": false
   },
@@ -1179,7 +1179,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 25,
     "image": "/uploads/2025/08/NEW-Alho-Picado-sem-sal-Brehm-200g-pote.png",
-    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopa...",
+    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopas, molhos, omeletes, refogados, legumes e onde mais desejares!",
     "badge": null,
     "featured": false
   },
@@ -1192,7 +1192,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 80,
     "image": "/uploads/2025/08/NEW-Alho-Pasta-Brehm-200g-pote.png",
-    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopa...",
+    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopas, molhos, omeletes, refogados, legumes e onde mais desejares!",
     "badge": null,
     "featured": false
   },
@@ -1205,7 +1205,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 32,
     "image": "/uploads/2025/08/Alho-Pasta-com-Ervas-Brehm-pote.png",
-    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopa...",
+    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopas, molhos, omeletes, refogados, legumes e onde mais desejares!",
     "badge": null,
     "featured": false
   },
@@ -1218,7 +1218,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 82,
     "image": "/uploads/2025/08/Alho-Pasta-com-Oregano-Brehm-pote.png",
-    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopa...",
+    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopas, molhos, omeletes, refogados, legumes e onde mais desejares!",
     "badge": null,
     "featured": false
   },
@@ -1231,7 +1231,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 92,
     "image": "/uploads/2025/08/alho-com-acafrao-brehm-pote-plastico-240g.png",
-    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopa...",
+    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopas, molhos, omeletes, refogados, legumes e onde mais desejares!",
     "badge": null,
     "featured": false
   },
@@ -1244,7 +1244,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 31,
     "image": "/uploads/2025/06/alho-e-cebola-picados-brehm.png",
-    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopa...",
+    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopas, molhos, omeletes, refogados, legumes e onde mais desejares!",
     "badge": null,
     "featured": false
   },
@@ -1257,7 +1257,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 21,
     "image": "/uploads/2025/08/alho-cebolsa-e-salsa-picados-brehm-pote-plastico-240g.png",
-    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopa...",
+    "description": "Para quem busca praticidade na cozinha, a linha de pastas de alho da Brehm oferece várias opções de tempero para o seu dia-a-dia. Deixe suas receitas mais saborosas temperando carnes, batatas, sopas, molhos, omeletes, refogados, legumes e onde mais desejares!",
     "badge": null,
     "featured": false
   },
@@ -1270,7 +1270,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 46,
     "image": "/uploads/2025/06/figo-cristalizado-brehm.png",
-    "description": "O tradicional doce de figo cristalizado é sequinho por fora, com um interior um pouco mais macio e molhadinho. Trata-se de uma sobremesa bastante doce, mas muito saborosa, sendo ideal se acompanhad...",
+    "description": "O tradicional doce de figo cristalizado é sequinho por fora, com um interior um pouco mais macio e molhadinho. Trata-se de uma sobremesa bastante doce, mas muito saborosa, sendo ideal se acompanhado de um cafezinho passado na hora!",
     "badge": null,
     "featured": false
   },
@@ -1283,7 +1283,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 49,
     "image": "/uploads/2025/06/Abobora-cristalizada-Brehm-230g.png",
-    "description": "O tradicional doce de abóbora cristalizado é sequinho por fora, com um interior um pouco mais macio e molhadinho. Trata-se de uma sobremesa bastante doce, mas saborosa, sendo ideal se acompanhado d...",
+    "description": "O tradicional doce de abóbora cristalizado é sequinho por fora, com um interior um pouco mais macio e molhadinho. Trata-se de uma sobremesa bastante doce, mas saborosa, sendo ideal se acompanhado de um cafezinho passado na hora!",
     "badge": null,
     "featured": false
   },
@@ -1335,7 +1335,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 26,
     "image": "/uploads/2025/08/pessego-em-calda-inteiro-vidro-tres-forquilhas-350g.png",
-    "description": "Esta compota é feita com pêssegos inteiros, com caroço, do tipo \\\"amarelos\\\" e \\\"pequenos\\\". Trata-se de um doce muito saborosos, e a quem diga que este sabor especial vem do contato com o caroço, ...",
+    "description": "Esta compota é feita com pêssegos inteiros, com caroço, do tipo \"amarelos\" e \"pequenos\". Trata-se de um doce muito saborosos, e a quem diga que este sabor especial vem do contato com o caroço, quando na conserva. O fato é que o sabor é mesmo diferente das demais compotas de pêssego. Sua cor é de um intenso amarelo alaranjado. Ideal se consumido geladinho como sobremesa, ainda mais se acompanhados de nata, creme de leite ou ainda doce de leite. Tome apenas cuidado com o caroço, pois ele tem uma pontinha bem fina!",
     "badge": null,
     "featured": false
   },
@@ -1348,7 +1348,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 42,
     "image": "/uploads/2025/08/PESSEGO-EM-CALDA-ESPECIAL-BREHM-350G.png",
-    "description": "Esta compota é feita com pêssegos selecionados, do tipo \\\"amarelos\\\" e \\\"grandes\\\", dispostos em metades, sem caroço. São pêssegos firmes e carnudos, muito saborosos, ideais se consumidos geladinho...",
+    "description": "Esta compota é feita com pêssegos selecionados, do tipo \"amarelos\" e \"grandes\", dispostos em metades, sem caroço. São pêssegos firmes e carnudos, muito saborosos, ideais se consumidos geladinhos como sobremesa, ainda mais se acompanhados de nata, creme de leite ou ainda doce de leite. Podem ser utilizados ainda como recheios e coberturas de tortas, ou ainda sobre pizzas doces.",
     "badge": null,
     "featured": false
   },
@@ -1361,7 +1361,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 22,
     "image": "/uploads/2025/06/FIGO-EM-CALDA-TRES-FORQUILHAS-350G-EDITADO-2.png",
-    "description": "Esta compota é feita com figos verdes com a casca, que é polida (para tirar os \\\"pelinhos\\\"), o que resulta num figo mais firme, de coloração esverdeada e com sabor um pouco herbáceo, lembrando mui...",
+    "description": "Esta compota é feita com figos verdes com a casca, que é polida (para tirar os \"pelinhos\"), o que resulta num figo mais firme, de coloração esverdeada e com sabor um pouco herbáceo, lembrando muito a folha do figueiro. Essa compota é um pouco menos doce que a feita com figos pelados, pois absorve menos calda, que por sua vez é um pouco mais líquida. Trata-se de um doce bastante saboroso, ideal para quem não gosta de sobremesas muito doces. Experimente com nata, recheando bolos e tortas, acompanhando presuntos ou queijo brie , ou ainda em cobertura de pizzas doces.",
     "badge": null,
     "featured": false
   },
@@ -1374,7 +1374,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 30,
     "image": "/uploads/2025/06/figos-em-calda-brehm-350g-vidro.png",
-    "description": "O Figo em Calda Brehm é do tipo \\\"extra\\\" e pelado; ou seja, sem a casca, o que resulta num figo macio e mais molhadinho, pois absorve mais a calda. Muito saboroso, com uma doçura um pouco mais ace...",
+    "description": "O Figo em Calda Brehm é do tipo \"extra\" e pelado; ou seja, sem a casca, o que resulta num figo macio e mais molhadinho, pois absorve mais a calda. Muito saboroso, com uma doçura um pouco mais acentuada que o doce de figo verde. Experimente com nata, recheando bolos e tortas, acompanhando presuntos ou queijo brie , ou ainda em cobertura de pizzas doces.",
     "badge": null,
     "featured": false
   },
@@ -1387,7 +1387,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 51,
     "image": "/uploads/2025/08/DOCE-DE-ABOBORA-EM-CALDA-BREHM-350G.png",
-    "description": "O Doce de Abóbora Brehm tem pedaços com o interior macios e são bem cascudos na sua parte exterior, resultado da sua \\\"queima\\\" na cal, uma técnica antiga usada por doceiras experientes e que confe...",
+    "description": "O Doce de Abóbora Brehm tem pedaços com o interior macios e são bem cascudos na sua parte exterior, resultado da sua \"queima\" na cal, uma técnica antiga usada por doceiras experientes e que confere uma deliciosa textura ao doce. Sua calda possui um ponto próximo ao de \"açúcar queimado\", o que lhe confere um sabor acentuado. Uma sobremesa muito saborosa, que pode ser apreciada especialmente com nata, requeijão e queijos do tipo colonial, mussarela, minas (curado ou não) e tantos outros! Uma delícia que irá lembrá-lo de sua infância e de sua avó!",
     "badge": null,
     "featured": false
   },
@@ -1400,7 +1400,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 91,
     "image": "/uploads/2025/08/PUDIM-DE-LEITE-BREHM.png",
-    "description": "O Pudim de Leite da Brehm é simplesmente divino. Seu sabor e sua textura cremosa são um convite a próxima colherada. A porção é para duas pessoas, mas cuidado porque se tu estiveres sozinho é capaz...",
+    "description": "O Pudim de Leite da Brehm é simplesmente divino. Seu sabor e sua textura cremosa são um convite a próxima colherada. A porção é para duas pessoas, mas cuidado porque se tu estiveres sozinho é capaz de comer tudo de uma vez só! Não deixe de provar essa delícia; arrisco dizer que é capaz de tu gostares mais deste pudim que o que a tua avó faz!",
     "badge": "Receita Tradicional",
     "featured": true
   },
@@ -1413,7 +1413,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 18,
     "image": "/uploads/2025/06/PESSEGO-EM-CALDA-EXTRA-BREHM-400G.png",
-    "description": "Esta compota é feita com pêssegos selecionados, do tipo \\\"amarelos\\\" e \\\"extra grandes\\\", dispostos em metades, sem caroço. São pêssegos firmes e carnudos, muito saborosos, ideais se consumidos gel...",
+    "description": "Esta compota é feita com pêssegos selecionados, do tipo \"amarelos\" e \"extra grandes\", dispostos em metades, sem caroço. São pêssegos firmes e carnudos, muito saborosos, ideais se consumidos geladinhos como sobremesa, ainda mais se acompanhados de nata, creme de leite ou ainda doce de leite. Podem ser utilizados ainda como recheios e coberturas de tortas, ou ainda sobre pizzas doces.",
     "badge": null,
     "featured": false
   },
@@ -1426,7 +1426,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 63,
     "image": "/uploads/2025/06/FIGOS-EM-CALDA-ESPECIAL-LATA-TRES-FORQUILHAS-400G.png",
-    "description": "Esta compota é feita com figos verdes com a casca, que é polida (para tirar os \\\"pelinhos\\\"), o que resulta num figo mais firme, de coloração esverdeada e com sabor um pouco herbáceo, lembrando mui...",
+    "description": "Esta compota é feita com figos verdes com a casca, que é polida (para tirar os \"pelinhos\"), o que resulta num figo mais firme, de coloração esverdeada e com sabor um pouco herbáceo, lembrando muito a folha do figueiro. Essa compota é um pouco menos doce que a feita com figos pelados, pois absorve menos calda, que por sua vez é um pouco mais líquida. Trata-se de um doce bastante saboroso, ideal para quem não gosta de sobremesas muito doces. Experimente com nata, recheando bolos e tortas, acompanhando presuntos ou queijo brie , ou ainda em cobertura de pizzas doces.",
     "badge": null,
     "featured": false
   },
@@ -1439,7 +1439,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 34,
     "image": "/uploads/2025/08/COMPOTA-DE-FIGO-BREHM-400G.png",
-    "description": "O Figo em Calda Brehm é do tipo \\\"extra\\\" e pelado; ou seja, sem a casca, o que resulta num figo macio e mais molhadinho, pois absorve mais a calda. Muito saboroso, com uma doçura um pouco mais ace...",
+    "description": "O Figo em Calda Brehm é do tipo \"extra\" e pelado; ou seja, sem a casca, o que resulta num figo macio e mais molhadinho, pois absorve mais a calda. Muito saboroso, com uma doçura um pouco mais acentuada que o doce de figo verde. Experimente com nata, recheando bolos e tortas, acompanhando presuntos ou queijo brie , ou ainda em cobertura de pizzas doces.",
     "badge": null,
     "featured": false
   },
@@ -1452,7 +1452,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 53,
     "image": "/uploads/2025/08/ABACAXI-EM-CALDA-RODELAS-BREHM-400G.png",
-    "description": "Compota de abacaxi feita com a melhor parte da fruta. As rodelas são de tamanho grande e uniforme, não se utilizando as pontas. O miolo também é retirado. Sua textura é firme e levemente fibrosa, c...",
+    "description": "Compota de abacaxi feita com a melhor parte da fruta. As rodelas são de tamanho grande e uniforme, não se utilizando as pontas. O miolo também é retirado. Sua textura é firme e levemente fibrosa, com sabor doce e intenso. Uma sobremesa deliciosa por si só, mas também pode ser utilizado em receitas doces e salgadas, decorando pratos como tortas, assados de porco ou aves, sorvetes e até drinks.",
     "badge": null,
     "featured": false
   },
@@ -1543,7 +1543,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 52,
     "image": "/uploads/2025/06/geleia.de_.pimenta.brehm_.png",
-    "description": "A geléia de pimenta da Brehm tem como base a maçã, que quando é elaborada na forma de geléia, tem sabor mais neutro e delicado, além de ser rica em pectina, o que dá uma boa consistência ao doce. D...",
+    "description": "A geléia de pimenta da Brehm tem como base a maçã, que quando é elaborada na forma de geléia, tem sabor mais neutro e delicado, além de ser rica em pectina, o que dá uma boa consistência ao doce. Destaca-se, então, o sabor e a picância da pimenta, tornando-a perfeita para acompanhar queijos, saladas, sobremesas, carnes de todos os tipos e pratos orientais.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -1556,7 +1556,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 29,
     "image": "/uploads/2025/06/geleia.de_.tomate.com_.pimenta.brehm_.png",
-    "description": "Apesar de ser uma fruta, é incomum encontrarmos receitas doces feitas com tomates, ainda mais com pimenta. Agora tu já podes experimentar essa novidade, acompanhando saladas, carnes, pratos orienta...",
+    "description": "Apesar de ser uma fruta, é incomum encontrarmos receitas doces feitas com tomates, ainda mais com pimenta. Agora tu já podes experimentar essa novidade, acompanhando saladas, carnes, pratos orientais e queijos diversos!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -1582,7 +1582,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 38,
     "image": "/uploads/2025/06/GELEIA-DE-LARANJA-COM-PIMENTA-BREHM.png",
-    "description": "A geléia de laranja com pimenta, além de ser deliciosa com pães, biscoitos e bolos, também é muito versátil acompanhando pratos a base de frango e porco, receitas orientais e queijos diversos. Expe...",
+    "description": "A geléia de laranja com pimenta, além de ser deliciosa com pães, biscoitos e bolos, também é muito versátil acompanhando pratos a base de frango e porco, receitas orientais e queijos diversos. Experimente esta delícia!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -1634,7 +1634,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 33,
     "image": "/uploads/2025/06/Cesca-Vinhos-de-Autor-750ml-kit.jpg",
-    "description": "Vinhos de Autor é uma coleção de obras que aproveita o melhor das características de cada vinho base selecionado na elaboração de seus cortes. Essa coleção é um verdadeiro convite ao apreciadores p...",
+    "description": "Vinhos de Autor é uma coleção de obras que aproveita o melhor das características de cada vinho base selecionado na elaboração de seus cortes. Essa coleção é um verdadeiro convite ao apreciadores para conhecer e explorar a essência autêntica de cada personagem nesse conjunto de obras.\n\nO projeto nasceu de Artur Arruk (esse que vos escreve), profissional e amigo do Sr. Cesca, que é enólogo e também proprietário da Vinícola Santa Bárbara, e que pôde concretizar o mesmo. São 4 Cortes em uma edição limitada em 600 garrafas cada.\n\nCesca Vinhos de Autor é para aqueles que não buscam rótulos e modismos; mas àqueles que garimpam jóias raras onde menos se espera encontrar!",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1647,7 +1647,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 34,
     "image": "/uploads/2025/06/melado-brehm.png",
-    "description": "O melado é um líquido viscoso e espesso, resultado do cozimento do caldo de cana-de-açúcar. É rico em ferro, cálcio, magnésio e potássio, auxiliando na prevenção de anemias, na saúde óssea e cardio...",
+    "description": "O melado é um líquido viscoso e espesso, resultado do cozimento do caldo de cana-de-açúcar. É rico em ferro, cálcio, magnésio e potássio, auxiliando na prevenção de anemias, na saúde óssea e cardiovascular, e na função nervosa. Co ntém também outros minerais, vitaminas do complexo B e cobre, que contribuem para a pele, cabelos e sistema imunológico. Por ser menos processado que o açúcar, é uma excelente alternativa como adoçante natural. Possui um índice glicêmico médio (55) ficando abaixo do açúcar refinado e um pouco acima do mel. Sua versatilidade na cozinha permite ser utilizado em uma variedade de receitas, desde doce até pratos salgados, conferindo um sabor robusto e levemente amargo.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -1660,7 +1660,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 18,
     "image": "/uploads/2025/06/San-Diego-Suco-de-Uva-Branco-Integral-300ml.png",
-    "description": "Suco integral, 100% natural, elaborado com uvas Niágara e Lorena, de excelente qualidade. Sem adição de açúcar, água ou conservantes. Possui coloração amarela palha. Seus aromas são essencialmente ...",
+    "description": "Suco integral, 100% natural, elaborado com uvas Niágara e Lorena, de excelente qualidade. Sem adição de açúcar, água ou conservantes. Possui coloração amarela palha. Seus aromas são essencialmente frutados, típicos das variedades de uvas que integram este suco. Ao paladar é muito gostoso, preservando o gosto e a doçura natural da fruta. Experimente com limão espremido e bastante gelo!\n\nEsta garrafinha de 300ml é perfeita para se ter no trabalho, levar em viagens ou ainda pro seu filho tomar no lanche da escola. Item que valoriza cestas de presente, café da manhã ou piquenique.",
     "badge": null,
     "featured": false
   },
@@ -1673,7 +1673,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 57,
     "image": "/uploads/2025/06/San-Diego-Suco-de-Uva-Branco-Integral-1L.png",
-    "description": "Suco integral, 100% natural, elaborado com uvas Niágara e Lorena, de excelente qualidade. Sem adição de açúcar, água ou conservantes. Possui coloração amarela palha. Seus aromas são essencialmente ...",
+    "description": "Suco integral, 100% natural, elaborado com uvas Niágara e Lorena, de excelente qualidade. Sem adição de açúcar, água ou conservantes. Possui coloração amarela palha. Seus aromas são essencialmente frutados, típicos das variedades de uvas que integram este suco. Ao paladar é muito gostoso, preservando o gosto e a doçura natural da fruta. Experimente com limão espremido e bastante gelo!\n\nO suco de uva branco serve de base para preparar deliciosos sucos com frutas brancas, tais como: abacaxi, maçã, melão e goiaba branca. Adicione limão, gengibre e hortelã para dar um toque especial!",
     "badge": null,
     "featured": false
   },
@@ -1686,7 +1686,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 60,
     "image": "/uploads/2025/06/San-Diego-Suco-de-Uva-Integral-Tinto-300ml.png",
-    "description": "Suco integral, 100% natural, elaborado com uvas Isabel e Bordô, de excelente qualidade. Sem adição de açúcar, água ou conservantes, é rico em polifenóis e resveratrol, que trazem muitos benefícios ...",
+    "description": "Suco integral, 100% natural, elaborado com uvas Isabel e Bordô, de excelente qualidade. Sem adição de açúcar, água ou conservantes, é rico em polifenóis e resveratrol, que trazem muitos benefícios a saúde. Possui bela e intensa coloração rubi. Seus aromas são essencialmente frutados, típicos das variedades de uvas que integram este suco. Ao paladar é muito gostoso, preservando o gosto e a doçura natural da fruta. Experimente com bastante gelo!\n\nEsta garrafinha de 300ml é perfeita para se ter no trabalho, levar em viagens ou ainda pro seu filho tomar no lanche da escola. Item que valoriza cestas de presente, café da manhã ou piquenique.",
     "badge": null,
     "featured": false
   },
@@ -1699,7 +1699,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 88,
     "image": "/uploads/2025/06/San-Diego-Suco-de-Uva-Integral-Tinto-1L.png",
-    "description": "Suco integral, 100% natural, elaborado com uvas Isabel e Bordô, de excelente qualidade. Sem adição de açúcar, água ou conservantes, é rico em polifenóis e resveratrol, que trazem muitos benefícios ...",
+    "description": "Suco integral, 100% natural, elaborado com uvas Isabel e Bordô, de excelente qualidade. Sem adição de açúcar, água ou conservantes, é rico em polifenóis e resveratrol, que trazem muitos benefícios a saúde. Possui bela e intensa coloração rubi. Seus aromas são essencialmente frutados, típicos das variedades de uvas que integram este suco. Ao paladar é muito gostoso, preservando o gosto e a doçura natural da fruta. Experimente com bastante gelo!\n\nVocê ainda pode bater com polpa pura de açaí, ou como base na preparação de sucos com frutas vermelhas tais como: morango, amora, framboesa, mirtilo ou goiaba vermelha. Se você for mais ousado, experimente adicionar beterraba! Acrescente ainda limão, gengibre e hortelã para dar um toque especial!",
     "badge": null,
     "featured": false
   },
@@ -1712,7 +1712,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 32,
     "image": "/uploads/2025/06/Suco-de-Uva-Tinto-Integral-San-Diego-15L.png",
-    "description": "Suco integral, 100% natural, elaborado com uvas Isabel e Bordô, de excelente qualidade. Sem adição de açúcar, água ou conservantes, é rico em polifenóis e resveratrol, que trazem muitos benefícios ...",
+    "description": "Suco integral, 100% natural, elaborado com uvas Isabel e Bordô, de excelente qualidade. Sem adição de açúcar, água ou conservantes, é rico em polifenóis e resveratrol, que trazem muitos benefícios a saúde. Possui bela e intensa coloração rubi. Seus aromas são essencialmente frutados, típicos das variedades de uvas que integram este suco. Ao paladar é muito gostoso, preservando o gosto e a doçura natural da fruta. Experimente com bastante gelo!!\n\nVocê ainda pode bater com polpa pura de açaí, ou como base na preparação de sucos com frutas vermelhas tais como: morango, amora, framboesa, mirtilo ou goiaba vermelha. Se você for mais ousado, experimente adicionar beterraba! Acrescente ainda limão, gengibre e hortelã para dar um toque especial",
     "badge": null,
     "featured": false
   },
@@ -1725,7 +1725,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 31,
     "image": "/uploads/2025/06/Castellamare-Suco-de-Uva-Integral-Tinto-Bordo-1L.png",
-    "description": "Suco integral, 100% natural, elaborado exclusivamente com a variedade Bordô. Sem adição de açúcar, água ou conservantes. Conhecido como \\\"pinta língua\\\", devido a sua grande quantidade de polifenói...",
+    "description": "Suco integral, 100% natural, elaborado exclusivamente com a variedade Bordô. Sem adição de açúcar, água ou conservantes. Conhecido como \"pinta língua\", devido a sua grande quantidade de polifenóis e resveratrol, que trazem muitos benefícios a saúde. Possui bela e intensa coloração violácea. Seus aromas são potentes, essencialmente frutados, típicos da uva Bordô. Em boca mostra sua intensidade de sabor, envolto por uma textura encorpada e cremosa, muito saboroso, denotando a doçura natural da fruta. Experimente com bastante gelo!",
     "badge": null,
     "featured": false
   },
@@ -1738,7 +1738,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 21,
     "image": "/uploads/2025/06/Castellamare-Suco-de-Uva-Integral-Tinto-Bordo-15L.png",
-    "description": "Suco integral, 100% natural, elaborado exclusivamente com a variedade Bordô. Sem adição de açúcar, água ou conservantes. Conhecido como \\\"pinta língua\\\", devido a sua grande quantidade de polifenói...",
+    "description": "Suco integral, 100% natural, elaborado exclusivamente com a variedade Bordô. Sem adição de açúcar, água ou conservantes. Conhecido como \"pinta língua\", devido a sua grande quantidade de polifenóis e resveratrol, que trazem muitos benefícios a saúde. Possui bela e intensa coloração violácea. Seus aromas são potentes, essencialmente frutados, típicos da uva Bordô. Em boca mostra sua intensidade de sabor, envolto por uma textura encorpada e cremosa, muito saboroso, denotando a doçura natural da fruta. Experimente com bastante gelo!",
     "badge": null,
     "featured": false
   },
@@ -1751,7 +1751,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 71,
     "image": "/uploads/2025/06/Vinho-Castellamare-Chardonnay.png",
-    "description": "Elaborado com uvas provenientes da Serra Gaúcha, este vinho possui aspecto bastante brilhante, com coloração esverdeada e reflexos dourados. Ao olfato apresenta uma expressão varietal intensa e fru...",
+    "description": "Elaborado com uvas provenientes da Serra Gaúcha, este vinho possui aspecto bastante brilhante, com coloração esverdeada e reflexos dourados. Ao olfato apresenta uma expressão varietal intensa e frutada, com notas pronunciadas de abacaxi e pêssego maduros, mescladas com toques de banana, manga e sutil carvalho. Ao paladar é bastante harmonioso e refrescante, com acidez equilibrada e retrogosto suculento e persistente. Complemento perfeito para peixes, saladas, queijos leves, pizza de 4 queijos e carnes brancas em geral.",
     "badge": null,
     "featured": false
   },
@@ -1764,7 +1764,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 18,
     "image": "/uploads/2025/06/Vinho-Castellamare-Merlot.png",
-    "description": "Castellamare Merlot é elaborado a partir de uvas 100% provenientes de vinhedos de Farroupilha, na Serra Gaúcha. Vinho de intensa coloração vermelha rubi. Seus aromas são dominados pela fruta, como ...",
+    "description": "Castellamare Merlot é elaborado a partir de uvas 100% provenientes de vinhedos de Farroupilha, na Serra Gaúcha. Vinho de intensa coloração vermelha rubi. Seus aromas são dominados pela fruta, como ameixa e passas, com um toque sutil de violetas e carvalho. Em boca é elegante e bem estruturado, com taninos macios e acidez bem equilibrada, tornando-o ideal para acompanhar pratos de massas e carnes mais condimentados e queikos de média maturação.",
     "badge": null,
     "featured": false
   },
@@ -1777,7 +1777,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 39,
     "image": "/uploads/2025/06/Vinho-Castellamare-Pinot-Noir.png",
-    "description": "Castellamare Pinot Noir é um vinho tinto seco elaborado a partir de uvas 100% Pinot Noir, provenientes de vinhedos da Campanha Gaúcha. Sua passagem apenas por inox confere a este jovem vinho bastan...",
+    "description": "Castellamare Pinot Noir é um vinho tinto seco elaborado a partir de uvas 100% Pinot Noir, provenientes de vinhedos da Campanha Gaúcha. Sua passagem apenas por inox confere a este jovem vinho bastante frescor e aromas frutados, como amora, groselha e cereja. Em boca é elegante, com taninos aveludados, fácil de beber. Harmoniza muito bem com carnes vermelhas magras, salmão, frango, massas com molhos diversos e queijos de meia-cura.",
     "badge": null,
     "featured": false
   },
@@ -1790,7 +1790,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 43,
     "image": "/uploads/2025/06/Vinho-Castellamare-Prosecco-Brut.png",
-    "description": "Castellamare Prosecco Brut é elaborado a partir de uvas 100% Prosecco, provenientes de vinhedos da Serra Gaúcha. Elaborado pelo método charmat, apresenta agradável frescor, acidez equilibrada, colo...",
+    "description": "Castellamare Prosecco Brut é elaborado a partir de uvas 100% Prosecco, provenientes de vinhedos da Serra Gaúcha. Elaborado pelo método charmat, apresenta agradável frescor, acidez equilibrada, coloração amarelo palha com reflexos esverdeados e aspecto brilhante, com perlage intensa e persistente. Ao nariz possui notas cítricas e de maracujá. Combina com canapés, saladas, sopas cremosas, peixes leves, frutos do mar e queijos. Perfeito acompanhando aperitivos leves, massas e pratos orientais.\n\nO Prosecco Brut é uma bebida bastante versátil, ideal para entradas, eventos empresariais ou familiares, confraternizações e festas de casamento. Fácil de beber, agrada praticamente a todos os paladares!",
     "badge": null,
     "featured": false
   },
@@ -1803,7 +1803,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 46,
     "image": "/uploads/2025/06/Vinho-Castellamare-Tannat.png",
-    "description": "Castellamare Tannat é elaborado a partir de uvas 100% provenientes de vinhedos de Farroupilha, na Serra Gaúcha. Apresenta intensa cor vermelha, com reflexos violáceos, Seus aromas denotam a frutas ...",
+    "description": "Castellamare Tannat é elaborado a partir de uvas 100% provenientes de vinhedos de Farroupilha, na Serra Gaúcha. Apresenta intensa cor vermelha, com reflexos violáceos, Seus aromas denotam a frutas maduras. Em boca se apresenta encorpado e tânico, com leve evolução em madeira de carvalho, sem ser agressivo. Perfeito para ser consumido com pratos à base de carnes vermelhas assadas ou grelhadas e queijos curados e de massa dura.",
     "badge": null,
     "featured": false
   },
@@ -1816,7 +1816,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 51,
     "image": "/uploads/2025/06/Vinho-Fino-Branco-Seco-Castellamare-Riesling-750ml-scaled.jpg",
-    "description": "Vinho de cor amarela com reflexos esverdeados, apresenta aroma bastante fino, elegante e frutado, lembrando melão, frutas brancas de caroço e algo cítrico. Em boca é leve e refrescante, bastante eq...",
+    "description": "Vinho de cor amarela com reflexos esverdeados, apresenta aroma bastante fino, elegante e frutado, lembrando melão, frutas brancas de caroço e algo cítrico. Em boca é leve e refrescante, bastante equilibrado. É uma excelente alternativa para quem busca um vinho não tão ácido como um Sauvignon Blanc, nem tão frutado como um Chardonnay. Trata-se de um vinho ideal para acompanhar saladas, peixes e carnes brancas, além de queijos frescos e leves. Como entrada antes de refeições, ou degustando com amigos num dia quente, ele é perfeito!",
     "badge": null,
     "featured": false
   },
@@ -1829,7 +1829,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 53,
     "image": "/uploads/2025/06/Vinho-fino-Rose-Moscato-de-Hamburgo-Castellamare.png",
-    "description": "Vinho de coloração rosada, brilhante com boa limpidez. Ao nariz possui ótima intensidade aromática, com delicadas e elegantes notas de frutas maduras, mel e geléia. Ao paladar é fresco e frutado, r...",
+    "description": "Vinho de coloração rosada, brilhante com boa limpidez. Ao nariz possui ótima intensidade aromática, com delicadas e elegantes notas de frutas maduras, mel e geléia. Ao paladar é fresco e frutado, remetendo a frutas vermelhas como morango e framboesa, e finalizando com boa persistência e sabor marcante. Aprecie acompanhando entradas condimentadas, saladas verdes com manga e morango, frutos do mar, peixes, aves e carnes magras suínas.",
     "badge": null,
     "featured": false
   },
@@ -1842,7 +1842,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 92,
     "image": "/uploads/2025/06/OVOS-DE-CODORNA-KOLDHE.png",
-    "description": "A Koldhe é uma agroindústria familiar dedicada exclusivamente na produção de ovos de codorna em conserva. São ovos uniformes, inteiros e conservados na medida certa entre água, sal e vinagre. Aliás...",
+    "description": "A Koldhe é uma agroindústria familiar dedicada exclusivamente na produção de ovos de codorna em conserva. São ovos uniformes, inteiros e conservados na medida certa entre água, sal e vinagre. Aliás, para aqueles que não toleram muito vinagre, esta conserva é bastante suave nesse aspecto, e os ovos são macios e de sabor delicado.\n\nAproveite numa tábua de frios, como aperitivo, em saladas, decorando pizzas ou ainda acompanhando pratos a base de bacalhau.",
     "badge": null,
     "featured": false
   },
@@ -1855,7 +1855,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 22,
     "image": "/uploads/2025/06/ovos-de-codorna-koldhe-grande.png",
-    "description": "A Koldhe é uma agroindústria familiar dedicada exclusivamente na produção de ovos de codorna em conserva. São ovos uniformes, inteiros e conservados na medida certa entre água, sal e vinagre. Aliás...",
+    "description": "A Koldhe é uma agroindústria familiar dedicada exclusivamente na produção de ovos de codorna em conserva. São ovos uniformes, inteiros e conservados na medida certa entre água, sal e vinagre. Aliás, para aqueles que não toleram muito vinagre, esta conserva é bastante suave nesse aspecto, e os ovos são macios e de sabor delicado.\n\nAproveite numa tábua de frios, como aperitivo, em saladas, decorando pizzas ou ainda acompanhando pratos a base de bacalhau.",
     "badge": null,
     "featured": false
   },
@@ -1868,7 +1868,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 31,
     "image": "/uploads/2025/06/Vinho-Branco-Zanotto-Chardonnay-Vinicola-Campestre-da-Serra.png",
-    "description": "Expressando as características da rainha das uvas brancas, este vinho apresenta coloração amarela-palha com reflexos esverdeados e aspecto límpido e brilhante. Ao nariz é de média intensidade aromá...",
+    "description": "Expressando as características da rainha das uvas brancas, este vinho apresenta coloração amarela-palha com reflexos esverdeados e aspecto límpido e brilhante. Ao nariz é de média intensidade aromática, lembrando maçã verde e goiaba, com um leve toque de fruta tropical como carambola, além de sutil aroma de folhas de oliveira. Em boca possui corpo expressivo, com acidez mediana, persistência e untuosidade ao paladar.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1881,7 +1881,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 65,
     "image": "/uploads/2025/07/vinho-zanotto-sauvignon-blanc.png",
-    "description": "Vinho elaborado com uvas colhidas e selecionadas manualmente. Visualmente, é de cor amarela com reflexos esverdeados, límpido e brilhante. Ao nariz apresenta aromas agradáveis que lembram frutas cí...",
+    "description": "Vinho elaborado com uvas colhidas e selecionadas manualmente. Visualmente, é de cor amarela com reflexos esverdeados, límpido e brilhante. Ao nariz apresenta aromas agradáveis que lembram frutas cítricas, goiaba e maracujá, além de notas minerais que expressam complexidade e frescor. Em boca é de corpo leve, com acidez de média a alta, o que traz jovialidade e refrescância ao paladar, além de expressar todo seu caráter frutado. Devido a sua acidez, é ideal acompanhando saladas frescas, queijos leves, peixes e outros frutos do mar, além de pratos com legumes e molhos cremosos. Combinar super bem com entradas e petiscos.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1894,7 +1894,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 76,
     "image": "/uploads/2025/06/zanotto-pinot-noir-valendo.png",
-    "description": "Elaborado a partir de uvas colhidas e selecionadas manualmente, este vinho apresenta uma cor vermelha clara, com aspecto límpido e brilhante. Seu aroma agradável lembra frutas vermelhas como cereja...",
+    "description": "Elaborado a partir de uvas colhidas e selecionadas manualmente, este vinho apresenta uma cor vermelha clara, com aspecto límpido e brilhante. Seu aroma agradável lembra frutas vermelhas como cereja, framboesa e morango. Em boca demonstra corpo médio, com taninos ligeiros e acidez média a alta. Seu delicioso caráter de frutas vermelhas, com um leve toque floral de hibisco, o torna um vinho muito fácil e prazeroso de beber. Harmoniza com carnes vermelhas magras, carpaccio , pratos com legumes cozidos, sopas, massas com molhos leves, risotos e algumas saladas.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1907,7 +1907,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 84,
     "image": "/uploads/2025/06/Zanotto-Syrah-750ml-Vinicola-Campestre-da-Serra-1.png",
-    "description": "Syrah ou \\\"Shiraz\\\" é uma cepa que origina vinhos bastante variados, pois a variedade transmite muito as características do terroir onde é cultivada. Este belo exemplar em questão, exibe uma linda ...",
+    "description": "Syrah ou \" Shiraz \" é uma cepa que origina vinhos bastante variados, pois a variedade transmite muito as características do terroir onde é cultivada. Este belo exemplar em questão, exibe uma linda coloração vermelha rubi violácea, com aspecto límpido e brilhante. Seu aroma agradável lembra frutas negras como ameixa preta, amora silvestre, cereja negra e azeitona preta, além de um leve toque herbáceo de pimenta verde. Ao paladar mostra corpo expressivo, com acidez média a alta, taninos macios a final de boca persistente. Harmoniza com carnes vermelhas condimentadas, carnes de caça, hambúrguer, pratos apimentados e queijos curados.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1920,7 +1920,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 48,
     "image": "/uploads/2025/06/Vinho-Sangiovese-Zanotto-Vinicola-Campestre-da-Serra.png",
-    "description": "Elaborado com uvas colhidas e selecionadas manualmente, este vinho de cepa italiana apresenta coloração vermelha clara, com aspecto límpido e brilhante. Ao nariz se expõe com um leve toque de fruta...",
+    "description": "Elaborado com uvas colhidas e selecionadas manualmente, este vinho de cepa italiana apresenta coloração vermelha clara, com aspecto límpido e brilhante. Ao nariz se expõe com um leve toque de frutas vermelhas, como cereja, além de um sútil aroma de tomate seco e azeitona preta. Notas herbáceas e florais também podem ser sentidas, tais como manjerona, tomilho e flores secas. Ao paladar tem corpo mediano, com acidez média a alta e taninos jovens que expressam, ao mesmo tempo, complexidade, suavidade e elegância. Experimente com queijos leves, carnes magras, risotos ao vinho e pratos com molhos à base de tomates e pouco condimentados. Seu par ideal é, com certeza, uma boa pizza.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1933,7 +1933,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 62,
     "image": "/uploads/2025/06/Vinho-Tannat-Zanotto-Vinicola-Campestre-da-Serra.png",
-    "description": "Elaborado com uvas colhidas e selecionadas manualmente, este vinho apresenta marcante e intensa coloração vermelha com reflexos violáceos, com aspecto límpido e brilhante. Ao olfato denota grande e...",
+    "description": "Elaborado com uvas colhidas e selecionadas manualmente, este vinho apresenta marcante e intensa coloração vermelha com reflexos violáceos, com aspecto límpido e brilhante. Ao olfato denota grande expressão de fruta negra (ameixa madura e mirtilo) e especiarias, além de notas de chocolate amargo, tostado, coco queimado, charuto, couro, café e algo terroso. Em boca é de corpo intenso, com acidez mediana, alto volume de taninos e final de boca prolongado. Por se tratar de um vinho robusto, acompanha pratos bastante intensos em sabor e gordura, como hambúrgueres, costela bovina, carne suína e outras carnes assadas que adquirem um sabor a defumado devido o processo de cozimento. Harmoniza muito bem com a típica feijoada brasileira, queijos de pasta dura, como o parmesão, e também chocolate amargo.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1946,7 +1946,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 61,
     "image": "/uploads/2025/06/Zanotto-Malbec-750ml-Vinicola-Campestre-da-Serra-1.png",
-    "description": "Elaborado com uvas colhidas e selecionadas manualmente, este Malbec apresenta cor vermelha-púrpura e aspecto límpido e brilhante. Ao olfato, expressa aromas de frutas negras maduras (ameixa, amora ...",
+    "description": "Elaborado com uvas colhidas e selecionadas manualmente, este Malbec apresenta cor vermelha-púrpura e aspecto límpido e brilhante. Ao olfato, expressa aromas de frutas negras maduras (ameixa, amora e cereja negra), um toque doce de frutas cristalizadas e geleia de uva. Também encontramos um delicado aroma mentolado e notas de especiaria como o cravo-da-índia. Ao paladar é de grande caráter frutado, com corpo e acidez medianos, taninos macios e ao mesmo tempo expressivos, boa persistência e suculento. Harmoniza com carne assada de gado, de cordeiro ou suína, condimentadas ou não, temperadas com ervas como tomilho, alecrim e hortelã. Pratos à base de cogumelos ou pimentões, massas com molhos pesados e queijos mais potentes também são uma ótima pedida.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -1959,7 +1959,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 47,
     "image": "/uploads/2025/06/Suco-de-Maca-Integral-Pergola-1L-Vinicola-Campestre-da-Serra.png",
-    "description": "O suco de maçã Pérgola é elaborado com frutas da região de Campos de Cima da Serra, especialmente de pomares localizados em Vacaria, Campestre da Serra e Bom Jesus. Ele é integral; ou seja, sem adi...",
+    "description": "O suco de maçã Pérgola é elaborado com frutas da região de Campos de Cima da Serra, especialmente de pomares localizados em Vacaria, Campestre da Serra e Bom Jesus. Ele é integral; ou seja, sem adição de água, açúcares ou qualquer tipo de conservantes. Seu aroma é agradável e sutil, e em boca ele tem bom equilíbrio entre a doçura e a acidez, tornando-o fácil e prazeroso de beber. Em dias quentes, experimente com bastante gelo e umas gotas de limão. Um acompanhamento delicioso para lanches e sobremesas!",
     "badge": null,
     "featured": false
   },
@@ -1972,7 +1972,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 37,
     "image": "/uploads/2025/07/mel-1kg-favo-de-mel-pote-vidro-com-favo.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto. O favo inserido no seu interior remete à infância de muitos, que costumavam mascar um delicioso pedaço de favo na boca até virar uma bolinha de cera! O favo do mel pode ainda ser utilizado para decorar lindamente sobremesas, pratos ou antepastos; use a sua criatividade!\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -1985,7 +1985,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 46,
     "image": "/uploads/2025/07/mel-com-favo-vidro-favo-de-mel-700g.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto. O favo inserido no seu interior remete à infância de muitos, que costumavam mascar um delicioso pedaço de favo na boca até virar uma bolinha de cera! O favo do mel pode ainda ser utilizado para decorar lindamente sobremesas, pratos ou antepastos; use a sua criatividade!\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -1998,7 +1998,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 86,
     "image": "/uploads/2025/07/mel-450g-favo-de-mel-pote-vidro-com-favo.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto. O favo inserido no seu interior remete à infância de muitos, que costumavam mascar um delicioso pedaço de favo na boca até virar uma bolinha de cera! O favo do mel pode ainda ser utilizado para decorar lindamente sobremesas, pratos ou antepastos; use a sua criatividade!\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2011,7 +2011,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 28,
     "image": "/uploads/2025/07/pote-vidro-mel-700g-mato-2-favo-de-mel.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto.\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2024,7 +2024,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 43,
     "image": "/uploads/2025/06/mel-sem-favo-450g-favo-de-mel.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto.\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2037,7 +2037,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 87,
     "image": "/uploads/2025/07/pote-mel-plastico-1k-favo-de-mel.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto.\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2050,7 +2050,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 25,
     "image": "/uploads/2025/07/bisnaga-mel-500g-favo-de-mel-plastico.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto. Embalagem super prática na forma de bisnaga, que possibilita extrair o produto sem a necessidade de talheres, dosando perfeitamente a quantidade desejada.\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2063,7 +2063,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 34,
     "image": "/uploads/2025/07/pote-plastico-mel-500g-favo-de-mel.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto.\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2076,7 +2076,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 51,
     "image": "/uploads/2025/07/mel-250g-favo-de-mel-pote-plastico-sem-favo.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto.\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2089,7 +2089,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 92,
     "image": "/uploads/2025/07/Vinho-Branco-de-Mesa-Seco-Niagara-Seco-Vilena-750ml.png",
-    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, ...",
+    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, que lembram flores brancas e frutas tropicais maduras. Ao paladar, um vinho fresco, leve, jovem e equilibrado, com um sabor que remete à uva Niágara Branca. Acompanha saladas, carnes brancas, queijos leves, risotos e massas pouco condimentadas. No entanto, ele acaba sendo ideal com pratos típicos da culinária italiana da Serra gaúcha, como sopa de capeletti , queijo frito, tortei de abóbora, galeto e costelinha de porco assada!",
     "badge": null,
     "featured": false
   },
@@ -2102,7 +2102,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 37,
     "image": "/uploads/2025/07/Vinho-Branco-de-Mesa-Suave-Niagara-Suave-Vilena-750ml.png",
-    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, ...",
+    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, que remetem a flores brancas e frutas tropicais maduras. Ao paladar é um vinho macio e doce, de corpo leve, refrescante e equilibrado, lembrando o sabor da uva Niágara Branca. Acompanha entradas, pratos leves, saladas, batatas rústicas e sobremesas.",
     "badge": null,
     "featured": false
   },
@@ -2115,7 +2115,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 28,
     "image": "/uploads/2025/07/Vinho-Tinto-de-Mesa-Seco-Vilena-Bordo-Seco-750ml.png",
-    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade ...",
+    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade de uva Bordô. Em boca é persistente, intenso e de acidez equilibrada. Acompanha carnes vermelhas grelhadas, queijos fortes, massas com molhos condimentados, embutidos e hambúrguer. No entanto, ele acaba sendo ideal com pratos típicos da culinária italiana da Serra gaúcha, como sopa de capeletti , polenta brustolada, galeto e costelinha de porco assada!",
     "badge": null,
     "featured": false
   },
@@ -2128,7 +2128,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 85,
     "image": "/uploads/2025/06/Vinto-de-Mesa-Tinto-Suave-Vilena-750.png",
-    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade ...",
+    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade de uva Bordô. Ao paladar apresenta agradável frescor, é macio e doce, com boa estrutura e equilíbrio. Acompanha petiscos, pratos leves do dia-a-dia, pizza e sobremesas.",
     "badge": null,
     "featured": false
   },
@@ -2141,7 +2141,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 85,
     "image": "/uploads/2025/07/Vinho-Branco-de-Mesa-Seco-Niagara-Seco-Vilena-1l.png",
-    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, ...",
+    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, que lembram flores brancas e frutas tropicais maduras. Ao paladar, um vinho fresco, leve, jovem e equilibrado, com um sabor que remete à uva Niágara Branca. Acompanha saladas, carnes brancas, queijos leves, risotos e massas pouco condimentadas. No entanto, ele acaba sendo ideal com pratos típicos da culinária italiana da Serra gaúcha, como sopa de capeletti , queijo frito, tortei de abóbora, galeto e costelinha de porco assada!",
     "badge": null,
     "featured": false
   },
@@ -2154,7 +2154,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 30,
     "image": "/uploads/2025/07/Vinho-Branco-de-Mesa-Suave-Niagara-Suave-Vilena-1l.png",
-    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, ...",
+    "description": "Vinho elaborado com uvas predominantemente Niágara Branca, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração amarela palha. Ao nariz, aromas típicos do varietal, que remetem a flores brancas e frutas tropicais maduras. Ao paladar é um vinho macio e doce, de corpo leve, refrescante e equilibrado, lembrando o sabor da uva Niágara Branca. Acompanha entradas, pratos leves, saladas, batatas rústicas e sobremesas.",
     "badge": null,
     "featured": false
   },
@@ -2167,7 +2167,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 63,
     "image": "/uploads/2025/07/Vinho-Tinto-de-Mesa-Seco-Vilena-Bordo-Seco-1l-OK.png",
-    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade ...",
+    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade de uva Bordô. Em boca é persistente, intenso e de acidez equilibrada. Acompanha carnes vermelhas grelhadas, queijos fortes, massas com molhos condimentados, embutidos e hambúrguer. No entanto, ele acaba sendo ideal com pratos típicos da culinária italiana da Serra gaúcha, como sopa de capeletti , polenta brustolada, galeto e costelinha de porco assada!",
     "badge": null,
     "featured": false
   },
@@ -2180,7 +2180,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 41,
     "image": "/uploads/2025/07/Vinho-Fino-Tinto-Seco-Vilena-Bordo-Suave-1l.png",
-    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade ...",
+    "description": "Vinho elaborado com uvas predominantemente Bordô, provenientes de vinhedos da serra Gaúcha. Aspecto límpido e brilhante, com coloração violácea. Ao nariz, aroma frutado característico da variedade de uva Bordô. Ao paladar apresenta agradável frescor, é macio e doce, com boa estrutura e equilíbrio. Acompanha petiscos, pratos leves do dia-a-dia, pizza e sobremesas.",
     "badge": null,
     "featured": false
   },
@@ -2193,7 +2193,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 64,
     "image": "/uploads/2025/07/Vinho-Fino-Branco-Seco-Vilena-Moscato-Criollo.png",
-    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração amarela palha e reflexos es...",
+    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração amarela palha e reflexos esverdeados. Ao nariz remete a aromas aroma de frutas cítricas e de flores brancas como a da laranjeira, além de algo de maracujá. Em boca tem corpo médio e taninos agradáveis. Harmoniza com saladas, peixes, frutos do mar, sushi, carnes brancas e massas e risotos com molhos leves.",
     "badge": null,
     "featured": false
   },
@@ -2206,7 +2206,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 53,
     "image": "/uploads/2025/07/Vinho-Tinto-Fino-Vilena-Cabernet-Sauvignon.png",
-    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração rubi intensa. Ao nariz reme...",
+    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração rubi intensa. Ao nariz remete a aromas de frutas vermelhas, pimentão verde, especiarias e tostado. Ao paladar mostra bom volume de boca, com final macio e agradável. Harmoniza muito bem com embutidos curados ou defumados, carnes exóticas como cordeiro e javali, além de massas com molhos vermelhos.",
     "badge": null,
     "featured": false
   },
@@ -2219,7 +2219,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 28,
     "image": "/uploads/2025/06/SUAVE2.png",
-    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração rubi intensa. Ao nariz reme...",
+    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração rubi intensa. Ao nariz remete a aromas de frutas vermelhas, chocolate e especiarias. Em boca tem corpo médio e taninos agradáveis do paladar. Harmoniza perfeitamente com carnes grelhadas, pratos leves e pouco condimentados, queijos leves com pouca maturação como brie e mozarela de búfala, além de pizza.",
     "badge": null,
     "featured": false
   },
@@ -2232,7 +2232,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 63,
     "image": "/uploads/2025/07/vinho-tinto-tannat-vilena-750ml.png",
-    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração rubi violácea. Ao nariz rem...",
+    "description": "Vinho elaborado a partir de uvas provenientes de vinhedos da Serra gaúcha, localizados a 800 metros de altitude. Apresenta aspecto límpido e brilhante, com uma coloração rubi violácea. Ao nariz remete a aromas de frutas negras e vermelhas, além de tostado. Em boca tem bom volume, acidez equilibrada e taninos macios e agradáveis ao paladar. Harmoniza perfeitamente com pratos condimentados, carnes vermelhas e de caça, queijos encorpados como canastra, provolone e parmesão, além de um bom hambúrguer com carne de costela ou cordeiro.",
     "badge": null,
     "featured": false
   },
@@ -2245,7 +2245,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 87,
     "image": "/uploads/2025/07/Espumante-Dom-Olivio-claro.png",
-    "description": "Este belo chardonnay barricado é elaborado com uvas provenientes de vinhedos localizados no município de Santana do Livramento, na Campanha Gaúcha, fronteira com o Uruguai. Apresenta cor amarela pa...",
+    "description": "Este belo chardonnay barricado é elaborado com uvas provenientes de vinhedos localizados no município de Santana do Livramento, na Campanha Gaúcha, fronteira com o Uruguai. Apresenta cor amarela palha com reflexos esverdeados. Ao olfato, demonstra boa intensidade aromática, lembrando banana, abacaxi e pêssego. Em boca é amanteigado, aveludado e potente, traduzindo notas de frutas de polpa branca, baunilha e chocolate branco. Acompanhamento ideal para queijos maturados como brie e camembert, além de carnes brancas grelhadas, bacalhau, peixes assados e massas com molhos leves.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -2258,7 +2258,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 34,
     "image": "/uploads/2025/07/Vinho-Tinto-Fino-Dom-Olivio-Teroldego.png",
-    "description": "A Teroldego é uma casta italiana ainda pouco conhecida no Brasil, porém muito bem representada na linha Dom Olívio. As uvas são provenientes de vinhedos localizados no município de Bagé, na Campanh...",
+    "description": "A Teroldego é uma casta italiana ainda pouco conhecida no Brasil, porém muito bem representada na linha Dom Olívio. As uvas são provenientes de vinhedos localizados no município de Bagé, na Campanha Gaúcha, e vinificadas na vinícola Vilena, de Flores da Cunha. Possui coloração vermelha rubi intensa e brilhante, com reflexos violáceos. Ao nariz, aromas de frutas negras maduras como mirtilo e ameixa, evoluindo para especiarias como tabaco, cacau e café, com notas tostadas. Em boca apresenta complexidade e força; é encorpado, persistente e oferece taninos maduros. Harmoniza perfeitamente com queijos de média maturação e massas com molhos ricos e incrementados, além de, obviamente, todos os tipos de pratos com carnes vermelhas. Um grande vinho que, com certeza, irá lhe surpreender!",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -2271,7 +2271,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 24,
     "image": "/uploads/2025/07/Espumante-Vilena-Moscatel.png",
-    "description": "Espumante elaborado com os melhores clones da uva Moscato. Visualmente é límpido e brilhante, com uma coloração amarela esverdeada, e um perlage fino e consistente. Ao nariz, um elegante aroma adoc...",
+    "description": "Espumante elaborado com os melhores clones da uva Moscato. Visualmente é límpido e brilhante, com uma coloração amarela esverdeada, e um perlage fino e consistente. Ao nariz, um elegante aroma adocicado, que lembra notas florais e de mel. Em boca é delicado, refrescante, com excelente equilíbrio entre acidez e doçura. Harmoniza com doces e sobremesas, tais como geleias de frutas, fondue de chocolate, chesesecakes , petit gateau , brownie de chocolate e tortas.",
     "badge": null,
     "featured": false
   },
@@ -2284,7 +2284,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 30,
     "image": "/uploads/2025/07/Espumante-Vilena-Moscatel-Rose.png",
-    "description": "Espumante de aspecto límpido e brilhante, com uma coloração rosada intensa e perlage fino e consistente. Seu aroma adocicado lembra notas frutadas e florais, remetendo a mel e frutas tropicais. Em ...",
+    "description": "Espumante de aspecto límpido e brilhante, com uma coloração rosada intensa e perlage fino e consistente. Seu aroma adocicado lembra notas frutadas e florais, remetendo a mel e frutas tropicais. Em boca se mostra delicado e refrescante, apresentando excelente equilíbrio entre acidez e doçura. Experimente harmonizando com doces e sobremesas, em especial aqueles com sorvete ou calda de frutas vermelhas, ou ainda com uma simples e saborosa goiabada com queijo.",
     "badge": null,
     "featured": false
   },
@@ -2297,7 +2297,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 76,
     "image": "/uploads/2025/07/Espumante-Vilena-Brut.png",
-    "description": "Espumante elaborado pelo Método Charmat com uvas Chardonnay e Pinot Noir. Apresenta coloração amarela com reflexos esverdeados. Ao nariz, seu aroma complexo lembra frutas cítricas, levedura e pão t...",
+    "description": "Espumante elaborado pelo Método Charmat com uvas Chardonnay e Pinot Noir. Apresenta coloração amarela com reflexos esverdeados. Ao nariz, seu aroma complexo lembra frutas cítricas, levedura e pão tostado. Ao paladar apresenta boa refrescância, provocada pelo gás carbônico e acidez do produto. Final macio e bastante equilibrado. Acompanhamento para aperitivos leves, massas, pratos com frutos do mar e comidas orientais.",
     "badge": null,
     "featured": false
   },
@@ -2310,7 +2310,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 40,
     "image": "/uploads/2025/07/Espumante-Vilena-Brut-Rose.png",
-    "description": "Espumante elaborado pelo Método Charmat com uvas Chardonnay e Pinot Noir. Apresenta coloração rosada brilhante de média intensidade. Ao nariz, seu aroma é frutado, com notas cítricas e de frutas ve...",
+    "description": "Espumante elaborado pelo Método Charmat com uvas Chardonnay e Pinot Noir. Apresenta coloração rosada brilhante de média intensidade. Ao nariz, seu aroma é frutado, com notas cítricas e de frutas vermelhas, como cereja, amora e framboesa. Ao paladar é cremoso e refrescante, com acidez equilibrada. Ótimo para servir de aperitivo, também harmoniza muito bem com peixes, carnes magras, embutidos, presunto e pratos elaborados com queijos suaves.",
     "badge": null,
     "featured": false
   },
@@ -2323,7 +2323,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 27,
     "image": "/uploads/2025/07/Espumante-Dom-Olivio-Forza-Brut.png",
-    "description": "Elaborado pelo método tradicional com uvas Chardonnay e Pinot Noir, apresenta coloração amarela com reflexos dourados, visual límpido e brilhante e perlage bastante fina e persistente. Ao nariz rev...",
+    "description": "Elaborado pelo método tradicional com uvas Chardonnay e Pinot Noir, apresenta coloração amarela com reflexos dourados, visual límpido e brilhante e perlage bastante fina e persistente. Ao nariz revela uma complexidades de aromas onde se sobressaem o tostado e a levedura, além de toques de amêndoas e flores secas. Ao paladar possui grande volume de boca, resultado dos seus meses em contato com as leveduras, além de excelente frescor e cremosidade. Experimente esse belo espumante acompanhando pratos de peixes e frutos do mar, carnes brancas, massas com molho branco e queijos de média maturação. Para quem aprecia um espumante vibrante, complexo e muito elegante!",
     "badge": null,
     "featured": false
   },
@@ -2336,7 +2336,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 30,
     "image": "/uploads/2025/07/Espumante-Dom-Olivio-Forza-Brut-Rose.png",
-    "description": "Elaborado pelo método tradicional com uvas 100% Pinot Noir, apresenta visual límpido e brilhante, com perlage bastante fina e persistente. Sua linda coloração rosa salmão nos remete a aromas delica...",
+    "description": "Elaborado pelo método tradicional com uvas 100% Pinot Noir, apresenta visual límpido e brilhante, com perlage bastante fina e persistente. Sua linda coloração rosa salmão nos remete a aromas delicados florais e frutados, com leve toque de amêndoas. Na boca apresenta boa persistência, cremosidade e acidez notória e vibrante, porém equilibrada. Um coringa, que pode harmonizar com entradas e aperitivos, pratos à base de peixe e frutos do mar, carnes brancas e molhos leves. Para quem aprecia um espumante seco, fino e muito elegante!",
     "badge": null,
     "featured": false
   },
@@ -2349,7 +2349,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 59,
     "image": "/uploads/2025/07/Vilena-Cooler-Pessego.png",
-    "description": "Vinho saborizado de pêssego, límpido e brilhante, com coloração levemente alaranjada e aroma frutado de grande intensidade lembrando a identidade do pêssego. Ao paladar é doce, refrescante e equili...",
+    "description": "Vinho saborizado de pêssego, límpido e brilhante, com coloração levemente alaranjada e aroma frutado de grande intensidade lembrando a identidade do pêssego. Ao paladar é doce, refrescante e equilibrado. Bem gelado, é ideal para um happy hour, acompanhando lanches, ou ainda na composição de coquetéis.",
     "badge": null,
     "featured": false
   },
@@ -2362,7 +2362,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 84,
     "image": "/uploads/2025/07/Vilena-Cooler-Abacaxi.png",
-    "description": "Vinho saborizado de abacaxi, límpido e brilhante, com coloração amarela palha e aroma frutado de grande intensidade lembrando a identidade do abacaxi. Ao paladar é doce, refrescante e equilibrado. ...",
+    "description": "Vinho saborizado de abacaxi, límpido e brilhante, com coloração amarela palha e aroma frutado de grande intensidade lembrando a identidade do abacaxi. Ao paladar é doce, refrescante e equilibrado. Bem gelado, é ideal para um happy hour, acompanhando lanches, ou ainda na composição de coquetéis.",
     "badge": null,
     "featured": false
   },
@@ -2375,7 +2375,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 25,
     "image": "/uploads/2025/07/Vilena-Cooler-Morango.png",
-    "description": "Vinho saborizado de morango, límpido e brilhante, com coloração rosada e aroma frutado de grande intensidade lembrando a identidade do morango. Ao paladar é doce, refrescante e equilibrado. Bem gel...",
+    "description": "Vinho saborizado de morango, límpido e brilhante, com coloração rosada e aroma frutado de grande intensidade lembrando a identidade do morango. Ao paladar é doce, refrescante e equilibrado. Bem gelado, é ideal para um happy hour, acompanhando lanches, ou ainda na composição de coquetéis.",
     "badge": null,
     "featured": false
   },
@@ -2388,7 +2388,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 84,
     "image": "/uploads/2025/08/Banha-pote-15kg-Ludke.png",
-    "description": "\\r\\n\\r\\n\\r\\n\\r\\nA banha suína é uma das melhores gorduras a serem usadas na culinária. Por muito tempo foi demonizada pela falsa ciência, porém nossos avós não costumavam ter problemas cardiovascul...",
+    "description": "A banha suína é uma das melhores gorduras a serem usadas na culinária. Por muito tempo foi demonizada pela falsa ciência, porém nossos avós não costumavam ter problemas cardiovasculares. A verdade é que a gordura animal é extremamente benéfica e biodisponível ao nosso organismo; não existe nenhum estudo sério que a vincule a doenças cardiovasculares em seres humanos. É mito também que a gordura animal engorde, pois ela é convertida em energia e corpos cetônicos no nosso organismo, e não em gordura corporal (os responsáveis por isso são os açúcares e os carboidratos). Cozinhar com banha É SAUDÁVEL, NUTRITIVO e deixa seus pratos mais saborosos. Abandone os óleos vegetais refinados; estes sim são um veneno para a sua saúde.\n\nNutrientes encontrados na banha suína\n\nGorduras: A banha é uma fonte de gorduras monoinsaturadas, que são benéficas para a saúde cardiovascular, e também contém gorduras saturadas e poli-insaturadas.\n\nVitaminas: Apresenta vitaminas do complexo B, C, D e E. A vitamina D é importante para a absorção de cálcio.\n\nMinerais: Contém cálcio, fósforo e ferro.\n\nÁcidos graxos: É rica em ácido butírico, conhecido pelas suas propriedades anti-inflamatórias e por ajudar o intestino a funcionar melhor, o que melhora a imunidade.",
     "badge": "Artesanal",
     "featured": true
   },
@@ -2401,7 +2401,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 56,
     "image": "/uploads/2025/06/BANHA-600G-POTE-LUDKE.png",
-    "description": "\\r\\n\\r\\n\\r\\n\\r\\nA banha suína é uma das melhores gorduras a serem usadas na culinária. Por muito tempo foi demonizada pela falsa ciência, porém nossos avós não costumavam ter problemas cardiovascul...",
+    "description": "A banha suína é uma das melhores gorduras a serem usadas na culinária. Por muito tempo foi demonizada pela falsa ciência, porém nossos avós não costumavam ter problemas cardiovasculares. A verdade é que a gordura animal é extremamente benéfica e biodisponível ao nosso organismo; não existe nenhum estudo sério que a vincule a doenças cardiovasculares em seres humanos. É mito também que a gordura animal engorde, pois ela é convertida em energia e corpos cetônicos no nosso organismo, e não em gordura corporal (os responsáveis por isso são os açúcares e os carboidratos). Cozinhar com banha É SAUDÁVEL, NUTRITIVO e deixa seus pratos mais saborosos. Abandone os óleos vegetais refinados; estes sim são um veneno para a sua saúde.\n\nNutrientes encontrados na banha suína\n\nGorduras: A banha é uma fonte de gorduras monoinsaturadas, que são benéficas para a saúde cardiovascular, e também contém gorduras saturadas e poli-insaturadas.\n\nVitaminas: Apresenta vitaminas do complexo B, C, D e E. A vitamina D é importante para a absorção de cálcio.\n\nMinerais: Contém cálcio, fósforo e ferro.\n\nÁcidos graxos: É rica em ácido butírico, conhecido pelas suas propriedades anti-inflamatórias e por ajudar o intestino a funcionar melhor, o que melhora a imunidade.",
     "badge": "Artesanal",
     "featured": true
   },
@@ -2414,7 +2414,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 31,
     "image": "/uploads/2025/06/Linguica-Mista-Defumada-Ludke-kg-add-capa.png",
-    "description": "A lingüiça mista da Ludke é elaborada com carnes suínas e bovinas e, então, defumada à lenha, o que ajuda na preservação do alimento e agrega ao produto um sabor todo especial. Pode ser consumida s...",
+    "description": "A lingüiça mista da Ludke é elaborada com carnes suínas e bovinas e, então, defumada à lenha, o que ajuda na preservação do alimento e agrega ao produto um sabor todo especial. Pode ser consumida sem nenhum tipo de cozimento após isso, como se fosse um salame, ou também pode ser grelhada, assada, cozida ou frita, dependendo do seu gosto. Experimente grelhar no churrasco, fritar com cebola em rodelas e farofa, colocar no feijão e até comer pura com cuca, bem típico alemão! (para os \"estrangeiros\" lá de cima do país, a cuca é um tipo de pão doce, recheada ou não, com uma farofa doce e crocante por cima!).\n\n*O produto pode apresentar diferenças de textura, cor e sabor dependendo do tempo de cura. A venda do produto é em par; ou seja, duas \"pernas\" de lingüiça. O preço do produto se refere a 1kg de linguiça. Cada par de linguiça apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": true
   },
@@ -2427,7 +2427,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 59,
     "image": "/uploads/2025/08/Salame-de-carne-suina-defumada-peca-Ludke-na-tabua.png",
-    "description": "A lingüiça suía da Ludke é elaborada com partes nobres do animal e, então, defumada à lenha, o que ajuda na preservação do alimento e agrega ao produto um sabor todo especial. Pode ser consumida se...",
+    "description": "A lingüiça suía da Ludke é elaborada com partes nobres do animal e, então, defumada à lenha, o que ajuda na preservação do alimento e agrega ao produto um sabor todo especial. Pode ser consumida sem nenhum tipo de cozimento após isso, como se fosse um salame, ou também pode ser grelhada, assada, cozida ou frita, dependendo do seu gosto. Experimente grelhar no churrasco, fritar com cebola em rodelas e farofa, colocar no feijão e até comer pura com cuca, bem típico alemão! (para os \"estrangeiros\" lá de cima do país, a cuca é um tipo de pão doce, recheada ou não, com uma farofa doce e crocante por cima!).\n\n*O produto pode apresentar diferenças de textura, cor e sabor dependendo do tempo de cura. A venda do produto é em par; ou seja, duas \"pernas\" de lingüiça. O preço do produto se refere a 1kg de linguiça. Cada par de linguiça apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2440,7 +2440,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 34,
     "image": "/uploads/2025/08/Linguica-Especial-de-Pernil-peca-Ludke.png",
-    "description": "A lingüiça especial da Ludke é elaborada com pernil suíno e, então, defumada à lenha, que ajuda na preservação do alimento e agrega ao produto um sabor todo especial. É uma lingüiça mais magra que ...",
+    "description": "A lingüiça especial da Ludke é elaborada com pernil suíno e, então, defumada à lenha, que ajuda na preservação do alimento e agrega ao produto um sabor todo especial. É uma lingüiça mais magra que as tradicionais, sendo quase que exclusivamente CARNE. Pode ser consumida sem nenhum tipo de cozimento após isso, como se fosse um salame, ou também pode ser grelhada, assada, cozida ou frita, dependendo do seu gosto. Experimente grelhar no churrasco, fritar com cebola em rodelas e farofa, colocar no pão e até comer pura com cuca, bem típico alemão! (para os \"estrangeiros\" lá de cima do país, a cuca é um tipo de pão doce, recheada ou não, com uma farofa doce e crocante por cima!).\n\n*O produto pode apresentar diferenças de textura, cor e sabor dependendo do tempo de cura. A venda do produto é por peça de lingüiça. O preço do produto se refere a 1kg de linguiça. Cada peça apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2453,7 +2453,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 68,
     "image": "/uploads/2025/06/Salame-Tipo-Italiano-Defumado-Ludke-kg-capa.png",
-    "description": "O salame tipo italiano da Lüdke é feito com temperos selecionados e defumação à lenha, o que lhe confere um gostinho todo especial. Ideal para preparar tábuas de frios, pizzas, sanduíches, ou aquel...",
+    "description": "O salame tipo italiano da Lüdke é feito com temperos selecionados e defumação à lenha, o que lhe confere um gostinho todo especial. Ideal para preparar tábuas de frios, pizzas, sanduíches, ou aquela tua receita especial!\n\n*O produto pode apresentar diferenças de textura, cor e sabor dependendo do tempo de cura. A venda do produto é por peça de salame. O preço do produto se refere a 1kg de salame. Cada peça apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2466,7 +2466,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 68,
     "image": "/uploads/2025/06/Salame-tipo-italiano-defumado-fatiado-ludke-100g.png",
-    "description": "O salame tipo italiano da Lüdke com toda a praticidade de já estar fatiado. Feito com temperos selecionados e defumação à lenha, o que lhe confere um gostinho todo especial. Ideal para preparar rap...",
+    "description": "O salame tipo italiano da Lüdke com toda a praticidade de já estar fatiado. Feito com temperos selecionados e defumação à lenha, o que lhe confere um gostinho todo especial. Ideal para preparar rapidamente tábuas de frios, pizzas, sanduíches, ou aquela tua receita especial!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2479,7 +2479,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 30,
     "image": "/uploads/2025/08/Bacon-Defumado-Ludke.png",
-    "description": "O bacon em pedaço da Lüdke é produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. A carne utilizada para sua confecção é o per...",
+    "description": "O bacon em pedaço da Lüdke é produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. A carne utilizada para sua confecção é o pernil suíno. Possui mais carne que gordura e é moderadamente salgado. Ideal para o preparo de diversos pratos, como feijoadas, sopas, recheio de tortas salgadas, massa carbonara, carnes assadas, salada de radite com vinagre, ou onde mais desejar incrementar aquela tua receita especial! E como dizem por aí: bacon é vida!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação. A venda do produto é por pedaço de bacon. O preço do produto se refere a 1kg de bacon. Cada pedaço apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2492,7 +2492,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 58,
     "image": "/uploads/2025/08/Bacon-fatiada-Ludke-200g.png",
-    "description": "O bacon fatiado da Lüdke é produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. A carne utilizada para sua confecção é a barri...",
+    "description": "O bacon fatiado da Lüdke é produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. A carne utilizada para sua confecção é a barriga suína, que possui um perfeito entremeado de carne e gordura, ideal para o bacon. Seu formato, longo e fino, é perfeito para aquele café-da-manhã com ovos, ou ainda para preparar assados e grelhados, enrolando as fatias ao redor do frango, das salsichas e lingüiças, dos cortes bovinos e até do bacalhau, conferindo suculência e sabor extra aos seus pratos! E como dizem por aí: bacon é vida!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2505,7 +2505,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 37,
     "image": "/uploads/2025/08/Bacon-em-cubos-Ludke-pcte.png",
-    "description": "O bacon em cubos da Lüdke é para quem quer praticidade e ganhar tempo na cozinha. Produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito e...",
+    "description": "O bacon em cubos da Lüdke é para quem quer praticidade e ganhar tempo na cozinha. Produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. Ideal para o preparo de diversos pratos, como feijoadas, sopas, recheio de tortas salgadas e pastéis, massa carbonara, carnes assadas, salada de radite com vinagre, ou onde mais desejar incrementar aquela tua receita especial! E como dizem por aí: bacon é vida!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2518,7 +2518,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 46,
     "image": "/uploads/2025/08/Bacon-em-cubos-Ludke.png",
-    "description": "O bacon em cubos da Lüdke é para quem quer praticidade e ganhar tempo na cozinha. Produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito e...",
+    "description": "O bacon em cubos da Lüdke é para quem quer praticidade e ganhar tempo na cozinha. Produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. Ideal para o preparo de diversos pratos, como feijoadas, sopas, recheio de tortas salgadas e pastéis, massa carbonara, carnes assadas, salada de radite com vinagre, ou onde mais desejar incrementar aquela tua receita especial! E como dizem por aí: bacon é vida!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2531,7 +2531,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 26,
     "image": "/uploads/2025/06/Costela-Defumada-de-Suino-Ludke-kg-frente.png",
-    "description": "A costela em pedaço da Lüdke é produzida artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. Após o cozimento, é bastante fácil de desf...",
+    "description": "A costela em pedaço da Lüdke é produzida artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. Após o cozimento, é bastante fácil de desfiar, podendo ser usada em diversos pratos como escondidinhos, risotos, feijoada, ensopados, cremes, refogados, sanduíches, ou onde mais desejar incrementar aquela tua receita especial!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação. A venda do produto é por pedaço de costela. O preço do produto se refere a 1kg de costela. Cada pedaço apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2544,7 +2544,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 38,
     "image": "/uploads/2025/06/Lombo-Defumado-de-Suino-Ludke-kg.png",
-    "description": "O lombo suíno da Lüdke é produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. Macio, tenro, sutilmente salgado; é ideal para s...",
+    "description": "O lombo suíno da Lüdke é produzido artesanalmente, com temperos e especiarias, além da defumação à lenha, o que lhe confere um sabor muito especial. Macio, tenro, sutilmente salgado; é ideal para servir em tábuas de frios, fazer sanduíches, consumir com figos, ou incrementar aquela tua receita especial!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação. A venda do produto é por pedaço de lombo. O preço do produto se refere a 1kg de lombo. Cada pedaço apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2557,7 +2557,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 73,
     "image": "/uploads/2025/06/Copa-Defumada-Ludke-kg-principal.png",
-    "description": "A  tradicional copa da Lüdke, amarrada na cordinha, tem uma combinação de temperos, aliada à defumada à lenha, que  confere um rico sabor a este produto, perfeito para tábuas de frio e sanduíches, ...",
+    "description": "A tradicional copa da Lüdke, amarrada na cordinha, tem uma combinação de temperos, aliada à defumada à lenha, que confere um rico sabor a este produto, perfeito para tábuas de frio e sanduíches, ou ainda para incrementar as tuas receitas!\n\n*O produto pode apresentar diferenças de textura, cor e sabor dependendo do tempo de cura. A venda do produto é por peça de copa. O preço do produto se refere a 1kg de copa. Cada peça apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2570,7 +2570,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 45,
     "image": "/uploads/2025/06/copa-fatiada-brehm.png",
-    "description": "A  deliciosa copa da Lüdke com a praticidade de já estar fatiada na espessura ideal. Tenra e macia, com uma combinação de temperos, aliada à defumada à lenha, confere um rico sabor a esta copa, per...",
+    "description": "A deliciosa copa da Lüdke com a praticidade de já estar fatiada na espessura ideal. Tenra e macia, com uma combinação de temperos, aliada à defumada à lenha, confere um rico sabor a esta copa, perfeito para tábuas de frio e sanduíches, ou ainda para incrementar as tuas receitas!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2583,7 +2583,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 27,
     "image": "/uploads/2025/06/linguica-calabresa.png",
-    "description": "A linguiça calabresa da Lüdke é fina, com mas ou menos 25cm de comprimento. É defumada à lenha e temperada com várias especiarias, que lhe conferem uma sabor todo especial. Os pacotes a vácuo possu...",
+    "description": "A linguiça calabresa da Lüdke é fina, com mas ou menos 25cm de comprimento. É defumada à lenha e temperada com várias especiarias, que lhe conferem uma sabor todo especial. Os pacotes a vácuo possuem 04 unidades.\n\nExperimente assada ou grelhada, como aperitivo com farofa e uma boa cerveja, ou ainda para fazer um cachorro quente especial, recheando assados ou colocando em pizzas ou massas. Já pensou ela grelhada, com uma tira de bacon Lüdke em volta dela?\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação. A venda do produto é por pacote com 4 unidades de lingüiça. O preço do produto se refere a 1kg de lingüiça. Cada pacote apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2596,7 +2596,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 28,
     "image": "/uploads/2025/06/Salsicha-Bock-Ludke-kg.png",
-    "description": "Bockwurst (Salsicha Bock, no Brasil) é um tipo de salsicha oriundo da culinária da Alemanha. Durante a fabricação, a carne da salsicha é cozida e usada para encher a tripa. Em seguida, o produto é ...",
+    "description": "Bockwurst (Salsicha Bock, no Brasil) é um tipo de salsicha oriundo da culinária da Alemanha. Durante a fabricação, a carne da salsicha é cozida e usada para encher a tripa. Em seguida, o produto é defumado à lenha; esse processo dá a salsicha o seu tom alaranjado. Originalmente, a salsicha bock era consumida com cerveja do tipo bock e é normalmente servida com mostarda quente. Sendo uma salsicha de invólucro comestível, é normalmente escaldada em água fervente, podendo também ser grelhada. Quando é muito cozida, o invólucro pode abrir-se. Idealmente, dever parar-se de cozer antes disso acontecer, para evitar que a salsicha perca sabor para a água. Experimente acompanhada de mostardas, conservas, chucrute, ketchup, ou o molho da tua preferência.\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação. A venda do produto é por pacote com 3 unidades de salsicha. O preço do produto se refere a 1kg de salsicha. Cada pacote apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2609,7 +2609,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 72,
     "image": "/uploads/2025/06/Salsicha-Viena-Ludke-kg.png",
-    "description": "A Salsicha Viena vem do nome \\\"Wiener\\\", que remete a sua origem que é da cidade de Viena, na Aústria. Feita com carne suína selecionada, sem ser mecanicamente processada, e defumada à lenha, a Sal...",
+    "description": "A Salsicha Viena vem do nome \"Wiener\", que remete a sua origem que é da cidade de Viena, na Aústria. Feita com carne suína selecionada, sem ser mecanicamente processada, e defumada à lenha, a Salsicha Viena da Lüdke de assemelha a sua salsicha Bock em textura e aparência, diferenciando-se nos temperos; a Viena é uma pouco mais temperada que a Boçk. Pode ser consumida grelhada ou cozida, sendo sua tripa comestível. Quando cozida em excesso, sua tripa pode se romper, perdendo sabor na água; logo, o ideal é evitar que isso aconteça. Experimente acompanhada de mostardas, conservas, chucrute, ketchup, ou o molho da tua preferência. Um belo cachorro quente com esta salsicha fica espetacular!\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação. A venda do produto é por pacote com 3 unidades de salsicha. O preço do produto se refere a 1kg de salsicha. Cada pacote apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2622,7 +2622,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 25,
     "image": "/uploads/2025/06/Salsicha-Frankfurt-Ludke-kg.png",
-    "description": "Diferente das salsichas industrializadas, a Frankfurt tem uma mordida firme, mas com um interior delicado. O sabor é equilibrado: a leveza dos temperos não sobrecarrega o paladar, permitindo que o ...",
+    "description": "Diferente das salsichas industrializadas, a Frankfurt tem uma mordida firme, mas com um interior delicado. O sabor é equilibrado: a leveza dos temperos não sobrecarrega o paladar, permitindo que o gosto da carne de porco se destaque. Além disso, essa salsicha é defumada à lenha. Apesar de sua origem tradicional, a salsicha Frankfurt é extremamente versátil, permitindo o uso em vários pratos. O ingrediente que a destaca das demais salsichas é o cardamono, muito usado na culinária alemã. É ideal para a elaboração de cachorros-quentes gourmet !\n\n*O produto pode apresentar diferenças de cor dependendo do tempo de defumação. A venda do produto é por pacote com 4 unidades de salsicha. O preço do produto se refere a 1kg de salsicha. Cada pacote apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   },
@@ -2635,7 +2635,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 86,
     "image": "/uploads/2025/07/figos-em-calda-casa-girelli.png",
-    "description": "Produzido artesanalmente, porém com alto controle sanitário e de qualidade, este figo em calda é diferenciado. Primeiro, a variedade utilizada é a \\\"Roxo de Valinhos\\\", que resulta num figo macio, ...",
+    "description": "Produzido artesanalmente, porém com alto controle sanitário e de qualidade, este figo em calda é diferenciado. Primeiro, a variedade utilizada é a \"Roxo de Valinhos\", que resulta num figo macio, porém firme, muito saboroso, lembrando um pouco doce de leite, com um leve toque herbáceo da folha de figo. Simplesmente delicioso! Experimente com nata, recheando bolos e tortas, acompanhando presuntos ou queijo brie , ou ainda em cobertura de pizzas doces.",
     "badge": null,
     "featured": false
   },
@@ -2648,7 +2648,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 78,
     "image": "/uploads/2025/07/geleia-de-figo-com-nozes-casa-girelli.png",
-    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente o sabor do figo e da textura da noz pecan. Um produto de qualidade gourmet que não pode falar no...",
+    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente o sabor do figo e da textura da noz pecan. Um produto de qualidade gourmet que não pode falar no seu café da manhã ou da tarde! Experimente com nata em um pão, ou ainda com um bom queijo colonial. Sua linda embalagem é perfeita para dar de presente, ou compor cestas de café da manhã!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2661,7 +2661,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 25,
     "image": "/uploads/2025/07/geleia-de-frutas-vermelhas-casa-girelli.png",
-    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente os sabores do morango, da amora silvestre e da framboesa. Um produto de qualidade gourmet que nã...",
+    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente os sabores do morango, da amora silvestre e da framboesa. Um produto de qualidade gourmet que não pode falar no seu café da manhã ou da tarde! Você pode ainda usar como cobertura de cheesecakes ou sorvetes. Sua linda embalagem é perfeita para dar de presente, ou compor cestas de café da manhã!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2674,7 +2674,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 57,
     "image": "/uploads/2025/07/geleia-de-laranja-casa-girelli.png",
-    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente a doçura com o frescor da laranja, além de um toque especial das raspas das cascas. Um produto d...",
+    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente a doçura com o frescor da laranja, além de um toque especial das raspas das cascas. Um produto de qualidade gourmet que não pode faltar no seu café da manhã ou da tarde! Além do consumo com pães e torradas, experimente também acompanhando carne suína ou de aves. Sua linda embalagem é perfeita para dar de presente, ou compor cestas de café da manhã!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2687,7 +2687,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 28,
     "image": "/uploads/2025/07/geleia-de-limao-siciliano-casa-girelli.png",
-    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente a doçura com o frescor do limão siciliano, além de um toque especial das raspas das cascas. Um p...",
+    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente a doçura com o frescor do limão siciliano, além de um toque especial das raspas das cascas. Um produto de qualidade gourmet que não pode faltar no seu café da manhã ou da tarde! Além do consumo com pães e torradas, experimente também acompanhando filé de peixes de mar, peito de frango ou carne suína. Decora e agrega valor a sobremesas como mousse e tortinha de limão. Sua linda embalagem é perfeita para dar de presente, ou compor cestas de café da manhã!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2700,7 +2700,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 54,
     "image": "/uploads/2025/07/abobora-em-calda-casa-girelli.png",
-    "description": "Produzido artesanalmente, porém com alto controle sanitário e de qualidade, esta abóbora em calda é diferenciada. Seus pedaços em cubos são macios, com uma leve casquinha exterior, resultado da sua...",
+    "description": "Produzido artesanalmente, porém com alto controle sanitário e de qualidade, esta abóbora em calda é diferenciada. Seus pedaços em cubos são macios, com uma leve casquinha exterior, resultado da sua \"queima\" na cal, uma técnica antiga usada por doceiras experientes e que confere uma deliciosa textura ao doce. A calda é no ponto ideal de doçura, sem exageros. Uma sobremesa muito saborosa, que pode ser apreciada especialmente com nata, requeijão e queijos do tipo colonial, mussarela, minas (curado ou não) e tantos outros! Uma delícia que irá lembrá-lo de sua infância e de sua avó!",
     "badge": null,
     "featured": false
   },
@@ -2713,7 +2713,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 47,
     "image": "/uploads/2025/07/pepinos-em-conserva-500g-casa-girelli.png",
-    "description": "Esta conserva de pepinos da casa Girelli é diferenciada. Os pepinos são todos pequenos e uniformes, e a sua crocância é vidente quando tu mordes um pepino e ele faz \\\"ploc\\\"! Como deve ser! O vinag...",
+    "description": "Esta conserva de pepinos da casa Girelli é diferenciada. Os pepinos são todos pequenos e uniformes, e a sua crocância é vidente quando tu mordes um pepino e ele faz \"ploc\"! Como deve ser! O vinagre é na medida ideal, sem deixar a conserva ácida, e as especiarias adicionadas deixam o peino ainda mais gostoso! Não deixe faltar essa delícia na sua casa; tenha sempre para servir como petisco em churrascos, ou como entrada para qualquer ocasião. Pode ser servido ainda em saladas, ou como recheio de sanduíches e tortas frias!",
     "badge": null,
     "featured": false
   },
@@ -2726,7 +2726,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 85,
     "image": "/uploads/2025/07/geleia-de-uva-casa-girelli.png",
-    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia expressa o delicioso sabor da variedade Isabel. Um produto tradicional, porém de qualidade gourmet, que não pode faltar...",
+    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia expressa o delicioso sabor da variedade Isabel. Um produto tradicional, porém de qualidade gourmet, que não pode faltar no seu café da manhã ou da tarde! Além do consumo com pães e torradas, experimente também com queijo ou nata, decorando um cheesecake , ou ainda acompanhando carnes de caça. Sua linda embalagem é perfeita para dar de presente, ou compor cestas de café da manhã!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2739,7 +2739,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 44,
     "image": "/uploads/2025/07/geleia-de-pimenta-com-abacaxi-casa-girelli.png",
-    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente o sabor e o frescor do abacaxi, com o toque apimentado. Um produto de qualidade gourmet que não ...",
+    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina deliciosamente o sabor e o frescor do abacaxi, com o toque apimentado. Um produto de qualidade gourmet que não pode faltar no seu café da manhã ou da tarde! Além do consumo com pães e torradas, experimente também com filé de peixes de mar, carne de frango ou carne suína. Em saladas verdes, queijo brie , ou batatas doce ou inglesa (cozidas ou fritas), fica maravilhoso. Sua linda embalagem é perfeita para dar de presente, ou compor cestas de café da manhã!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2752,7 +2752,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 48,
     "image": "/uploads/2025/07/geleia-de-morango-com-espumante-casa-girelli.png",
-    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina o frescor do morango com a delicadeza de um fino espumante brut. Um produto de qualidade gourmet, que não pode ...",
+    "description": "Elaborada artesanalmente com ingredientes da mais alta qualidade, essa geléia combina o frescor do morango com a delicadeza de um fino espumante brut. Um produto de qualidade gourmet, que não pode faltar no seu café da manhã ou da tarde! Acompanhamento ideal para pães, torradas, queijo brie , queijos frescos e ácidos (em especial de cabra, ricota ou tipo quark ), ou ainda como cobertura de sorvetes de creme ou chocolate amargo. Sua linda embalagem é perfeita para dar de presente, ou compor cestas de café da manhã!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2765,7 +2765,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 19,
     "image": "/uploads/2025/07/Vinho-Zanotto-Gewurztraminer-750ml-site.png",
-    "description": "Elaborado com a variedade símbolo da região da Alsace, este Gewürztraminer é elaborado a partir de uvas colhidas e selecionadas manualmente. Visualmente, é de cor amarela com reflexos esverdeados, ...",
+    "description": "Elaborado com a variedade símbolo da região da Alsace , este Gewürztraminer é elaborado a partir de uvas colhidas e selecionadas manualmente. Visualmente, é de cor amarela com reflexos esverdeados, límpido e brilhante. Ao nariz, apresenta aromas intensos de frutas como lichia e pêssego branco, além de algo cítrico. Possui também notas de rosas e, em anos de maior maturação, um aroma característico de batata doce cozida. Em boca é de corpo mediano, com acidez e doçura equilibradas e uma delicada picância que lembra gengibre. Seu final é bastante persistente. Devido a sua potência de aromas e intensidade, este vinho harmoniza muito bem com pratos asiáticos, indianos e chineses, além de queijos leves, carnes brancas e sopas cremosas.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -2778,7 +2778,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 29,
     "image": "/uploads/2025/07/VILENA-OCEAN-1.png",
-    "description": "O vinho frisante é aquele vinho levemente gaseificado, ficando um meio termo entre o espumante e o vinho tranquilo (sem gás). Este frisante, em questão, é feito com a aromática uva Moscato, cujo vi...",
+    "description": "O vinho frisante é aquele vinho levemente gaseificado, ficando um meio termo entre o espumante e o vinho tranquilo (sem gás). Este frisante, em questão, é feito com a aromática uva Moscato, cujo visual apresenta uma tonalidade amarela esverdeada. Ao nariz exibe aromas tropicais intensos, e em boca tem acidez e doçura equilibradas, proporcionando boa refrescância quando tomado na temperatura correta. Um ótimo produto para ser servido como aperitivo, acompanha canapés, saladas com frutas e sobremesas.",
     "badge": null,
     "featured": false
   },
@@ -2791,7 +2791,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 20,
     "image": "/uploads/2025/07/Doce-de-Leite-Tradicional-Sul-Leite-300g.png",
-    "description": "Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uruguai, o  doce de leite tradicional da Cooperativa Sulleite pode ser equiparado aos melhor...",
+    "description": "Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uruguai, o doce de leite tradicional da Cooperativa Sulleite pode ser equiparado aos melhores doces de leite produzidos no Uruguai e Argentina. Elaborado a partir de uma receita caseira, apresenta uma consistência pastosa e um sabor inigualável. Sua doçura é suave e equilibrada, pois NÃO é adicionado a ele glicose de milho. Maravilhoso se consumido puro. ou combinado com pães, bolachas, brioches, pedaços de coco fresco ou desidratado, banana, maçã, queijos, chocolate amargo, nibs de cacau, ovomaltine... Enfim, parece que tudo fica gostoso com doce de leite!\n\nFicou em 1° lugar na categoria Agroindústria na Expointer de 2022.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2804,7 +2804,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 77,
     "image": "/uploads/2025/07/Doce-de-Leite-Tradicional-Sul-Leite-700g.png",
-    "description": "Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uruguai, o  doce de leite tradicional da Cooperativa Sulleite pode ser equiparado aos melhor...",
+    "description": "Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uruguai, o doce de leite tradicional da Cooperativa Sulleite pode ser equiparado aos melhores doces de leite produzidos no Uruguai e Argentina. Elaborado a partir de uma receita caseira, apresenta uma consistência pastosa e um sabor inigualável. Sua doçura é suave e equilibrada, pois NÃO é adicionado a ele glicose de milho. Maravilhoso se consumido puro, ou combinado com pães, bolachas, brioches, pedaços de coco fresco ou desidratado, banana, maçã, queijos, chocolate amargo, nibs de cacau, ovomaltine... Enfim, parece que tudo fica gostoso com doce de leite!\n\nFicou em 1° lugar na categoria Agroindústria na Expointer de 2022.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2817,7 +2817,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 56,
     "image": "/uploads/2025/07/Alfajor-de-Chocolate-Preto-Sul-Leite-60g-galeria-2.png",
-    "description": "Você não precisa mais ir até a Argentina ou o Uruguai para degustar um legítimo Alfajor! Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uru...",
+    "description": "Você não precisa mais ir até a Argentina ou o Uruguai para degustar um legítimo Alfajor! Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uruguai, o alfajor da Cooperativa Sulleite pode ser equiparado aos melhores alfajores produzidos no Uruguai e Argentina. Macios, com casquinha crocante de chocolate ao leite e chocolate amargo, com muito recheio de doce de leite Sulleite! Deliciosos!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2830,7 +2830,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 34,
     "image": "/uploads/2025/07/Caixa-de-Alfajor-de-Chocolate-Preto-Sul-Leite-60g-16-unid.png",
-    "description": "Você não precisa mais ir até a Argentina ou o Uruguai para degustar um legítimo Alfajor! Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uru...",
+    "description": "Você não precisa mais ir até a Argentina ou o Uruguai para degustar um legítimo Alfajor! Produzido no extremo sul do estado do RS, no município de Santa Vitória do Palmar, quase fronteira com o Uruguai, o alfajor da Cooperativa Sulleite pode ser equiparado aos melhores alfajores produzidos no Uruguai e Argentina. Macios, com casquinha crocante de chocolate ao leite e chocolate amargo, com muito recheio de doce de leite Sulleite! Deliciosos!",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2843,7 +2843,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 63,
     "image": "/uploads/2025/07/mel-1kg-favo-de-mel-pote-vidro-sem-favo.png",
-    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \\\"silvestre\\\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipt...",
+    "description": "O mel da marca Favo de Mel é oriundo de vários tipos de florada, com predominância \"silvestre\", sendo mais intenso e escuro que o mel de laranjeira, porém mais suave e claro que o mel de eucalipto.\n\nEste mel é certificadamente PURO, possuindo os selos S.I.M. e SUSAF-RS, além do selo \"Sabor Gaúcho\", que confere qualidade e procedência do produto, com garantia de geração de renda e emprego no meio rural e preservação do meio ambiente.",
     "badge": null,
     "featured": false
   },
@@ -2856,7 +2856,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 50,
     "image": "/uploads/2025/07/Abobrinha-italiana-em-conserva-Casa-Girelli-500g.png",
-    "description": "A Abobrinha Italiana em conserva da Casa Girelli é mais um produto diferente e inusitado para os amantes de conservas. Um pouco mais acentuada no vinagre, porém com sabor sutil e delicado, esta con...",
+    "description": "A Abobrinha Italiana em conserva da Casa Girelli é mais um produto diferente e inusitado para os amantes de conservas. Um pouco mais acentuada no vinagre, porém com sabor sutil e delicado, esta conserva é ideal como entrada para atiçar o paladar (e a fome!). Acompanha todos os pratos comuns à mesa dos brasileiros, como arroz e feijão, e obviamente, os típicos coloniais da Serra Gaúcha, como massas, galeto, sopa de capeletti e churrasco.",
     "badge": null,
     "featured": false
   },
@@ -2882,7 +2882,7 @@ export const products: Product[] = [
     "rating": 4.7,
     "reviews": 33,
     "image": "/uploads/2025/08/vinho-zanotto-merlot-750mk.png",
-    "description": "Vinho de coloração vermelha granada, límpida e brilhante. Aromas de frutas vermelhas (framboesa, ameixa e cereja), frutas cristalizadas e secas, cassis, especiarias, baunilha, chocolate e café. Ao ...",
+    "description": "Vinho de coloração vermelha granada, límpida e brilhante. Aromas de frutas vermelhas (framboesa, ameixa e cereja), frutas cristalizadas e secas, cassis, especiarias, baunilha, chocolate e café. Ao paladar apresenta sabor intenso, com acidez mediana, além de taninos aveludados e marcantes e boa permanência em boca. Harmoniza com carnes assadas de gado, aves e cordeiro, além de peixes como atum e salmão. Ótimo também com frios como copa, salame e queijos não picantes, e ainda com massas com molhos vermelhos e pizzas.",
     "badge": "Reserva Especial",
     "featured": false
   },
@@ -2895,7 +2895,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 84,
     "image": "/uploads/2025/08/Framboesas-Congeladas-Tche-Emporio-Gaucho-500g.png",
-    "description": "\\r\\nAs framboesas são frutos vermelhos comestíveis da framboeseira (gênero Rubus), originárias da Europa e Ásia, e cultivadas em regiões de clima temperado. São ricas em antioxidantes (como as anto...",
+    "description": "As framboesas são frutos vermelhos comestíveis da framboeseira (gênero Rubus), originárias da Europa e Ásia, e cultivadas em regiões de clima temperado. São ricas em antioxidantes (como as antocianinas, que dão a cor vermelha, e outros compostos que combatem o stress oxidativo e a inflamação), vitaminas (como a \"C\", a \"K\" e outras do complexo \"B\"), manganês e fibras. A fruta é facilmente reconhecida pelo seu miolo oco, ao contrário da amora-preta. Por se tratar de uma fruta com baixo teor de frutose, é recomendada a pessoas diabéticas e pacientes oncológicos.\n\nGeralmente é consumida in natura (a forma mais apreciada), mas também pode ser utilizada na confecção de sobremesas (bolos, tortas, mousses e sorvetes), de geléias, e bebidas, como sucos, xaropes, smoothies e licores.",
     "badge": null,
     "featured": false
   },
@@ -2908,7 +2908,7 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviews": 82,
     "image": "/uploads/2025/08/Amoras-Negras-Silvestres-Tche-Emporio-Gaucho-800g-produto.png",
-    "description": "A planta da amora silvestre (Rubus ulmifolius ) é um arbusto espinhoso pertencente à família Rosaceae, nativo da bacia do Mediterrâneo e do sul da Europa. Também conhecida como amora, está localiza...",
+    "description": "A planta da amora silvestre ( Rubus ulmifolius ) é um arbusto espinhoso pertencente à família Rosaceae , nativo da bacia do Mediterrâneo e do sul da Europa. Também conhecida como amora, está localizada em regiões temperadas e frias do hemisfério norte, embora também se adapte às condições tropicais. A amora é uma excelente fonte de vitaminas A (ácido retinóico ou retinol), C (ácido ascórbico), E, K e outras do complexo B. Além disso, contém flavonóides, antocianinas e carotenóides que, juntamente com seu baixo conteúdo de carboidratos, o tornam um potente antioxidante natural. Rica em fibras, açúcares, ácidos orgânicos e minerais como o potássio, o magnésio e o ferro, a amora silvestre consome-se, sobretudo, entre julho e agosto no seu estado natural e, depois, congelada nos restantes meses do ano. Por se tratar de uma fruta com baixo teor de frutose, é recomendada a pessoas diabéticas e pacientes oncológicos.\n\nEste fruto do bosque, que em muitas zonas do país ainda cresce de forma completamente selvagem, pode ser consumido in atura, ou utilizado na preparação de doces e de compotas, bolos, tortas, sucos, xaropes, licores e sorvetes.",
     "badge": null,
     "featured": false
   },
@@ -2921,7 +2921,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 44,
     "image": "/uploads/2025/08/Doce-de-Mirtilo-Silber.png",
-    "description": "Produzido artesanalmente com mirtilos orgânicos, uma fruta pequena, redonda e azul-escura, rica em antocianinas, fibras e vitaminas, com propriedades antioxidantes e anti-inflamatórias que auxiliam...",
+    "description": "Produzido artesanalmente com mirtilos orgânicos, uma fruta pequena, redonda e azul-escura, rica em antocianinas, fibras e vitaminas, com propriedades antioxidantes e anti-inflamatórias que auxiliam na saúde cerebral, na prevenção de doenças e no controle da hipertensão. Este doce, ou chimia, é feito com as frutas inteiras, tendo uma consistência mais densa e firme. É ideal com pães, panquecas e biscoitos, mas também pode ser consumido com iogurtes, sorvetes, recheando tortas, bolos e cheesecakes, e até acompanhando carnes vermelhas ou de caça.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2934,7 +2934,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 34,
     "image": "/uploads/2025/08/Geleia-de-Mirtilo-Silber-280g.png",
-    "description": "Produzido artesanalmente com mirtilos orgânicos, uma fruta pequena, redonda e azul-escura, rica em antocianinas, fibras e vitaminas, com propriedades antioxidantes e anti-inflamatórias que auxiliam...",
+    "description": "Produzido artesanalmente com mirtilos orgânicos, uma fruta pequena, redonda e azul-escura, rica em antocianinas, fibras e vitaminas, com propriedades antioxidantes e anti-inflamatórias que auxiliam na saúde cerebral, na prevenção de doenças e no controle da hipertensão. Esta deliciosa geléia é feita a partir do suco da fruta, com pedaços de mirtilos, apresentando consistência um pouco mais líquida que a chimia, ou doce. ideal com pães, panquecas e biscoitos, mas também pode ser consumido com iogurtes, sorvetes, recheando tortas, bolos e cheesecakes, e até acompanhando carnes vermelhas ou de caça.",
     "badge": "Receita Tradicional",
     "featured": false
   },
@@ -2947,7 +2947,7 @@ export const products: Product[] = [
     "rating": 5.0,
     "reviews": 31,
     "image": "/uploads/2025/08/Suco-de-Mirtilo-Silber-500ml.png",
-    "description": "Este delicioso suco é produzido artesanalmente e exclusivamente com mirtilos orgânicos, sem adição de água nem açúcares. O suco de mirtilo é sutilmente doce e levemente tânico e seu uso mais apropr...",
+    "description": "Este delicioso suco é produzido artesanalmente e exclusivamente com mirtilos orgânicos, sem adição de água nem açúcares. O suco de mirtilo é sutilmente doce e levemente tânico e seu uso mais apropriado é o medicinal. Trata-se de uma bebida densa, que recomenda-se consumir em pequenas quantidades (de 25ml a 50ml por dia), sendo benéfico para o controle da glicemia e o combate ao diabetes, devido ao seu baixo índice glicêmico e à riqueza em fibras e antioxidantes, que melhoram a sensibilidade à insulina. Ele pode ajudar a diminuir o açúcar no sangue, sendo uma excelente opção para pessoas com pré-diabetes ou diabetes.\n\nO mirtilo é uma fruta de baga pequena, redonda e azul-escura, rica em antocianinas, fibras e vitaminas, com propriedades antioxidantes e anti-inflamatórias que auxiliam na saúde cerebral, na prevenção de doenças e no controle da hipertensão.",
     "badge": null,
     "featured": false
   },
@@ -2960,7 +2960,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 42,
     "image": "/uploads/2025/08/Mirtilos-Congelados-Silber-500g.png",
-    "description": "\\r\\nO mirtilo é um pequeno fruto azul, também conhecido como blueberry, originário de regiões frias e introduzido no Brasil pela Embrapa na região sul a partir da década de 80. É rico em antioxidan...",
+    "description": "O mirtilo é um pequeno fruto azul, também conhecido como blueberry , originário de regiões frias e introduzido no Brasil pela Embrapa na região sul a partir da década de 80. É rico em antioxidantes (como as antocianinas, que combatem o estresse oxidativo e a inflamação), vitaminas (como a \"C\") e minerais (como o potássio). Oferece benefícios para a saúde, como a melhoria da função cognitiva, saúde do coração e prevenção de doenças. Contribui ainda para a saúde da visão, ajuda no controle da hipertensão, pode combater infecções urinárias e auxiliar na recuperação muscular. Por se tratar de uma fruta com baixo teor de frutose, é recomendada a pessoas diabéticas e pacientes oncológicos.\n\nO mirtilo tem um sabor caracteristicamente doce com um toque de acidez, descrito como refrescante e levemente agridoce. É uma fruta versátil que pode ser consumida fresca, em saladas de fruta, iogurtes, bolos, tortas e smoothies , ou ainda preparando-se sorvetes e geléias, adicionando uma explosão de sabor e nutrição às preparações.",
     "badge": null,
     "featured": false
   },
@@ -2973,7 +2973,7 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviews": 54,
     "image": "/uploads/2025/08/pomelli-image-3.png",
-    "description": "O torresmo prensado da Lüdke é o produto mais cobiçado e procurado pelos seus clientes; eles simplesmente não dão conta de atender os pedidos e é normal ficarmos sem produto para te atender. porém,...",
+    "description": "O torresmo prensado da Lüdke é o produto mais cobiçado e procurado pelos seus clientes; eles simplesmente não dão conta de atender os pedidos e é normal ficarmos sem produto para te atender. porém, toda semana estão fazendo torresmo novo, então tu podes encomendar conosco, caso não tenha no momento teu pedido!\n\nDiferente do torresmo pururuca, este torresmo, após ser frito na própria banha, é prensado em blocos e assim permanece até esfriar (apesar de que o bom mesmo é comer quentinho, logo quando sai da prensa!). Possui um belo entremeio de gordura e carne, e é sem adição de sal. Um delicioso e muito nutritivo aperitivo, que pode ser consumido a qualquer hora, inclusive no café da manhã, ou compartilhando com amigos, acompanhado de sal (se preferir), vinagre (para os mais gringos!), limão (se for de seu gosto) e, obviamente, uma cervejinha ou uma boa pinga!\n\n*A venda do produto é por pedaço de torresmo. O preço do produto se refere a 1kg de torresmo. Cada pedaço apresenta peso diferente e é pesado após o pedido do cliente.",
     "badge": "Artesanal",
     "featured": false
   }

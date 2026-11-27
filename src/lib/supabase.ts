@@ -15,7 +15,21 @@ export type { Product };
 /* -------------------------------------------------------------------------- */
 
 const PRODUCTS_TABLE = "products";
-const PRODUCTS_CACHE_KEY = "tche-supabase-products-cache";
+const LEGACY_PRODUCTS_CACHE_KEY = "tche-supabase-products-cache";
+const PRODUCTS_CACHE_KEY = "tche-supabase-products-cache-v2";
+
+/**
+ * Remove versão anterior do cache local para que usuários não vejam
+ * descrições truncadas herdadas de builds antigos.
+ */
+function purgeLegacyProductsCache(): void {
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.removeItem(LEGACY_PRODUCTS_CACHE_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 function readEnv(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
@@ -182,6 +196,8 @@ function compareProducts(a: Product, b: Product): number {
 function readCache(): Product[] | null {
   if (typeof localStorage === "undefined") return null;
 
+  purgeLegacyProductsCache();
+
   try {
     const raw = localStorage.getItem(PRODUCTS_CACHE_KEY);
     if (!raw) return null;
@@ -204,6 +220,8 @@ function writeCache(items: Product[]): void {
 
 export function clearProductsCache(): void {
   if (typeof localStorage === "undefined") return;
+
+  purgeLegacyProductsCache();
 
   try {
     localStorage.removeItem(PRODUCTS_CACHE_KEY);
