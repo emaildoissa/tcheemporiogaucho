@@ -507,8 +507,7 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
             catalog[idx] = live;
             renderCart();
           }
-        })
-        .catch(() => {
+        }, () => {
           // Mantém os dados estáticos se houver falha de rede
         });
     }
