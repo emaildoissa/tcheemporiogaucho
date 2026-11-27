@@ -15,7 +15,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-theme="adega" class="dark">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
@@ -31,20 +31,6 @@ const {
     <meta content="Tchê Empório Gaúcho" name="apple-mobile-web-app-title" />
     <link href="/favicons/site.webmanifest" rel="manifest" />
     <meta name="generator" content={Astro.generator} />
-    <script is:inline>
-      function initTheme() {
-        const savedTheme = localStorage.getItem("tche_theme") || localStorage.getItem("tche_home_theme") || "adega";
-        const theme = savedTheme === "farroupilha" ? "farroupilha" : "adega";
-        document.documentElement.setAttribute("data-theme", theme);
-        if (theme === "adega") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-      }
-      initTheme();
-      document.addEventListener("astro:after-swap", initTheme);
-    </script>
     <title>{title}</title>
     <meta content={description} name="description" />
     <meta content={title} property="og:title" />

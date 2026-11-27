@@ -31,102 +31,7 @@
 }
 
 :root {
-  /* TEMA PADRÃO: Adega & Galpão (Dark Premium / Reserva Gaúcha) */
-  --background: #18181b;
-  --foreground: #f4f4f5;
-  --card: #27272a;
-  --card-foreground: #f4f4f5;
-  --popover: #27272a;
-  --popover-foreground: #f4f4f5;
-  --primary: #991b1b;
-  --primary-foreground: #ffffff;
-  --primary-accent: #b91c1c;
-  --secondary: #166534;
-  --secondary-foreground: #ffffff;
-  --secondary-accent: #27272a;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #3f3f46;
-  --accent-foreground: #f4f4f5;
-  --border: #3f3f46;
-  --input: #3f3f46;
-  --outline: #f59e0b;
-
-  --commerce-background: #18181b;
-  --commerce-surface: #27272a;
-  --commerce-surface-raised: #323238;
-  --commerce-foreground: #f4f4f5;
-  --commerce-muted: #a1a1aa;
-  --commerce-border: #3f3f46;
-  --commerce-accent: #b91c1c;
-  --commerce-accent-hover: #dc2626;
-  --commerce-ouro: #f59e0b;
-  --commerce-verde: #166534;
-  --commerce-glow: rgba(185, 28, 28, 0.4);
-  --commerce-on-media: #ffffff;
-  --commerce-on-media-muted: #a1a1aa;
-  --commerce-media-overlay: rgba(24, 24, 27, 0.9);
-  --commerce-announcement-bg: linear-gradient(90deg, #450a0a, #991b1b, #450a0a);
-  --commerce-banner-gradient: linear-gradient(135deg, #27272a 0%, #1f1f23 50%, #2e1719 100%);
-
-  --page-max-width: 96rem;
-  --page-gutter: clamp(1.25rem, 2.5vw, 2.75rem);
-  --hero-content-gutter: clamp(0.75rem, 1.5vw, 1.5rem);
-  --commerce-section-space: clamp(4rem, 6vw, 6rem);
-  --commerce-section-space-mobile: 3.25rem;
-  --commerce-breakout-width: min(100rem, calc(100vw - var(--page-gutter)));
-  --radius: 0.65rem;
-}
-
-/* ============================================================
-   AS 2 OPÇÕES ESCOLHIDAS PELO MARCOS (ADEGA E FARROUPILHA)
-   ============================================================ */
-
-/* 1. Adega & Galpão (Dark Premium / Reserva Gaúcha) */
-html[data-theme="adega"],
-html.dark[data-theme="adega"],
-html:not([data-theme="farroupilha"]) {
-  --background: #18181b;
-  --foreground: #f4f4f5;
-  --card: #27272a;
-  --card-foreground: #f4f4f5;
-  --popover: #27272a;
-  --popover-foreground: #f4f4f5;
-  --primary: #991b1b;
-  --primary-foreground: #ffffff;
-  --primary-accent: #b91c1c;
-  --secondary: #166534;
-  --secondary-foreground: #ffffff;
-  --secondary-accent: #27272a;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #3f3f46;
-  --accent-foreground: #f4f4f5;
-  --border: #3f3f46;
-  --input: #3f3f46;
-  --outline: #f59e0b;
-
-  --commerce-background: #18181b;
-  --commerce-surface: #27272a;
-  --commerce-surface-raised: #323238;
-  --commerce-foreground: #f4f4f5;
-  --commerce-muted: #a1a1aa;
-  --commerce-border: #3f3f46;
-  --commerce-accent: #b91c1c;
-  --commerce-accent-hover: #dc2626;
-  --commerce-ouro: #f59e0b;
-  --commerce-verde: #166534;
-  --commerce-glow: rgba(185, 28, 28, 0.4);
-  --commerce-on-media: #ffffff;
-  --commerce-on-media-muted: #a1a1aa;
-  --commerce-media-overlay: rgba(24, 24, 27, 0.9);
-  --commerce-announcement-bg: linear-gradient(90deg, #450a0a, #991b1b, #450a0a);
-  --commerce-banner-gradient: linear-gradient(135deg, #27272a 0%, #1f1f23 50%, #2e1719 100%);
-  color-scheme: dark;
-}
-
-/* 2. Farroupilha Tricolor (Contemporâneo & Identidade Gaúcha - Verde, Vermelho e Ouro) */
-html[data-theme="farroupilha"] {
+  /* Tema Oficial: Farroupilha Tricolor (Fundo Claro / Identidade Gaúcha) */
   --background: #f1f5f9;
   --foreground: #0f172a;
   --card: #ffffff;
@@ -163,6 +68,14 @@ html[data-theme="farroupilha"] {
   --commerce-media-overlay: rgba(15, 23, 42, 0.9);
   --commerce-announcement-bg: linear-gradient(90deg, #14532d 0%, #dc2626 50%, #d97706 100%);
   --commerce-banner-gradient: linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+
+  --page-max-width: 96rem;
+  --page-gutter: clamp(1.25rem, 2.5vw, 2.75rem);
+  --hero-content-gutter: clamp(0.75rem, 1.5vw, 1.5rem);
+  --commerce-section-space: clamp(4rem, 6vw, 6rem);
+  --commerce-section-space-mobile: 3.25rem;
+  --commerce-breakout-width: min(100rem, calc(100vw - var(--page-gutter)));
+  --radius: 0.65rem;
   color-scheme: light;
 }
 

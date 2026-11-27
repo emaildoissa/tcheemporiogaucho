@@ -65,32 +65,6 @@ const navLinks = [
             <svg class="size-3.5 fill-current shrink-0 inline-block mr-1" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>WhatsApp</span>
           </a>
 
-          <!-- Seletor dos 2 Temas Finalistas na Navbar -->
-          <div
-            class="theme-nav-switcher inline-flex items-center rounded-xl p-0.5 bg-[var(--commerce-surface)] border border-[var(--commerce-border)] shadow-xs ml-1"
-            role="group"
-            aria-label="Alternar entre Adega e Farroupilha"
-          >
-            <button
-              type="button"
-              data-theme-pill="adega"
-              title="1. Adega & Galpão (Dark Premium & Vinho Tinto)"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-[var(--commerce-muted)] hover:text-[var(--commerce-foreground)]"
-            >
-              <span class="inline-block size-2.5 rounded-full bg-[#8b1b22] border border-[#f59e0b]"></span>
-              <span class="hidden sm:inline">Adega</span>
-            </button>
-            <button
-              type="button"
-              data-theme-pill="farroupilha"
-              title="2. Farroupilha Tricolor (Cores da Bandeira do RS)"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-[var(--commerce-muted)] hover:text-[var(--commerce-foreground)]"
-            >
-              <span class="inline-block size-2.5 rounded-full bg-[#15803d] border border-[#facc15]"></span>
-              <span class="hidden sm:inline">Farroupilha</span>
-            </button>
-          </div>
-
           <!-- Menu Mobile -->
           <div class="flex items-center md:hidden ml-2">
             <div id="mobile-nav__container">
@@ -152,29 +126,6 @@ const navLinks = [
                         ))
                       }
                     </ul>
-
-                    <!-- Seletor de Temas no Mobile -->
-                    <div class="py-4 border-t border-[var(--commerce-border)]">
-                      <span class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-muted)] mb-2 block">
-                        Identidade Visual:
-                      </span>
-                      <div class="grid grid-cols-2 gap-2 text-center">
-                        <button
-                          type="button"
-                          data-theme-pill="adega"
-                          class="p-2.5 rounded-xl border border-[var(--commerce-border)] text-xs font-bold bg-[var(--commerce-surface-raised)]"
-                        >
-                          1. Adega
-                        </button>
-                        <button
-                          type="button"
-                          data-theme-pill="farroupilha"
-                          class="p-2.5 rounded-xl border border-[var(--commerce-border)] text-xs font-bold bg-[var(--commerce-surface-raised)]"
-                        >
-                          2. Farroupilha
-                        </button>
-                      </div>
-                    </div>
                   </div>
                   <div class="pt-6 border-t border-[var(--commerce-border)]">
                     <a
@@ -255,55 +206,6 @@ const navLinks = [
 </style>
 
 <script>
-  function initThemeSwitcher() {
-    const pills = document.querySelectorAll<HTMLButtonElement>("[data-theme-pill]");
-
-    function updateThemeUI(theme: string) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("tche_theme", theme);
-      localStorage.setItem("tche_home_theme", theme);
-
-      if (theme === "adega") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-
-      pills.forEach((pill) => {
-        const pTheme = pill.getAttribute("data-theme-pill");
-        if (pTheme === theme) {
-          pill.classList.add("bg-[var(--commerce-accent)]", "text-white");
-          pill.classList.remove("text-[var(--commerce-muted)]");
-        } else {
-          pill.classList.remove("bg-[var(--commerce-accent)]", "text-white");
-          pill.classList.add("text-[var(--commerce-muted)]");
-        }
-      });
-
-      // Se houver botões da barra de decisão na página:
-      document.querySelectorAll<HTMLButtonElement>("[data-site-theme-select]").forEach((b) => {
-        if (b.getAttribute("data-site-theme-select") === theme) {
-          b.classList.add("is-active");
-        } else {
-          b.classList.remove("is-active");
-        }
-      });
-    }
-
-    const currentTheme = localStorage.getItem("tche_theme") || localStorage.getItem("tche_home_theme") || "adega";
-    const normalized = currentTheme === "farroupilha" ? "farroupilha" : "adega";
-    updateThemeUI(normalized);
-
-    pills.forEach((pill) => {
-      pill.onclick = () => {
-        const theme = pill.getAttribute("data-theme-pill");
-        if (theme) {
-          updateThemeUI(theme);
-        }
-      };
-    });
-  }
-
   function initNavScroll() {
     const navContainer = document.querySelector("[data-nav-container]");
     const onScroll = () => {
@@ -353,11 +255,9 @@ const navLinks = [
     backdrop?.addEventListener("click", toggleMobile);
   }
 
-  initThemeSwitcher();
   initNavScroll();
   initMobileNav();
   document.addEventListener("astro:after-swap", () => {
-    initThemeSwitcher();
     initNavScroll();
     initMobileNav();
   });
