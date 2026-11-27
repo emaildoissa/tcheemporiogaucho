@@ -370,6 +370,16 @@ const maxPrice = Math.ceil(
             }
           </div>
 
+          <!-- Paginação -->
+          <nav
+            id="catalog-pagination"
+            aria-label="Paginação do catálogo"
+            class="mt-8 pt-6 border-t border-[var(--commerce-border)] flex flex-col sm:flex-row items-center justify-between gap-4"
+          >
+            <p id="pagination-info" class="text-xs sm:text-sm text-[var(--commerce-muted)]"></p>
+            <div id="pagination-controls" class="flex items-center flex-wrap justify-center gap-1.5"></div>
+          </nav>
+
           <!-- Empty State (Sem Produtos Correspondentes) -->
           <div
             id="empty-state"
@@ -552,8 +562,14 @@ const maxPrice = Math.ceil(
     const clearFiltersBtn2 = document.getElementById("clear-filters-btn-secondary");
     const emptyResetBtn = document.getElementById("empty-reset-btn");
     const mobileFilterBadge = document.getElementById("mobile-filter-badge");
+    const paginationNav = document.getElementById("catalog-pagination");
+    const paginationInfo = document.getElementById("pagination-info");
+    const paginationControls = document.getElementById("pagination-controls");
+    const mainCatalogContent = document.getElementById("main-catalog-content");
 
-    // Filter State
+    // Filter & Pagination State
+    const ITEMS_PER_PAGE = 24;
+    let currentPage = 1;
     let selectedCategory = "all";
     let searchQuery = "";
     let maxPrice = Number(priceRange?.max || 280);
@@ -575,14 +591,78 @@ const maxPrice = Math.ceil(
       if (clearSearchBtn) clearSearchBtn.classList.remove("hidden");
     }
 
-    // Dynamic Filter & Sort Function
-    const applyFilters = () => {
+    const renderPagination = (totalItems: number, totalPages: number) => {
+      if (!paginationNav || !paginationInfo || !paginationControls) return;
+
+      if (totalItems === 0 || totalPages <= 1) {
+        paginationNav.classList.add("hidden");
+        return;
+      }
+
+      paginationNav.classList.remove("hidden");
+
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+      const endIdx = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
+      paginationInfo.textContent = `Mostrando ${startIdx}–${endIdx} de ${totalItems} itens (Página ${currentPage} de ${totalPages})`;
+
+      const pages: (number | "...")[] = [];
+      if (totalPages <= 7) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if (currentPage > 3) pages.push("...");
+        const start = Math.max(2, currentPage - 1);
+        const end = Math.min(totalPages - 1, currentPage + 1);
+        for (let i = start; i <= end; i++) pages.push(i);
+        if (currentPage < totalPages - 2) pages.push("...");
+        pages.push(totalPages);
+      }
+
+      const btnBase =
+        "min-w-[36px] h-9 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center";
+      const btnDefault =
+        `${btnBase} border-[var(--commerce-border)] bg-[var(--commerce-surface)] text-[var(--commerce-foreground)] hover:border-[var(--commerce-accent)] hover:text-[var(--commerce-accent)] cursor-pointer`;
+      const btnActive =
+        `${btnBase} border-[var(--commerce-accent)] bg-[var(--commerce-accent)] text-white shadow-sm`;
+      const btnDisabled =
+        `${btnBase} border-[var(--commerce-border)] bg-[var(--commerce-surface)] text-[var(--commerce-muted)] opacity-45 cursor-not-allowed`;
+
+      const prevHtml = `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""} class="${currentPage === 1 ? btnDisabled : btnDefault}" aria-label="Página anterior">← Anterior</button>`;
+      const nextHtml = `<button type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""} class="${currentPage === totalPages ? btnDisabled : btnDefault}" aria-label="Próxima página">Próxima →</button>`;
+
+      const numbersHtml = pages
+        .map((p) => {
+          if (p === "...") {
+            return `<span class="px-1.5 text-xs font-bold text-[var(--commerce-muted)] select-none">…</span>`;
+          }
+          return `<button type="button" data-page="${p}" ${p === currentPage ? 'aria-current="page"' : ""} class="${p === currentPage ? btnActive : btnDefault}">${p}</button>`;
+        })
+        .join("");
+
+      paginationControls.innerHTML = prevHtml + numbersHtml + nextHtml;
+    };
+
+    paginationControls?.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-page]");
+      if (!btn || btn.disabled) return;
+      const targetPage = Number(btn.dataset.page);
+      if (!Number.isFinite(targetPage) || targetPage === currentPage) return;
+      currentPage = targetPage;
+      applyFilters(false);
+      if (mainCatalogContent) {
+        const y = mainCatalogContent.getBoundingClientRect().top + window.scrollY - 110;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    });
+
+    // Dynamic Filter, Sort & Pagination Function
+    const applyFilters = (resetPage = true) => {
       if (!grid) return;
+      if (resetPage) currentPage = 1;
+
       const cards = Array.from(grid.querySelectorAll<HTMLElement>(".product-card"));
 
-      let visibleCount = 0;
       let activeFiltersCount = 0;
-
       if (selectedCategory !== "all") activeFiltersCount++;
       if (searchQuery) activeFiltersCount++;
       if (maxPrice < Number(priceRange?.max || 280)) activeFiltersCount++;
@@ -596,33 +676,6 @@ const maxPrice = Math.ceil(
           mobileFilterBadge.classList.add("hidden");
         }
       }
-
-      // Filter
-      cards.forEach((card) => {
-        const cat = card.dataset.productCategory || "";
-        const name = card.dataset.productName || "";
-        const price = parseFloat(card.dataset.productPrice || "0");
-        const isFeatured = card.dataset.productFeatured === "true";
-
-        const matchesCategory =
-          selectedCategory === "all" ||
-          cat.toLowerCase() === selectedCategory.toLowerCase();
-
-        const matchesSearch =
-          !searchQuery ||
-          name.includes(searchQuery) ||
-          cat.toLowerCase().includes(searchQuery);
-
-        const matchesPrice = price <= maxPrice;
-        const matchesFeatured = !onlyFeatured || isFeatured;
-
-        if (matchesCategory && matchesSearch && matchesPrice && matchesFeatured) {
-          card.style.display = "flex";
-          visibleCount++;
-        } else {
-          card.style.display = "none";
-        }
-      });
 
       // Sort
       cards.sort((a, b) => {
@@ -652,11 +705,50 @@ const maxPrice = Math.ceil(
 
       cards.forEach((c) => grid.appendChild(c));
 
-      // Update counters
+      // Filter
+      const matchedCards: HTMLElement[] = [];
+      cards.forEach((card) => {
+        const cat = card.dataset.productCategory || "";
+        const name = card.dataset.productName || "";
+        const price = parseFloat(card.dataset.productPrice || "0");
+        const isFeatured = card.dataset.productFeatured === "true";
+
+        const matchesCategory =
+          selectedCategory === "all" ||
+          cat.toLowerCase() === selectedCategory.toLowerCase();
+
+        const matchesSearch =
+          !searchQuery ||
+          name.includes(searchQuery) ||
+          cat.toLowerCase().includes(searchQuery);
+
+        const matchesPrice = price <= maxPrice;
+        const matchesFeatured = !onlyFeatured || isFeatured;
+
+        if (matchesCategory && matchesSearch && matchesPrice && matchesFeatured) {
+          matchedCards.push(card);
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      const visibleCount = matchedCards.length;
+      const totalPages = Math.max(1, Math.ceil(visibleCount / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const end = start + ITEMS_PER_PAGE;
+      matchedCards.forEach((card, index) => {
+        card.style.display = index >= start && index < end ? "flex" : "none";
+      });
+
+      // Update counters & pagination
       if (productCountEl) productCountEl.textContent = String(visibleCount);
       if (emptyState) {
         emptyState.classList.toggle("hidden", visibleCount > 0);
       }
+      renderPagination(visibleCount, totalPages);
     };
 
     // Mobile Category Chips
