@@ -15,7 +15,7 @@ import availableUploads from "../data/availableUploads.json";
   </head>
   <body class="bg-slate-100 text-slate-900 font-sans min-h-screen antialiased">
     <!-- Header Admin -->
-    <header class="border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-30 px-6 py-3.5 shadow-xs">
+    <header class="border-b border-slate-200 bg-white/95 backdrop-blur-md sm:sticky top-0 z-30 px-4 sm:px-6 py-3.5 shadow-xs">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <img
@@ -170,18 +170,26 @@ import availableUploads from "../data/availableUploads.json";
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="border-b border-slate-200 bg-slate-50/90 text-[11px] uppercase tracking-wider font-bold text-slate-500">
-                <th class="py-3.5 px-4">Foto</th>
-                <th class="py-3.5 px-4">Produto</th>
-                <th class="py-3.5 px-4">Categoria</th>
-                <th class="py-3.5 px-4">Preço (R$)</th>
-                <th class="py-3.5 px-4">Destaque</th>
-                <th class="py-3.5 px-4 text-right">Ações</th>
+                <th class="py-3.5 px-3 sm:px-4">Foto</th>
+                <th class="py-3.5 px-3 sm:px-4">Produto</th>
+                <th class="py-3.5 px-4 hidden md:table-cell">Categoria</th>
+                <th class="py-3.5 px-3 sm:px-4">Preço</th>
+                <th class="py-3.5 px-4 hidden sm:table-cell">Destaque</th>
+                <th class="py-3.5 px-3 sm:px-4 text-right">Ações</th>
               </tr>
             </thead>
             <tbody id="products-table-body" class="divide-y divide-slate-100">
               <!-- Injected by script -->
             </tbody>
           </table>
+        </div>
+        <!-- Paginação Admin -->
+        <div
+          id="admin-pagination"
+          class="hidden border-t border-slate-200 bg-slate-50/60 px-4 py-3 flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <p id="admin-pagination-info" class="text-xs text-slate-500"></p>
+          <div id="admin-pagination-controls" class="flex items-center flex-wrap justify-center gap-1.5"></div>
         </div>
       </div>
     </main>
@@ -1034,8 +1042,71 @@ import availableUploads from "../data/availableUploads.json";
         }
       }
 
-      function renderTable() {
+      const ADMIN_ITEMS_PER_PAGE = 25;
+      let adminCurrentPage = 1;
+      const adminPaginationEl = document.getElementById("admin-pagination");
+      const adminPaginationInfo = document.getElementById("admin-pagination-info");
+      const adminPaginationControls = document.getElementById("admin-pagination-controls");
+
+      function renderAdminPagination(totalItems: number, totalPages: number) {
+        if (!adminPaginationEl || !adminPaginationInfo || !adminPaginationControls) return;
+        if (totalItems === 0 || totalPages <= 1) {
+          adminPaginationEl.classList.add("hidden");
+          adminPaginationEl.classList.remove("flex");
+          return;
+        }
+
+        adminPaginationEl.classList.remove("hidden");
+        adminPaginationEl.classList.add("flex");
+
+        const startIdx = (adminCurrentPage - 1) * ADMIN_ITEMS_PER_PAGE + 1;
+        const endIdx = Math.min(adminCurrentPage * ADMIN_ITEMS_PER_PAGE, totalItems);
+        adminPaginationInfo.textContent = `Mostrando ${startIdx}–${endIdx} de ${totalItems} produtos (Página ${adminCurrentPage} de ${totalPages})`;
+
+        const btnBase = "min-w-[32px] h-8 px-2.5 rounded-lg text-xs font-semibold border transition flex items-center justify-center";
+        const btnDefault = `${btnBase} border-slate-200 bg-white text-slate-700 hover:border-[#dc2626] hover:text-[#dc2626] cursor-pointer`;
+        const btnActive = `${btnBase} border-[#dc2626] bg-[#dc2626] text-white shadow-xs`;
+        const btnDisabled = `${btnBase} border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed`;
+
+        const pages: (number | "...")[] = [];
+        if (totalPages <= 7) {
+          for (let i = 1; i <= totalPages; i++) pages.push(i);
+        } else {
+          pages.push(1);
+          if (adminCurrentPage > 3) pages.push("...");
+          const start = Math.max(2, adminCurrentPage - 1);
+          const end = Math.min(totalPages - 1, adminCurrentPage + 1);
+          for (let i = start; i <= end; i++) pages.push(i);
+          if (adminCurrentPage < totalPages - 2) pages.push("...");
+          pages.push(totalPages);
+        }
+
+        const prevHtml = `<button type="button" data-admin-page="${adminCurrentPage - 1}" ${adminCurrentPage === 1 ? "disabled" : ""} class="${adminCurrentPage === 1 ? btnDisabled : btnDefault}">← Anterior</button>`;
+        const nextHtml = `<button type="button" data-admin-page="${adminCurrentPage + 1}" ${adminCurrentPage === totalPages ? "disabled" : ""} class="${adminCurrentPage === totalPages ? btnDisabled : btnDefault}">Próxima →</button>`;
+        const numsHtml = pages
+          .map((p) =>
+            p === "..."
+              ? `<span class="px-1 text-xs text-slate-400">…</span>`
+              : `<button type="button" data-admin-page="${p}" class="${p === adminCurrentPage ? btnActive : btnDefault}">${p}</button>`
+          )
+          .join("");
+
+        adminPaginationControls.innerHTML = prevHtml + numsHtml + nextHtml;
+      }
+
+      adminPaginationControls?.addEventListener("click", (ev) => {
+        const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>("button[data-admin-page]");
+        if (!btn || btn.disabled) return;
+        const page = Number(btn.dataset.adminPage);
+        if (!Number.isFinite(page) || page === adminCurrentPage) return;
+        adminCurrentPage = page;
+        renderTable(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      function renderTable(resetPage = true) {
         if (!tableBody) return;
+        if (resetPage) adminCurrentPage = 1;
         const term = (searchInput?.value || "").toLowerCase().trim();
         const selectedCat = categorySelect?.value || "all";
 
@@ -1051,6 +1122,11 @@ import availableUploads from "../data/availableUploads.json";
 
         if (filteredCountEl) filteredCountEl.textContent = String(filtered.length);
 
+        const totalPages = Math.max(1, Math.ceil(filtered.length / ADMIN_ITEMS_PER_PAGE));
+        if (adminCurrentPage > totalPages) adminCurrentPage = totalPages;
+        if (adminCurrentPage < 1) adminCurrentPage = 1;
+        renderAdminPagination(filtered.length, totalPages);
+
         if (filtered.length === 0) {
           tableBody.innerHTML = `
             <tr>
@@ -1062,47 +1138,62 @@ import availableUploads from "../data/availableUploads.json";
           return;
         }
 
-        tableBody.innerHTML = filtered
+        const pageSlice = filtered.slice(
+          (adminCurrentPage - 1) * ADMIN_ITEMS_PER_PAGE,
+          adminCurrentPage * ADMIN_ITEMS_PER_PAGE
+        );
+
+        tableBody.innerHTML = pageSlice
           .map((prod) => {
             const imgSrc = escapeHtml(prod.image || "/images/shop/cosmic-products.png");
             return `
               <tr class="hover:bg-slate-50/90 transition-colors" data-id="${escapeHtml(prod.id)}">
-                <td class="py-3 px-4">
-                  <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center overflow-hidden">
+                <td class="py-3 px-3 sm:px-4">
+                  <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center overflow-hidden">
                     <img src="${imgSrc}" alt="${escapeHtml(prod.name)}" class="w-full h-full object-contain" loading="lazy" onerror="this.src='/images/shop/cosmic-products.png'" />
                   </div>
                 </td>
-                <td class="py-3 px-4">
-                  <div class="font-semibold text-slate-900">${escapeHtml(prod.name)}</div>
-                  <div class="text-xs text-slate-400 font-mono">ID: ${escapeHtml(prod.id)}</div>
+                <td class="py-3 px-3 sm:px-4 max-w-[180px] sm:max-w-none">
+                  <div class="font-semibold text-slate-900 line-clamp-2 sm:line-clamp-none text-xs sm:text-sm">${escapeHtml(prod.name)}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="text-[11px] text-slate-400 font-mono">ID: ${escapeHtml(prod.id)}</span>
+                    <span class="md:hidden inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">${escapeHtml(prod.category)}</span>
+                  </div>
                 </td>
-                <td class="py-3 px-4">
+                <td class="py-3 px-4 hidden md:table-cell">
                   <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                     ${escapeHtml(prod.category)}
                   </span>
                 </td>
-                <td class="py-3 px-4 font-bold text-slate-900">
+                <td class="py-3 px-3 sm:px-4 font-bold text-slate-900 whitespace-nowrap text-xs sm:text-sm">
                   R$ ${prod.price.toFixed(2).replace(".", ",")}
                 </td>
-                <td class="py-3 px-4">
-                  ${
-                    prod.featured
-                      ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Destaque</span>'
-                      : '<span class="text-xs text-slate-400">Não</span>'
-                  }
+                <td class="py-3 px-4 hidden sm:table-cell">
+                  <button
+                    type="button"
+                    class="btn-toggle-featured inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+                      prod.featured
+                        ? "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100"
+                        : "bg-slate-50 text-slate-400 border-slate-200 hover:text-slate-700 hover:bg-slate-100"
+                    }"
+                    data-id="${escapeHtml(prod.id)}"
+                    title="Clique para alternar destaque na vitrine"
+                  >
+                    ${prod.featured ? "★ Destaque" : "Normal"}
+                  </button>
                 </td>
-                <td class="py-3 px-4 text-right">
-                  <div class="inline-flex items-center gap-2">
+                <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
-                      class="btn-edit px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition"
+                      class="btn-edit px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition"
                       data-id="${escapeHtml(prod.id)}"
                     >
                       Editar
                     </button>
                     <button
                       type="button"
-                      class="btn-delete px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 transition"
+                      class="btn-delete px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 transition"
                       data-id="${escapeHtml(prod.id)}"
                     >
                       Excluir
@@ -1218,17 +1309,53 @@ import availableUploads from "../data/availableUploads.json";
         }
       });
 
-      formFileInput?.addEventListener("change", () => {
-        const file = formFileInput.files?.[0];
-        if (file) {
+      function compressImageFile(file: File, maxDim = 800, quality = 0.8): Promise<string> {
+        return new Promise((resolve, reject) => {
           const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Falha ao ler arquivo de imagem."));
           reader.onload = (e) => {
-            const dataUrl = e.target?.result as string;
-            formImg.value = dataUrl;
-            updateImagePreview(`Arquivo: ${file.name} (${Math.round(file.size / 1024)} KB)`);
-            showToast(`Foto "${file.name}" carregada com sucesso.`, "success");
+            const img = new Image();
+            img.onerror = () => resolve(String(e.target?.result || ""));
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                if (width > height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              if (!ctx) {
+                resolve(String(e.target?.result || ""));
+                return;
+              }
+              ctx.drawImage(img, 0, 0, width, height);
+              const compressed = canvas.toDataURL("image/webp", quality);
+              resolve(compressed.startsWith("data:image/webp") ? compressed : canvas.toDataURL("image/jpeg", quality));
+            };
+            img.src = String(e.target?.result || "");
           };
           reader.readAsDataURL(file);
+        });
+      }
+
+      formFileInput?.addEventListener("change", async () => {
+        const file = formFileInput.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file);
+          const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+          formImg.value = dataUrl;
+          updateImagePreview(`Otimizada: ${file.name} (~${kb} KB)`);
+          showToast(`Foto "${file.name}" otimizada (~${kb} KB) com sucesso.`, "success");
+        } catch {
+          showToast("Não foi possível processar a imagem selecionada.", "error");
         }
       });
 
@@ -1332,14 +1459,14 @@ import availableUploads from "../data/availableUploads.json";
         else if (modal && !modal.classList.contains("hidden")) closeModal();
       });
 
-      searchInput?.addEventListener("input", renderTable);
-      categorySelect?.addEventListener("change", renderTable);
+      searchInput?.addEventListener("input", () => renderTable(true));
+      categorySelect?.addEventListener("change", () => renderTable(true));
 
       /* ------------------------------------------------------------------ */
-      /* Excluir produto                                                     */
+      /* Ações na tabela (Editar, Destaque rápido, Excluir)                  */
       /* ------------------------------------------------------------------ */
       tableBody?.addEventListener("click", async (ev) => {
-        const target = (ev.target as HTMLElement).closest<HTMLButtonElement>(".btn-edit, .btn-delete");
+        const target = (ev.target as HTMLElement).closest<HTMLButtonElement>(".btn-edit, .btn-delete, .btn-toggle-featured");
         if (!target || isBusy) return;
         const id = target.dataset.id;
         if (!id) return;
@@ -1347,6 +1474,36 @@ import availableUploads from "../data/availableUploads.json";
         if (target.classList.contains("btn-edit")) {
           const prod = catalog.find((p) => p.id === id);
           if (prod) openModal(prod);
+          return;
+        }
+
+        if (target.classList.contains("btn-toggle-featured")) {
+          const idx = catalog.findIndex((p) => p.id === id);
+          if (idx < 0) return;
+          const prev = catalog[idx].featured;
+          const next = !prev;
+          isBusy = true;
+          target.disabled = true;
+          catalog[idx] = { ...catalog[idx], featured: next };
+          saveCatalogToStorage(catalog);
+          renderStats();
+          renderTable(false);
+          try {
+            await updateProduct(id, { featured: next });
+            showToast(
+              next ? `"${catalog[idx].name}" marcado como destaque.` : `"${catalog[idx].name}" removido dos destaques.`,
+              "success"
+            );
+          } catch (err) {
+            catalog[idx] = { ...catalog[idx], featured: prev };
+            saveCatalogToStorage(catalog);
+            renderStats();
+            renderTable(false);
+            showToast(`Erro ao atualizar destaque. ${friendlyWriteError(err)}`, "error");
+          } finally {
+            isBusy = false;
+            target.disabled = false;
+          }
           return;
         }
 
