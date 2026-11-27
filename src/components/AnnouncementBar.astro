@@ -15,9 +15,11 @@ const {
 <aside class="announcement-bar" aria-label="Aviso do Empório">
   <div class="announcement-bar__content">
     <span>{text}</span>
-    <a href={ctaHref}>
-      {ctaLabel}<span aria-hidden="true"> →</span>
-    </a>
+    {ctaLabel && (
+      <a href={ctaHref}>
+        {ctaLabel}<span aria-hidden="true"> →</span>
+      </a>
+    )}
   </div>
 </aside>
 
@@ -28,7 +30,6 @@ const {
     background: linear-gradient(90deg, #14532d 0%, #166534 24%, #b91c1c 50%, #dc2626 74%, #d97706 100%);
     width: 100%;
     position: relative;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
     border-bottom: 2px solid rgba(250, 204, 21, 0.35);
     box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.25);
     transition: background 0.3s ease;

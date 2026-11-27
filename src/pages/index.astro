@@ -35,9 +35,14 @@ import NewsletterSection from "../components/NewsletterSection.astro";
 
 <style>
   .landing-page-3 {
-    padding-top: 86px;
+    padding-top: 80px;
     font: 14px Inter, Arial, sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  @media (width < 640px) {
+    .landing-page-3 {
+      padding-top: 64px;
+    }
   }
   .landing-page-3.commerce-landing {
     background: var(--commerce-background);
