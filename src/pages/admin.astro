@@ -68,6 +68,17 @@ import availableUploads from "../data/availableUploads.json";
           </button>
           <button
             type="button"
+            id="btn-manage-categories"
+            class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 transition flex items-center gap-1.5 shadow-xs"
+            title="Criar, renomear e remover categorias"
+          >
+            <svg class="size-3.5 text-[#7c3aed]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.99 1.99 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+            Categorias
+          </button>
+          <button
+            type="button"
             id="btn-open-add-modal"
             class="px-4 py-2 text-xs font-bold rounded-xl bg-[#dc2626] hover:bg-[#b91c1c] text-white shadow-sm transition flex items-center gap-1.5"
           >
@@ -126,6 +137,35 @@ import availableUploads from "../data/availableUploads.json";
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Preço Médio</span>
           <div class="text-3xl font-black text-[#14532d] mt-2" id="stat-avg-price">R$ 0,00</div>
           <span class="text-xs text-slate-400 mt-1 block">Média de valor do catálogo</span>
+        </div>
+      </div>
+
+
+      <!-- Gerenciador de categorias -->
+      <div id="category-manager" class="hidden bg-white border border-slate-200/90 rounded-2xl p-5 mb-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-black uppercase tracking-wider text-slate-700">Categorias</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Arraste o nível com o campo "Dentro de" para criar subcategorias.</p>
+          </div>
+          <button type="button" id="btn-close-category-manager" class="text-slate-400 hover:text-slate-700 text-lg leading-none">✕</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div>
+            <div id="category-tree-list" class="border border-slate-200 rounded-xl divide-y divide-slate-100 max-h-[420px] overflow-y-auto"></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 h-fit">
+            <h3 id="cat-form-title" class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Nova categoria</h3>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nome</label>
+            <input id="cat-form-name" type="text" placeholder="Ex.: Queijos" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm mb-3 focus:outline-none focus:border-[#dc2626]" />
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Dentro de</label>
+            <select id="cat-form-parent" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm mb-3 focus:outline-none focus:border-[#dc2626]"></select>
+            <div class="flex gap-2">
+              <button type="button" id="cat-form-save" class="flex-1 px-3 py-2 text-xs font-bold rounded-lg bg-[#dc2626] hover:bg-[#b91c1c] text-white transition">Salvar</button>
+              <button type="button" id="cat-form-reset" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition">Limpar</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -338,7 +378,32 @@ import availableUploads from "../data/availableUploads.json";
             <textarea
               id="form-product-desc" aria-label="Descrição do produto"
               rows="3"
-              placeholder="Descrição com detalhes de sabor, receita colonial e harmonização..."
+              placeholder="Texto de venda: sabor, receita colonial e harmonização..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626]"
+            ></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              Ficha Técnica
+            </label>
+            <textarea
+              id="form-product-ficha" aria-label="Ficha técnica do produto"
+              rows="4"
+              placeholder="Ingredientes: ...&#10;Embalagem: ...&#10;Peso líquido: ...&#10;Validade: ..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-900 font-mono focus:outline-none focus:bg-white focus:border-[#dc2626]"
+            ></textarea>
+            <p class="mt-1 text-[11px] text-slate-400">Um campo por linha, no formato <span class="font-mono">Rótulo: valor</span>.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              Observações
+            </label>
+            <textarea
+              id="form-product-obs" aria-label="Observações sobre o produto"
+              rows="3"
+              placeholder="Conservação, alergênicos, selo Sabor Gaúcho..."
               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626]"
             ></textarea>
           </div>
@@ -598,6 +663,7 @@ import availableUploads from "../data/availableUploads.json";
         supabase,
       } from "../lib/supabase";
       import { loadCatalogFromStorage, saveCatalogToStorage } from "../lib/storefrontStorage";
+      import { getCategoryTree, flattenTree, createCategory, updateCategory, deleteCategory, type Category } from "../lib/categories";
 
       interface ProductItem {
         id: string;
@@ -609,6 +675,9 @@ import availableUploads from "../data/availableUploads.json";
         reviews: number;
         image: string;
         description: string;
+        category_id?: string | null;
+        ficha_tecnica?: string;
+        observacoes?: string;
         badge?: string;
         featured?: boolean;
       }
@@ -652,12 +721,15 @@ import availableUploads from "../data/availableUploads.json";
           id: String(item.id ?? ""),
           name: String(item.name ?? ""),
           category: String(item.category ?? "Geral"),
+          category_id: item.category_id ? String(item.category_id) : null,
           price: Number(item.price ?? 0) || 0,
           regular_price: item.regular_price ?? item.regularPrice ?? null,
           rating: Number(item.rating ?? 5) || 5,
           reviews: Number(item.reviews ?? 0) || 0,
           image: String(item.image ?? ""),
           description: String(item.description ?? ""),
+          ficha_tecnica: String(item.ficha_tecnica ?? ""),
+          observacoes: String(item.observacoes ?? ""),
           badge: item.badge ? String(item.badge) : undefined,
           featured: Boolean(item.featured),
         };
@@ -669,12 +741,15 @@ import availableUploads from "../data/availableUploads.json";
           id: item.id,
           name: item.name,
           category: item.category,
+          category_id: item.category_id ?? null,
           price: item.price,
           regular_price: item.regular_price ?? undefined,
           rating: item.rating,
           reviews: item.reviews,
           image: item.image,
           description: item.description,
+          ficha_tecnica: item.ficha_tecnica ?? "",
+          observacoes: item.observacoes ?? "",
           // string vazia limpa o selo no banco (o serviço converte para null)
           badge: item.badge ?? "",
           featured: Boolean(item.featured),
@@ -728,6 +803,8 @@ import availableUploads from "../data/availableUploads.json";
       const formImg = document.getElementById("form-product-image") as HTMLInputElement;
       const formFileInput = document.getElementById("form-product-file") as HTMLInputElement;
       const formDesc = document.getElementById("form-product-desc") as HTMLTextAreaElement;
+      const formFicha = document.getElementById("form-product-ficha") as HTMLTextAreaElement;
+      const formObs = document.getElementById("form-product-obs") as HTMLTextAreaElement;
       const formBadge = document.getElementById("form-product-badge") as HTMLSelectElement;
       const formBadgeCustom = document.getElementById("form-product-badge-custom") as HTMLInputElement;
       const formFeatured = document.getElementById("form-product-featured") as HTMLInputElement;
@@ -1008,37 +1085,202 @@ import availableUploads from "../data/availableUploads.json";
         statAvgEl.textContent = `R$ ${avg.toFixed(2).replace(".", ",")}`;
       }
 
+      /** Árvore de categorias vinda do Supabase (vazia = usa texto do produto). */
+      let adminCategoryTree: Category[] = [];
+
       function populateCategories() {
         if (!categorySelect || !formCat) return;
-        const cats = Array.from(new Set(catalog.map((p) => p.category))).sort();
 
-        const currentFilterSelected = categorySelect.value;
-        categorySelect.innerHTML = '<option value="all">Todas as Categorias</option>';
-        cats.forEach((cat) => {
-          const opt = document.createElement("option");
-          opt.value = cat;
-          opt.textContent = `${cat} (${catalog.filter((p) => p.category === cat).length})`;
-          categorySelect.appendChild(opt);
-        });
-        if (cats.includes(currentFilterSelected)) {
-          categorySelect.value = currentFilterSelected;
+        if (adminCategoryTree.length === 0) {
+          // fallback: sem banco, usa as categorias que vieram no catálogo
+          const cats = Array.from(new Set(catalog.map((p) => p.category))).sort();
+          const cur = categorySelect.value;
+          categorySelect.innerHTML = '<option value="all">Todas as Categorias</option>';
+          cats.forEach((cat) => {
+            const opt = document.createElement("option");
+            opt.value = cat;
+            opt.textContent = `${cat} (${catalog.filter((p) => p.category === cat).length})`;
+            categorySelect.appendChild(opt);
+          });
+          if (cats.includes(cur)) categorySelect.value = cur;
+          return;
         }
 
-        const currentFormVal = formCat.value;
-        formCat.innerHTML = "";
-        cats.forEach((cat) => {
+        const plana = flattenTree(adminCategoryTree);
+        const contar = (id: string) => catalog.filter((p) => p.category_id === id).length;
+
+        const filtroAtual = categorySelect.value;
+        categorySelect.innerHTML = '<option value="all">Todas as Categorias</option>';
+        plana.forEach(({ cat, nivel }) => {
           const opt = document.createElement("option");
-          opt.value = cat;
-          opt.textContent = cat;
+          opt.value = cat.id;
+          const recuo = "\u00a0\u00a0".repeat(nivel) + (nivel ? "↳ " : "");
+          const n = contar(cat.id);
+          opt.textContent = `${recuo}${cat.name} (${n})`;
+          categorySelect.appendChild(opt);
+        });
+        if (plana.some(({ cat }) => cat.id === filtroAtual)) categorySelect.value = filtroAtual;
+
+        const formAtual = formCat.value;
+        formCat.innerHTML = "";
+        plana.forEach(({ cat, nivel }) => {
+          const opt = document.createElement("option");
+          opt.value = cat.id;
+          opt.dataset.nome = cat.name;
+          opt.textContent = "\u00a0\u00a0".repeat(nivel) + (nivel ? "↳ " : "") + cat.name;
           formCat.appendChild(opt);
         });
-        const customOpt = document.createElement("option");
-        customOpt.value = "__custom__";
-        customOpt.textContent = "+ Nova Categoria Personalizada...";
-        formCat.appendChild(customOpt);
+        if (plana.some(({ cat }) => cat.id === formAtual)) formCat.value = formAtual;
+        updateCategoryCount();
+      }
 
-        if (cats.includes(currentFormVal)) {
-          formCat.value = currentFormVal;
+      /* ------------------------------------------------------------------ */
+      /* Gerenciador de categorias                                          */
+      /* ------------------------------------------------------------------ */
+      const catManager = document.getElementById("category-manager");
+      const catTreeList = document.getElementById("category-tree-list");
+      const catFormName = document.getElementById("cat-form-name") as HTMLInputElement | null;
+      const catFormParent = document.getElementById("cat-form-parent") as HTMLSelectElement | null;
+      const catFormTitle = document.getElementById("cat-form-title");
+      const catFormSave = document.getElementById("cat-form-save");
+      const catFormReset = document.getElementById("cat-form-reset");
+      let catEditando: string | null = null;
+
+      function desenharCategorias() {
+        if (!catTreeList) return;
+        const contar = (id: string) => catalog.filter((p) => p.category_id === id).length;
+
+        const linha = (cat: Category, nivel: number): string => {
+          const recuo = `padding-left:${12 + nivel * 20}px`;
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 hover:bg-slate-50">
+              <div class="flex items-center gap-2 min-w-0" style="${recuo}">
+                ${nivel ? '<span class="text-slate-300 text-xs">↳</span>' : ""}
+                <span class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(cat.name)}</span>
+                <span class="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-full shrink-0">${contar(cat.id)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" class="cat-edit px-2 py-1 text-[11px] font-semibold rounded border border-slate-200 text-slate-600 hover:border-slate-300" data-id="${cat.id}">Editar</button>
+                <button type="button" class="cat-del px-2 py-1 text-[11px] font-semibold rounded border border-red-200 text-red-600 hover:bg-red-50" data-id="${cat.id}" data-nome="${escapeHtml(cat.name)}">Excluir</button>
+              </div>
+            </div>
+            ${(cat.children || []).map((f) => linha(f, nivel + 1)).join("")}`;
+        };
+
+        catTreeList.innerHTML = adminCategoryTree.map((c) => linha(c, 0)).join("") ||
+          '<p class="p-4 text-xs text-slate-400">Nenhuma categoria ainda.</p>';
+
+        catTreeList.querySelectorAll<HTMLButtonElement>(".cat-edit").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.id as string;
+            const alvo = flattenTree(adminCategoryTree).find(({ cat }) => cat.id === id)?.cat;
+            if (!alvo || !catFormName || !catFormParent) return;
+            catEditando = id;
+            if (catFormTitle) catFormTitle.textContent = "Editar categoria";
+            catFormName.value = alvo.name;
+            catFormParent.value = alvo.parent_id || "";
+            catFormName.focus();
+          });
+        });
+
+        catTreeList.querySelectorAll<HTMLButtonElement>(".cat-del").forEach((b) => {
+          b.addEventListener("click", async () => {
+            const id = b.dataset.id as string;
+            const nome = b.dataset.nome || "categoria";
+            if (!confirm(`Remover a categoria "${nome}"?\n\nProdutos dela ficam sem categoria. Não é possível remover uma categoria que tem subcategorias.`)) return;
+            try {
+              await deleteCategory(id);
+              showToast(`Categoria "${nome}" removida.`, "success");
+              await carregarCategoriasAdmin();
+              desenharCategorias();
+              catFormParent?.replaceChildren();
+              preencherParent();
+              refreshUI();
+            } catch (err) {
+              showToast(`Não foi possível remover. ${friendlyWriteError(err)}`, "error");
+            }
+          });
+        });
+      }
+
+      function preencherParent() {
+        if (!catFormParent) return;
+        const atual = catFormParent.value;
+        catFormParent.innerHTML = '<option value="">— Categoria raiz —</option>';
+        flattenTree(adminCategoryTree).forEach(({ cat, nivel }) => {
+          if (cat.id === catEditando) return; // não pode ser pai de si mesma
+          const opt = document.createElement("option");
+          opt.value = cat.id;
+          opt.textContent = "\u00a0\u00a0".repeat(nivel) + (nivel ? "↳ " : "") + cat.name;
+          catFormParent.appendChild(opt);
+        });
+        if (Array.from(catFormParent.options).some((o) => o.value === atual)) {
+          catFormParent.value = atual;
+        }
+      }
+
+      document.getElementById("btn-manage-categories")?.addEventListener("click", () => {
+        catManager?.classList.toggle("hidden");
+        if (catManager && !catManager.classList.contains("hidden")) {
+          desenharCategorias();
+          preencherParent();
+        }
+      });
+
+      document.getElementById("btn-close-category-manager")?.addEventListener("click", () => {
+        catManager?.classList.add("hidden");
+      });
+
+      catFormReset?.addEventListener("click", () => {
+        catEditando = null;
+        if (catFormTitle) catFormTitle.textContent = "Nova categoria";
+        if (catFormName) catFormName.value = "";
+        if (catFormParent) catFormParent.value = "";
+        preencherParent();
+      });
+
+      catFormSave?.addEventListener("click", async () => {
+        const nome = catFormName?.value.trim();
+        if (!nome) {
+          showToast("Informe o nome da categoria.", "error");
+          return;
+        }
+        const pai = catFormParent?.value || null;
+        catFormSave.disabled = true;
+        try {
+          if (catEditando) {
+            await updateCategory(catEditando, { name: nome, parent_id: pai });
+            showToast("Categoria atualizada.", "success");
+          } else {
+            await createCategory({ name: nome, parent_id: pai });
+            showToast(`Categoria "${nome}" criada.`, "success");
+          }
+          catEditando = null;
+          if (catFormTitle) catFormTitle.textContent = "Nova categoria";
+          if (catFormName) catFormName.value = "";
+          await carregarCategoriasAdmin();
+          desenharCategorias();
+          preencherParent();
+          refreshUI();
+        } catch (err) {
+          showToast(`Falha ao salvar. ${friendlyWriteError(err)}`, "error");
+        } finally {
+          catFormSave.disabled = false;
+        }
+      });
+
+      /** Carrega a árvore de categorias do banco e redesenha os selects. */
+      async function carregarCategoriasAdmin() {
+        try {
+          const arvore = await getCategoryTree();
+          if (Array.isArray(arvore) && arvore.length > 0) {
+            adminCategoryTree = arvore;
+            populateCategories();
+            desenharCategorias();
+            preencherParent();
+          }
+        } catch (err) {
+          console.warn("[admin] categorias não carregaram:", err);
         }
       }
 
@@ -1116,7 +1358,11 @@ import availableUploads from "../data/availableUploads.json";
             p.name.toLowerCase().includes(term) ||
             p.id.toLowerCase().includes(term) ||
             (p.description || "").toLowerCase().includes(term);
-          const matchesCat = selectedCat === "all" || p.category === selectedCat;
+          const matchesCat =
+            selectedCat === "all" ||
+            (adminCategoryTree.length > 0
+              ? p.category_id === selectedCat
+              : p.category === selectedCat);
           return matchesTerm && matchesCat;
         });
 
@@ -1238,17 +1484,34 @@ import availableUploads from "../data/availableUploads.json";
           formPrice.value = String(prod.price);
           formImg.value = prod.image || "";
           formDesc.value = prod.description || "";
+          if (formFicha) formFicha.value = prod.ficha_tecnica || "";
+          if (formObs) formObs.value = prod.observacoes || "";
           formFeatured.checked = Boolean(prod.featured);
 
-          const hasCat = Array.from(formCat.options).some((o) => o.value === prod.category);
-          if (hasCat) {
-            formCat.value = prod.category;
-            formCatCustom.classList.add("hidden");
-            formCatCustom.value = "";
+          if (adminCategoryTree.length > 0) {
+            // selects são por id: usa o category_id do produto
+            const achou = prod.category_id &&
+              Array.from(formCat.options).some((o) => o.value === prod.category_id);
+            if (achou) {
+              formCat.value = prod.category_id as string;
+              formCatCustom.classList.add("hidden");
+              formCatCustom.value = "";
+            } else {
+              formCat.value = "__custom__";
+              formCatCustom.classList.remove("hidden");
+              formCatCustom.value = prod.category || "";
+            }
           } else {
-            formCat.value = "__custom__";
-            formCatCustom.classList.remove("hidden");
-            formCatCustom.value = prod.category;
+            const hasCat = Array.from(formCat.options).some((o) => o.value === prod.category);
+            if (hasCat) {
+              formCat.value = prod.category;
+              formCatCustom.classList.add("hidden");
+              formCatCustom.value = "";
+            } else {
+              formCat.value = "__custom__";
+              formCatCustom.classList.remove("hidden");
+              formCatCustom.value = prod.category;
+            }
           }
 
           const badgeVal = prod.badge || "";
@@ -1541,14 +1804,23 @@ import availableUploads from "../data/availableUploads.json";
         const id = formId.value.trim() || "tche-" + Date.now();
         const name = formName.value.trim();
 
-        let category = formCat.value.trim();
-        if (category === "__custom__") {
+        let category = "";
+        let category_id: string | null = null;
+        if (formCat.value === "__custom__") {
           category = formCatCustom.value.trim() || "Geral";
+        } else if (adminCategoryTree.length > 0) {
+          category_id = formCat.value || null;
+          const escolhida = flattenTree(adminCategoryTree).find(({ cat }) => cat.id === category_id);
+          category = escolhida?.cat.name || "";
+        } else {
+          category = formCat.value.trim();
         }
 
         const price = parseFloat(formPrice.value) || 0;
         const image = formImg.value.trim() || "/images/shop/cosmic-products.png";
         const description = formDesc.value.trim();
+        const ficha_tecnica = formFicha?.value.trim() ?? "";
+        const observacoes = formObs?.value.trim() ?? "";
 
         let badge: string | undefined = formBadge.value.trim();
         if (badge === "__custom__") {
@@ -1562,17 +1834,20 @@ import availableUploads from "../data/availableUploads.json";
         const isEdit = existingIdx >= 0;
 
         const item: ProductItem = isEdit
-          ? { ...catalog[existingIdx], name, category, price, image, description, badge, featured }
+          ? { ...catalog[existingIdx], name, category, category_id, price, image, description, ficha_tecnica, observacoes, badge, featured }
           : {
               id,
               name,
               category,
+              category_id,
               price,
               regular_price: null,
               rating: 5.0,
               reviews: 1,
               image,
               description,
+              ficha_tecnica,
+              observacoes,
               badge: badge || "Novo",
               featured,
             };
@@ -1724,6 +1999,7 @@ import availableUploads from "../data/availableUploads.json";
       (async function init() {
         document.body.classList.add("overflow-hidden");
         refreshUI();
+        void carregarCategoriasAdmin();
 
         try {
           const user: any = unwrap<any>(await getCurrentUser());

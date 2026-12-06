@@ -118,11 +118,29 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
               </div>
             </div>
 
-            <!-- Descrição Completa -->
-            <div class="space-y-3 mb-8">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-foreground)]">Sobre este Produto</h2>
-              <div id="product-description" class="p-5 rounded-2xl bg-[var(--commerce-surface-raised)] border border-[var(--commerce-border)] text-sm sm:text-base text-[var(--commerce-foreground)] leading-relaxed whitespace-pre-line">
-                {product.description}
+            <!-- Descrição de Venda -->
+            {product.description && (
+              <div class="space-y-3 mb-8">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-foreground)]">Sobre este Produto</h2>
+                <div id="product-description" class="p-5 rounded-2xl bg-[var(--commerce-surface-raised)] border border-[var(--commerce-border)] text-sm sm:text-base text-[var(--commerce-foreground)] leading-relaxed whitespace-pre-line">
+                  {product.description}
+                </div>
+              </div>
+            )}
+
+            <!-- Ficha Técnica -->
+            <div id="product-ficha-wrap" class="space-y-3 mb-8" hidden={!product.ficha_tecnica}>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-foreground)]">Ficha Técnica</h2>
+              <div id="product-ficha" class="p-5 rounded-2xl bg-[var(--commerce-surface-raised)] border border-[var(--commerce-border)] text-sm sm:text-base text-[var(--commerce-foreground)] leading-relaxed whitespace-pre-line">
+                {product.ficha_tecnica}
+              </div>
+            </div>
+
+            <!-- Observações -->
+            <div id="product-observacoes-wrap" class="space-y-3 mb-8" hidden={!product.observacoes}>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-foreground)]">Observações</h2>
+              <div id="product-observacoes" class="p-5 rounded-2xl bg-[var(--commerce-surface-raised)] border border-[var(--commerce-border)] text-sm text-[var(--commerce-foreground)] leading-relaxed whitespace-pre-line">
+                {product.observacoes}
               </div>
             </div>
 
@@ -476,6 +494,18 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
 
           const descEl = document.getElementById("product-description");
           if (descEl) descEl.textContent = live.description;
+
+          // Ficha técnica e observações: blocos próprios, escondidos quando vazios
+          const setBlock = (wrapId: string, bodyId: string, value?: string) => {
+            const wrap = document.getElementById(wrapId);
+            const body = document.getElementById(bodyId);
+            if (!wrap || !body) return;
+            const texto = (value || "").trim();
+            body.textContent = texto;
+            wrap.hidden = texto === "";
+          };
+          setBlock("product-ficha-wrap", "product-ficha", live.ficha_tecnica);
+          setBlock("product-observacoes-wrap", "product-observacoes", live.observacoes);
 
           const imgEl = document.getElementById("product-image") as HTMLImageElement | null;
           if (imgEl && live.image) {

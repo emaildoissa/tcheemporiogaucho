@@ -131,17 +131,7 @@ const maxPrice = Math.ceil(
         >
           Todas
         </button>
-        {
-          categoriesList.map((cat) => (
-            <button
-              type="button"
-              class="mobile-cat-chip whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--commerce-border)] bg-[var(--commerce-surface)] text-[var(--commerce-foreground)] hover:border-[var(--commerce-accent)] transition shrink-0"
-              data-category={cat}
-            >
-              {cat}
-            </button>
-          ))
-        }
+        <!-- Chips renderizados em JS a partir da árvore de categorias -->
       </div>
 
       <!-- Layout 2 Colunas: Barra Lateral Fixa + Grid Central de Produtos -->
@@ -173,45 +163,8 @@ const maxPrice = Math.ceil(
               <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--commerce-muted)] mb-3">
                 Categorias
               </h4>
-              <div class="space-y-1.5 max-h-[340px] overflow-y-auto pr-1 custom-scrollbar" id="categories-container">
-                <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <input
-                      type="radio"
-                      name="filter-category"
-                      value="all"
-                      class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer"
-                      checked
-                    />
-                    <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate">
-                      Todas as Categorias
-                    </span>
-                  </div>
-                  <span class="text-[11px] text-[var(--commerce-muted)] group-hover:text-[var(--commerce-foreground)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">
-                    {defaultProducts.length}
-                  </span>
-                </label>
-
-                {
-                  categoriesList.map((cat) => (
-                    <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
-                      <div class="flex items-center gap-2 min-w-0">
-                        <input
-                          type="radio"
-                          name="filter-category"
-                          value={cat}
-                          class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer"
-                        />
-                        <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title={cat}>
-                          {cat}
-                        </span>
-                      </div>
-                      <span class="text-[11px] text-[var(--commerce-muted)] group-hover:text-[var(--commerce-foreground)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">
-                        {categoryCounts[cat] || 0}
-                      </span>
-                    </label>
-                  ))
-                }
+              <div class="space-y-1 max-h-[340px] overflow-y-auto pr-1 custom-scrollbar" id="categories-container">
+                <!-- Renderizado em JS a partir da tabela categories (hierarquia) -->
               </div>
             </div>
 
@@ -526,6 +479,7 @@ const maxPrice = Math.ceil(
     loadCatalogFromStorage,
   } from "../lib/storefrontStorage";
   import { getProducts, isSupabaseConfigured } from "../lib/supabase";
+  import { getCategoryTree, flattenTree, contarProdutosPorCategoria } from "../lib/categories";
   import type { Product } from "../data/products";
 
   const WHATSAPP_PHONE = "5551993257923";
@@ -555,6 +509,7 @@ const maxPrice = Math.ceil(
         data-product-id="${safeId}"
         data-product-name="${safeName.toLowerCase()}"
         data-product-category="${safeCategory}"
+        data-product-category-id="${product.category_id || ""}"
         data-product-price="${price}"
         data-product-rating="${product.rating || 5}"
         data-product-featured="${product.featured ? "true" : "false"}"
@@ -673,7 +628,12 @@ const maxPrice = Math.ceil(
     // Filter & Pagination State
     const ITEMS_PER_PAGE = 24;
     let currentPage = 1;
-    let selectedCategory = "all";
+    let selectedCategory = "all";        // nome OU slug da categoria escolhida
+    let selectedGroup = "all";           // grupo (pai) escolhido, quando houver
+    let categoryTree: any[] = [];        // árvore vinda do Supabase
+    const catBySlug = new Map<string, any>();   // slug -> categoria
+    const catByName = new Map<string, any>();   // nome -> categoria
+    const categoryById = new Map<string, any>(); // id -> categoria
     let searchQuery = "";
     let maxPrice = Number(priceRange?.max || 280);
     let onlyFeatured = false;
@@ -684,8 +644,6 @@ const maxPrice = Math.ceil(
     const paramCat = urlParams.get("cat") || urlParams.get("categoria");
     if (paramCat) {
       selectedCategory = paramCat;
-      const matchingRadio = Array.from(catRadios).find((r) => r.value.toLowerCase() === paramCat.toLowerCase());
-      if (matchingRadio) matchingRadio.checked = true;
     }
     const paramQuery = urlParams.get("q") || urlParams.get("busca");
     if (paramQuery && searchInput) {
@@ -816,9 +774,27 @@ const maxPrice = Math.ceil(
         const price = parseFloat(card.dataset.productPrice || "0");
         const isFeatured = card.dataset.productFeatured === "true";
 
-        const matchesCategory =
-          selectedCategory === "all" ||
-          cat.toLowerCase() === selectedCategory.toLowerCase();
+        // Categoria: aceita nome ou slug. Escolher um grupo (pai) traz todos
+        // os filhos. Produto sem category_id cai no nome legado.
+        const prodCatId = card.dataset.productCategoryId || "";
+        const catNode = prodCatId
+          ? categoryById.get(prodCatId)
+          : catByName.get(cat.toLowerCase());
+
+        let matchesCategory = true;
+        if (selectedCategory !== "all") {
+          const alvo = catBySlug.get(selectedCategory.toLowerCase()) ||
+                       catByName.get(selectedCategory.toLowerCase());
+          if (!alvo) {
+            matchesCategory = cat.toLowerCase() === selectedCategory.toLowerCase();
+          } else if (alvo.parent_id) {
+            matchesCategory = prodCatId === alvo.id;
+          } else {
+            // grupo: produto pertence se estiver no grupo ou em qualquer filho
+            matchesCategory = prodCatId === alvo.id ||
+              (prodCatId !== "" && catNode?.parent_id === alvo.id);
+          }
+        }
 
         const matchesSearch =
           !searchQuery ||
@@ -852,6 +828,135 @@ const maxPrice = Math.ceil(
         emptyState.classList.toggle("hidden", visibleCount > 0);
       }
       renderPagination(visibleCount, totalPages);
+    };
+
+    /* ---------------------------------------------------------------- */
+    /* Categorias hierárquicas (tabela categories)                      */
+    /* ---------------------------------------------------------------- */
+
+    const contagemPorCategoria = new Map<string, number>();
+
+    /** Total de um grupo = o próprio + todos os filhos. */
+    const totalDoGrupo = (cat: any): number =>
+      (contagemPorCategoria.get(cat.id) || 0) +
+      (cat.children || []).reduce((acc: number, f: any) => acc + totalDoGrupo(f), 0);
+
+    const renderCategorias = () => {
+      const container = document.getElementById("categories-container");
+      if (!container) return;
+
+      const totalGeral = document.querySelectorAll(".product-card").length;
+      const partes: string[] = [];
+
+      partes.push(`
+        <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <input type="radio" name="filter-category" value="all" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${selectedCategory === "all" ? "checked" : ""} />
+            <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate">Todas as Categorias</span>
+          </div>
+          <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${totalGeral}</span>
+        </label>`);
+
+      categoryTree.forEach((grupo: any) => {
+        const filhos = grupo.children || [];
+        const total = totalDoGrupo(grupo);
+        const temFilhos = filhos.length > 0;
+        const aberto = selectedCategory === grupo.slug || selectedCategory === grupo.name ||
+                       filhos.some((f: any) => f.slug === selectedCategory || f.name === selectedCategory);
+
+        if (!temFilhos) {
+          partes.push(`
+            <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <input type="radio" name="filter-category" value="${grupo.slug}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${selectedCategory === grupo.slug || selectedCategory === grupo.name ? "checked" : ""} />
+                <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title="${grupo.name}">${grupo.name}</span>
+              </div>
+              <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${total}</span>
+            </label>`);
+          return;
+        }
+
+        const filhas = filhos.map((f: any) => `
+          <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 pl-9 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="radio" name="filter-category" value="${f.slug}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${selectedCategory === f.slug || selectedCategory === f.name ? "checked" : ""} />
+              <span class="text-xs text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title="${f.name}">${f.name}</span>
+            </div>
+            <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${contagemPorCategoria.get(f.id) || 0}</span>
+          </label>`).join("");
+
+        partes.push(`
+          <div class="cat-grupo" data-grupo="${grupo.id}">
+            <div class="flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
+              <button type="button" class="cat-toggle flex items-center gap-1.5 min-w-0 text-left flex-1" data-grupo="${grupo.id}" aria-expanded="${aberto}">
+                <svg class="cat-chevron size-3.5 shrink-0 transition-transform ${aberto ? "rotate-90" : ""}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                <span class="text-xs sm:text-sm font-semibold text-[var(--commerce-foreground)] truncate" title="${grupo.name}">${grupo.name}</span>
+              </button>
+              <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${total}</span>
+            </div>
+            <div class="cat-filhos space-y-0.5 ${aberto ? "" : "hidden"}">
+              <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 pl-9 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
+                <div class="flex items-center gap-2 min-w-0">
+                  <input type="radio" name="filter-category" value="${grupo.slug}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${selectedCategory === grupo.slug || selectedCategory === grupo.name ? "checked" : ""} />
+                  <span class="text-xs font-medium text-[var(--commerce-muted)] group-hover:text-[var(--commerce-accent)] transition truncate">Tudo em ${grupo.name}</span>
+                </div>
+              </label>
+              ${filhas}
+            </div>
+          </div>`);
+      });
+
+      container.innerHTML = partes.join("");
+
+      // abre/fecha o grupo
+      container.querySelectorAll<HTMLButtonElement>(".cat-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const box = btn.closest(".cat-grupo")?.querySelector(".cat-filhos");
+          const chevron = btn.querySelector(".cat-chevron");
+          if (!box) return;
+          const fechado = box.classList.toggle("hidden");
+          chevron?.classList.toggle("rotate-90", !fechado);
+          btn.setAttribute("aria-expanded", String(!fechado));
+        });
+      });
+
+      // radios recém-criados precisam do handler
+      container.querySelectorAll<HTMLInputElement>(".filter-cat-radio").forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          selectedCategory = radio.value;
+          updateChipActive(selectedCategory);
+          applyFilters();
+        });
+      });
+    };
+
+    const renderChips = () => {
+      const barra = document.querySelector(".mobile-cat-chip")?.parentElement;
+      if (!barra) return;
+
+      const classeOn = "mobile-cat-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold border transition shrink-0 bg-[var(--commerce-accent)] text-white border-[var(--commerce-accent)] shadow-xs";
+      const classeOff = "mobile-cat-chip whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--commerce-border)] bg-[var(--commerce-surface)] text-[var(--commerce-foreground)] hover:border-[var(--commerce-accent)] transition shrink-0";
+
+      const ativo = (v: string) => selectedCategory === v || selectedCategory === catBySlug.get(v)?.name;
+      const itens: string[] = [`<button type="button" class="${ativo("all") ? classeOn : classeOff}" data-category="all">Todas</button>`];
+
+      categoryTree.forEach((grupo: any) => {
+        itens.push(`<button type="button" class="${ativo(grupo.slug) ? classeOn : classeOff}" data-category="${grupo.slug}">${grupo.name}</button>`);
+        (grupo.children || []).forEach((f: any) => {
+          itens.push(`<button type="button" class="${ativo(f.slug) ? classeOn : classeOff}" data-category="${f.slug}">${f.name}</button>`);
+        });
+      });
+
+      barra.innerHTML = itens.join("");
+      barra.querySelectorAll<HTMLButtonElement>(".mobile-cat-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          selectedCategory = chip.dataset.category || "all";
+          renderCategorias();
+          updateChipActive(selectedCategory);
+          applyFilters();
+        });
+      });
     };
 
     // Mobile Category Chips
@@ -1248,6 +1353,26 @@ const maxPrice = Math.ceil(
     applyFilters();
     renderCart();
     syncWishlist();
+
+    // Categorias hierárquicas: carrega do Supabase e redesenha filtros
+    if (isSupabaseConfigured) {
+      Promise.all([getCategoryTree(), contarProdutosPorCategoria()])
+        .then(([arvore, contagem]) => {
+          if (!Array.isArray(arvore) || arvore.length === 0) return;
+          categoryTree = arvore;
+          Object.entries(contagem).forEach(([id, n]) => contagemPorCategoria.set(id, n));
+          flattenTree(arvore).forEach(({ cat }) => {
+            catBySlug.set(cat.slug, cat);
+            catByName.set(cat.name.toLowerCase(), cat);
+            categoryById.set(cat.id, cat);
+          });
+          renderCategorias();
+          renderChips();
+        })
+        .catch((err) => {
+          console.warn("[catalogo] Falha ao carregar categorias:", err);
+        });
+    }
 
     // Sincroniza catálogo vivo do Supabase (se configurado) sem travar a renderização inicial
     if (isSupabaseConfigured && grid) {
