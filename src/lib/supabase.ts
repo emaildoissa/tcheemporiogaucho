@@ -99,6 +99,8 @@ export type ProductRow = {
   reviews: number | null;
   image: string | null;
   description: string | null;
+  ficha_tecnica: string | null;
+  observacoes: string | null;
   badge: string | null;
   featured: boolean | null;
   created_at?: string;
@@ -115,6 +117,8 @@ export type ProductInsert = {
   reviews?: number;
   image?: string;
   description?: string;
+  ficha_tecnica?: string;
+  observacoes?: string;
   badge?: string | null;
   featured?: boolean;
   updated_at?: string;
@@ -179,6 +183,8 @@ export function toProduct(row: Partial<ProductRow> | null | undefined): Product 
     reviews: toNumber(source.reviews, 0),
     image: cleanText(source.image, "/images/shop/cosmic-products.png"),
     description: cleanText(source.description),
+    ficha_tecnica: cleanText(source.ficha_tecnica),
+    observacoes: cleanText(source.observacoes),
     badge: cleanText(source.badge) || undefined,
     featured: Boolean(source.featured),
   };
@@ -320,6 +326,8 @@ function buildUpdatePatch(input: Partial<ProductInput>): ProductUpdate {
   if (input.reviews !== undefined) patch.reviews = Math.max(0, Math.trunc(toNumber(input.reviews, 0)));
   if (input.image !== undefined) patch.image = cleanText(input.image, "/images/shop/cosmic-products.png");
   if (input.description !== undefined) patch.description = input.description;
+  if (input.ficha_tecnica !== undefined) patch.ficha_tecnica = input.ficha_tecnica;
+  if (input.observacoes !== undefined) patch.observacoes = input.observacoes;
   if (input.badge !== undefined) patch.badge = input.badge || null;
   if (input.featured !== undefined) patch.featured = Boolean(input.featured);
 
@@ -345,6 +353,8 @@ export async function createProduct(input: ProductInput): Promise<Product> {
     reviews: Math.max(0, Math.trunc(toNumber(input.reviews, 0))),
     image: cleanText(input.image, "/images/shop/cosmic-products.png"),
     description: input.description ?? "",
+    ficha_tecnica: input.ficha_tecnica ?? "",
+    observacoes: input.observacoes ?? "",
     badge: input.badge || null,
     featured: Boolean(input.featured),
   };
