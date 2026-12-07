@@ -1146,6 +1146,14 @@ import availableUploads from "../data/availableUploads.json";
       const catFormReset = document.getElementById("cat-form-reset");
       let catEditando: string | null = null;
 
+      function coletarDescendentes(cat: Category): Set<string> {
+        const ids = new Set<string>([cat.id]);
+        (cat.children || []).forEach((f) => {
+          coletarDescendentes(f).forEach((id) => ids.add(id));
+        });
+        return ids;
+      }
+
       function desenharCategorias() {
         if (!catTreeList) return;
         const contar = (id: string) => catalog.filter((p) => p.category_id === id).length;
@@ -1160,6 +1168,7 @@ import availableUploads from "../data/availableUploads.json";
                 <span class="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-full shrink-0">${contar(cat.id)}</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
+                <button type="button" class="cat-add-sub px-2 py-1 text-[11px] font-semibold rounded border border-emerald-200 text-emerald-700 hover:bg-emerald-50" data-id="${cat.id}" data-nome="${escapeHtml(cat.name)}" title="Criar subcategoria dentro desta">+ Sub</button>
                 <button type="button" class="cat-edit px-2 py-1 text-[11px] font-semibold rounded border border-slate-200 text-slate-600 hover:border-slate-300" data-id="${cat.id}">Editar</button>
                 <button type="button" class="cat-del px-2 py-1 text-[11px] font-semibold rounded border border-red-200 text-red-600 hover:bg-red-50" data-id="${cat.id}" data-nome="${escapeHtml(cat.name)}">Excluir</button>
               </div>
@@ -1170,12 +1179,27 @@ import availableUploads from "../data/availableUploads.json";
         catTreeList.innerHTML = adminCategoryTree.map((c) => linha(c, 0)).join("") ||
           '<p class="p-4 text-xs text-slate-400">Nenhuma categoria ainda.</p>';
 
+        catTreeList.querySelectorAll<HTMLButtonElement>(".cat-add-sub").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.id as string;
+            const nome = b.dataset.nome || "categoria";
+            if (!catFormName || !catFormParent) return;
+            catEditando = null;
+            preencherParent();
+            if (catFormTitle) catFormTitle.textContent = `Nova subcategoria em "${nome}"`;
+            catFormName.value = "";
+            catFormParent.value = id;
+            catFormName.focus();
+          });
+        });
+
         catTreeList.querySelectorAll<HTMLButtonElement>(".cat-edit").forEach((b) => {
           b.addEventListener("click", () => {
             const id = b.dataset.id as string;
             const alvo = flattenTree(adminCategoryTree).find(({ cat }) => cat.id === id)?.cat;
             if (!alvo || !catFormName || !catFormParent) return;
             catEditando = id;
+            preencherParent();
             if (catFormTitle) catFormTitle.textContent = "Editar categoria";
             catFormName.value = alvo.name;
             catFormParent.value = alvo.parent_id || "";
@@ -1206,9 +1230,14 @@ import availableUploads from "../data/availableUploads.json";
       function preencherParent() {
         if (!catFormParent) return;
         const atual = catFormParent.value;
+        const alvoEditando = catEditando
+          ? flattenTree(adminCategoryTree).find(({ cat }) => cat.id === catEditando)?.cat
+          : null;
+        const bloqueados = alvoEditando ? coletarDescendentes(alvoEditando) : new Set<string>();
+
         catFormParent.innerHTML = '<option value="">— Categoria raiz —</option>';
         flattenTree(adminCategoryTree).forEach(({ cat, nivel }) => {
-          if (cat.id === catEditando) return; // não pode ser pai de si mesma
+          if (bloqueados.has(cat.id)) return; // não pode ser pai de si mesma nem de seus filhos
           const opt = document.createElement("option");
           opt.value = cat.id;
           opt.textContent = "\u00a0\u00a0".repeat(nivel) + (nivel ? "↳ " : "") + cat.name;
@@ -1273,7 +1302,7 @@ import availableUploads from "../data/availableUploads.json";
       async function carregarCategoriasAdmin() {
         try {
           const arvore = await getCategoryTree();
-          if (Array.isArray(arvore) && arvore.length > 0) {
+          if (Array.isArray(arvore)) {
             adminCategoryTree = arvore;
             populateCategories();
             desenharCategorias();

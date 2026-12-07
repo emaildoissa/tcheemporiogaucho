@@ -775,11 +775,8 @@ const maxPrice = Math.ceil(
         const isFeatured = card.dataset.productFeatured === "true";
 
         // Categoria: aceita nome ou slug. Escolher um grupo (pai) traz todos
-        // os filhos. Produto sem category_id cai no nome legado.
+        // os filhos (recursivamente). Produto sem category_id cai no nome legado.
         const prodCatId = card.dataset.productCategoryId || "";
-        const catNode = prodCatId
-          ? categoryById.get(prodCatId)
-          : catByName.get(cat.toLowerCase());
 
         let matchesCategory = true;
         if (selectedCategory !== "all") {
@@ -787,12 +784,13 @@ const maxPrice = Math.ceil(
                        catByName.get(selectedCategory.toLowerCase());
           if (!alvo) {
             matchesCategory = cat.toLowerCase() === selectedCategory.toLowerCase();
-          } else if (alvo.parent_id) {
-            matchesCategory = prodCatId === alvo.id;
           } else {
-            // grupo: produto pertence se estiver no grupo ou em qualquer filho
-            matchesCategory = prodCatId === alvo.id ||
-              (prodCatId !== "" && catNode?.parent_id === alvo.id);
+            const idsPermitidos = coletarIdsArvore(alvo);
+            if (prodCatId) {
+              matchesCategory = idsPermitidos.has(prodCatId);
+            } else {
+              matchesCategory = cat.toLowerCase() === alvo.name.toLowerCase();
+            }
           }
         }
 
@@ -831,20 +829,45 @@ const maxPrice = Math.ceil(
     };
 
     /* ---------------------------------------------------------------- */
-    /* Categorias hierárquicas (tabela categories)                      */
+    /* Categorias hierárquicas (tabela categories) com Sanfona          */
     /* ---------------------------------------------------------------- */
 
     const contagemPorCategoria = new Map<string, number>();
+    const expandedGroups = new Set<string>();
 
-    /** Total de um grupo = o próprio + todos os filhos. */
+    /** Coleta o ID da categoria e de todos os descendentes recursivamente. */
+    const coletarIdsArvore = (cat: any): Set<string> => {
+      const ids = new Set<string>([cat.id]);
+      (cat.children || []).forEach((f: any) => {
+        coletarIdsArvore(f).forEach((id) => ids.add(id));
+      });
+      return ids;
+    };
+
+    /** Total de um grupo = o próprio + todos os descendentes. */
     const totalDoGrupo = (cat: any): number =>
       (contagemPorCategoria.get(cat.id) || 0) +
       (cat.children || []).reduce((acc: number, f: any) => acc + totalDoGrupo(f), 0);
 
+    /** Expande todos os ancestrais da categoria selecionada. */
+    const expandirAncestraisSelecionados = () => {
+      if (selectedCategory === "all" || categoryTree.length === 0) return;
+      const alvo =
+        catBySlug.get(selectedCategory.toLowerCase()) ||
+        catByName.get(selectedCategory.toLowerCase());
+      if (!alvo) return;
+      if ((alvo.children || []).length > 0) {
+        expandedGroups.add(alvo.id);
+      }
+      let atual = alvo.parent_id ? categoryById.get(alvo.parent_id) : null;
+      while (atual) {
+        expandedGroups.add(atual.id);
+        atual = atual.parent_id ? categoryById.get(atual.parent_id) : null;
+      }
+    };
+
     /**
-     * Desenha a lista de categorias.
-     * Usa a árvore do Supabase quando ela existe; sem banco (ou sem .env),
-     * cai no catálogo empacotado para a lista nunca ficar vazia.
+     * Lista plana para chips mobile e fallback sem banco.
      */
     const categoriasPlanas = () => {
       if (categoryTree.length > 0) {
@@ -854,8 +877,7 @@ const maxPrice = Math.ceil(
           value: cat.slug,
           paiId: cat.parent_id ?? null,
           nivel,
-          total: (contagemPorCategoria.get(cat.id) || 0) +
-                 (cat.children || []).reduce((a: number, f: any) => a + (contagemPorCategoria.get(f.id) || 0), 0),
+          total: totalDoGrupo(cat),
         }));
       }
 
@@ -876,42 +898,111 @@ const maxPrice = Math.ceil(
       const container = document.getElementById("categories-container");
       if (!container) return;
 
+      expandirAncestraisSelecionados();
+
       const totalGeral = cardsAtuais().length;
-      const lista = categoriasPlanas();
       const partes: string[] = [];
 
       partes.push(`
         <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
           <div class="flex items-center gap-2 min-w-0">
             <input type="radio" name="filter-category" value="all" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${selectedCategory === "all" ? "checked" : ""} />
-            <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate">Todas as Categorias</span>
+            <span class="text-xs sm:text-sm font-semibold text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate">Todas as Categorias</span>
           </div>
           <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${totalGeral}</span>
         </label>`);
 
-      const ativa = (v: string) => selectedCategory === v ||
-        selectedCategory === (catBySlug.get(v)?.name ?? "");
+      const ativa = (v: string) =>
+        selectedCategory.toLowerCase() === v.toLowerCase() ||
+        selectedCategory.toLowerCase() === (catBySlug.get(v.toLowerCase())?.name ?? "").toLowerCase();
 
-      lista.forEach((item: any) => {
-        const ehGrupo = categoryTree.length > 0 && item.nivel === 0 &&
-          categoryTree.some((g: any) => g.id === item.id && (g.children || []).length > 0);
-        const recuo = item.nivel > 0 ? "pl-9" : "";
-        const tamanho = item.nivel > 0 ? "text-xs" : "text-xs sm:text-sm";
+      if (categoryTree.length > 0) {
+        const renderNo = (cat: any, nivel: number): string => {
+          const temFilhos = (cat.children || []).length > 0;
+          const aberto = expandedGroups.has(cat.id);
+          const total = totalDoGrupo(cat);
+          const padLeft = nivel > 0 ? `style="padding-left:${8 + nivel * 16}px"` : "";
+          const tamanho = nivel > 0 ? "text-xs" : "text-xs sm:text-sm";
+          const peso = temFilhos ? "font-semibold" : "";
 
-        partes.push(`
-          <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 ${recuo} rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
-            <div class="flex items-center gap-2 min-w-0">
-              <input type="radio" name="filter-category" value="${item.value}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${ativa(item.value) ? "checked" : ""} />
-              <span class="${tamanho} ${ehGrupo ? "font-semibold" : ""} text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title="${item.name}">${item.name}</span>
-            </div>
-            <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${item.total}</span>
-          </label>`);
-      });
+          const botaoSanfona = temFilhos
+            ? `<button type="button" class="cat-accordion-toggle p-1 -mr-1 rounded-md text-[var(--commerce-muted)] hover:text-[var(--commerce-accent)] hover:bg-[var(--commerce-surface)] transition shrink-0" data-toggle-group="${escapeHtml(cat.id)}" aria-expanded="${aberto}" aria-label="Expandir ${escapeHtml(cat.name)}">
+                <svg class="size-3.5 transition-transform duration-200 ${aberto ? "rotate-90" : ""}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>`
+            : "";
+
+          const linha = `
+            <div class="flex items-center justify-between gap-1.5 py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition" ${padLeft}>
+              <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer group">
+                <input type="radio" name="filter-category" value="${escapeHtml(cat.slug)}" data-cat-id="${escapeHtml(cat.id)}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer shrink-0" ${ativa(cat.slug) ? "checked" : ""} />
+                <span class="${tamanho} ${peso} text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title="${escapeHtml(cat.name)}">${escapeHtml(cat.name)}</span>
+              </label>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium">${total}</span>
+                ${botaoSanfona}
+              </div>
+            </div>`;
+
+          if (!temFilhos) return linha;
+
+          const filhosHtml = cat.children.map((f: any) => renderNo(f, nivel + 1)).join("");
+          return `
+            <div class="cat-group">
+              ${linha}
+              <div class="cat-children border-l border-[var(--commerce-border)]/70 ml-3.5 pl-1 space-y-0.5 ${aberto ? "" : "hidden"}" data-group-children="${escapeHtml(cat.id)}">
+                ${filhosHtml}
+              </div>
+            </div>`;
+        };
+
+        categoryTree.forEach((raiz) => partes.push(renderNo(raiz, 0)));
+      } else {
+        categoriasPlanas().forEach((item: any) => {
+          partes.push(`
+            <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <input type="radio" name="filter-category" value="${escapeHtml(item.value)}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${ativa(item.value) ? "checked" : ""} />
+                <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+              </div>
+              <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${item.total}</span>
+            </label>`);
+        });
+      }
 
       container.innerHTML = partes.join("");
       ligarRadios();
+      ligarSanfonas();
       updateChipActive(selectedCategory);
     };
+
+    function ligarSanfonas() {
+      document.querySelectorAll<HTMLButtonElement>(".cat-accordion-toggle").forEach((btn) => {
+        if (btn.dataset.ligado === "1") return;
+        btn.dataset.ligado = "1";
+        btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const groupId = btn.dataset.toggleGroup;
+          if (!groupId) return;
+          const panel = document.querySelector<HTMLElement>(`[data-group-children="${CSS.escape(groupId)}"]`);
+          const icon = btn.querySelector("svg");
+          const isOpen = expandedGroups.has(groupId);
+          if (isOpen) {
+            expandedGroups.delete(groupId);
+            panel?.classList.add("hidden");
+            icon?.classList.remove("rotate-90");
+            btn.setAttribute("aria-expanded", "false");
+          } else {
+            expandedGroups.add(groupId);
+            panel?.classList.remove("hidden");
+            icon?.classList.add("rotate-90");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+    }
 
     const renderChips = () => {
       const barra = document.querySelector(".mobile-cat-chip")?.parentElement;
@@ -947,6 +1038,18 @@ const maxPrice = Math.ceil(
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
           selectedCategory = radio.value;
+          const catId = radio.dataset.catId;
+          if (catId) {
+            const node = categoryById.get(catId);
+            if (node && (node.children || []).length > 0) {
+              expandedGroups.add(catId);
+              const panel = document.querySelector<HTMLElement>(`[data-group-children="${CSS.escape(catId)}"]`);
+              const btn = document.querySelector<HTMLButtonElement>(`[data-toggle-group="${CSS.escape(catId)}"]`);
+              panel?.classList.remove("hidden");
+              btn?.querySelector("svg")?.classList.add("rotate-90");
+              btn?.setAttribute("aria-expanded", "true");
+            }
+          }
           updateChipActive(selectedCategory);
           applyFilters();
         });
@@ -1010,7 +1113,9 @@ const maxPrice = Math.ceil(
       onlyFeatured = false;
       currentSort = "featured";
 
-      const allRadio = Array.from(catRadios).find((r) => r.value === "all");
+      expandedGroups.clear();
+      renderCategorias();
+      const allRadio = document.querySelector<HTMLInputElement>('.filter-cat-radio[value="all"]');
       if (allRadio) allRadio.checked = true;
       updateChipActive("all");
 

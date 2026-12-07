@@ -560,9 +560,20 @@ const displayProducts = bestSellers.length === 4 ? bestSellers : products.slice(
 
 <script>
   import { loadCart, saveCart, loadWishlist, saveWishlist, loadCatalogFromStorage } from "../lib/storefrontStorage";
+  import { getProducts, isSupabaseConfigured } from "../lib/supabase";
   import type { Product } from "../data/products";
 
   const WHATSAPP_PHONE = "5551993257923";
+  const FALLBACK_BEST_SELLER_IDS = ["637", "360", "291", "3139"];
+
+  function escapeHtml(value: string): string {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function initProductSection() {
     document.querySelectorAll<HTMLElement>("[data-product-section]").forEach((section) => {
@@ -571,11 +582,13 @@ const displayProducts = bestSellers.length === 4 ? bestSellers : products.slice(
 
       const defaultCatalogEl = section.querySelector("[data-product-catalog]");
       const defaultCatalog: Product[] = JSON.parse(defaultCatalogEl?.textContent || "[]");
-      const catalog: Product[] = loadCatalogFromStorage<Product>() || defaultCatalog;
+      const staticIds = new Set(defaultCatalog.map((p) => p.id));
+      let catalog: Product[] = loadCatalogFromStorage<Product>() || defaultCatalog;
 
       const cart = loadCart(catalog.map((p) => p.id));
       let wishlist = loadWishlist();
       const toast = section.querySelector<HTMLElement>("[data-product-toast]");
+      const grid = section.querySelector<HTMLElement>("#main-product-grid");
       let toastTimer = 0;
 
       const showToast = (msg: string) => {
@@ -647,14 +660,122 @@ const displayProducts = bestSellers.length === 4 ? bestSellers : products.slice(
         saveCart(cart);
       };
 
-      // Wishlist init
-      section.querySelectorAll<HTMLElement>(".wish").forEach((btn) => {
-        const prodEl = btn.closest<HTMLElement>("[data-product]");
-        const prodId = prodEl?.dataset.product;
-        if (prodId) {
-          btn.setAttribute("aria-pressed", String(wishlist.includes(prodId)));
+      const syncWishlistUI = () => {
+        section.querySelectorAll<HTMLElement>(".wish").forEach((btn) => {
+          const prodEl = btn.closest<HTMLElement>("[data-product]");
+          const prodId = prodEl?.dataset.product;
+          if (prodId) {
+            btn.setAttribute("aria-pressed", String(wishlist.includes(prodId)));
+          }
+        });
+      };
+
+      const renderShowcaseCards = (items: Product[]) => {
+        if (!grid || !items.length) return;
+
+        // Prioriza produtos marcados como Destaque (featured) no Painel Admin
+        const featured = items.filter((p) => p.featured);
+        const selected: Product[] = [...featured.slice(0, 4)];
+
+        if (selected.length < 4) {
+          for (const id of FALLBACK_BEST_SELLER_IDS) {
+            if (selected.length >= 4) break;
+            const found = items.find((p) => p.id === id);
+            if (found && !selected.some((s) => s.id === found.id)) {
+              selected.push(found);
+            }
+          }
         }
-      });
+        if (selected.length < 4) {
+          for (const p of items) {
+            if (selected.length >= 4) break;
+            if (!selected.some((s) => s.id === p.id)) selected.push(p);
+          }
+        }
+
+        const waSvg = `<svg class="size-3.5 fill-current shrink-0 inline-block mr-1" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>`;
+
+        grid.innerHTML = selected
+          .map((product) => {
+            const href = staticIds.has(product.id)
+              ? `/produto/${encodeURIComponent(product.id)}`
+              : `/catalogo?q=${encodeURIComponent(product.name)}`;
+            const img = escapeHtml(product.image || "/images/shop/cosmic-products.png");
+            const name = escapeHtml(product.name);
+            const cat = escapeHtml(product.category);
+            const badge = product.badge
+              ? `<span class="product-badge">${escapeHtml(product.badge)}</span>`
+              : "";
+
+            return `
+              <article
+                class="product mos-animate"
+                data-category-name="${cat}"
+                data-product="${escapeHtml(product.id)}"
+                id="product-${escapeHtml(product.id)}"
+              >
+                ${badge}
+                <button
+                  class="wish"
+                  type="button"
+                  aria-label="Salvar ${name}"
+                  aria-pressed="${wishlist.includes(product.id)}"
+                >
+                  <svg height="20" width="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5a5.5 5.5 0 0 0 1.1-8.9Z" />
+                  </svg>
+                </button>
+                <a href="${href}" class="product-image-container" title="Ver detalhes de ${name}">
+                  <img
+                    src="${img}"
+                    alt="${name}"
+                    class="product-image"
+                    loading="lazy"
+                    onerror="this.src='/images/shop/cosmic-products.png'"
+                  />
+                </a>
+                <div class="product-info">
+                  <span class="product-category-tag">${cat}</span>
+                  <a href="${href}" class="product-title-link">
+                    <h3>${name}</h3>
+                  </a>
+                  <b>${formatBRL(product.price)}</b>
+                  <p><span>★★★★★</span> <small>(${product.reviews || 24})</small></p>
+                  <div class="product-card-actions">
+                    <button
+                      class="btn-whatsapp"
+                      type="button"
+                      data-order-whatsapp
+                      data-id="${escapeHtml(product.id)}"
+                      data-name="${name}"
+                      data-price="${product.price}"
+                      title="Pedir este produto direto pelo WhatsApp"
+                    >
+                      ${waSvg}<span>WhatsApp</span>
+                    </button>
+                    <button
+                      class="add-cart"
+                      type="button"
+                      data-add-cart
+                      data-id="${escapeHtml(product.id)}"
+                      data-name="${name}"
+                      data-price="${product.price}"
+                      title="Adicionar à sacola de pedidos"
+                    >
+                      + Sacola
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        syncWishlistUI();
+      };
+
+      // Wishlist init
+      syncWishlistUI();
 
       const cartDrawer = section.querySelector<HTMLElement>("[data-product-cart]");
 
@@ -705,6 +826,19 @@ const displayProducts = bestSellers.length === 4 ? bestSellers : products.slice(
       );
 
       renderCart();
+
+      if (isSupabaseConfigured) {
+        getProducts()
+          .then((remoteProducts) => {
+            if (!Array.isArray(remoteProducts) || remoteProducts.length === 0) return;
+            catalog = remoteProducts;
+            renderShowcaseCards(catalog);
+            renderCart();
+          })
+          .catch((err) => {
+            console.warn("[home] Falha ao sincronizar vitrine com Supabase:", err);
+          });
+      }
     });
   }
 
