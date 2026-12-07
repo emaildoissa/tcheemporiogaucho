@@ -1534,17 +1534,19 @@ import availableUploads from "../data/availableUploads.json";
         tableBody.innerHTML = pageSlice
           .map((prod) => {
             const imgSrc = escapeHtml(prod.image || "/images/shop/cosmic-products.png");
+            const isAvail = prod.available !== false;
             return `
-              <tr class="hover:bg-slate-50/90 transition-colors" data-id="${escapeHtml(prod.id)}">
+              <tr class="hover:bg-slate-50/90 transition-colors ${!isAvail ? "bg-slate-50/70" : ""}" data-id="${escapeHtml(prod.id)}">
                 <td class="py-3 px-3 sm:px-4">
-                  <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center overflow-hidden">
+                  <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center overflow-hidden ${!isAvail ? "grayscale opacity-60" : ""}">
                     <img src="${imgSrc}" alt="${escapeHtml(prod.name)}" class="w-full h-full object-contain" loading="lazy" onerror="this.src='/images/shop/cosmic-products.png'" />
                   </div>
                 </td>
                 <td class="py-3 px-3 sm:px-4 max-w-[180px] sm:max-w-none">
-                  <div class="font-semibold text-slate-900 line-clamp-2 sm:line-clamp-none text-xs sm:text-sm">${escapeHtml(prod.name)}</div>
+                  <div class="font-semibold ${isAvail ? "text-slate-900" : "text-slate-400 line-through"} line-clamp-2 sm:line-clamp-none text-xs sm:text-sm">${escapeHtml(prod.name)}</div>
                   <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                     <span class="text-[11px] text-slate-400 font-mono">ID: ${escapeHtml(prod.id)}</span>
+                    ${!isAvail ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Indisponível</span>` : ""}
                     <span class="md:hidden inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">${escapeHtml(prod.category)}</span>
                   </div>
                 </td>

@@ -550,7 +550,11 @@ const maxPrice = Math.ceil(
 
     return `
       <article
-        class="product-card group relative bg-[var(--commerce-surface)] rounded-2xl overflow-hidden border border-[var(--commerce-border)] hover:border-[var(--commerce-accent)] transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1"
+        class="product-card group relative bg-[var(--commerce-surface)] rounded-2xl overflow-hidden border border-[var(--commerce-border)] transition-all duration-300 flex flex-col justify-between shadow-sm ${
+          isAvailable
+            ? "hover:border-[var(--commerce-accent)] hover:shadow-xl hover:-translate-y-1"
+            : "grayscale opacity-65 select-none"
+        }"
         data-product-id="${safeId}"
         data-product-name="${safeName.toLowerCase()}"
         data-product-category="${safeCategory}"
@@ -570,7 +574,9 @@ const maxPrice = Math.ceil(
               </div>`
             : ""
         }
-        <button
+        ${
+          isAvailable
+            ? `<button
           type="button"
           class="wish-btn absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 backdrop-blur text-slate-600 border border-slate-200 hover:text-[var(--commerce-accent)] hover:border-[var(--commerce-accent)] shadow-sm transition"
           aria-label="Salvar ${safeName}"
@@ -579,19 +585,21 @@ const maxPrice = Math.ceil(
           <svg height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5a5.5 5.5 0 0 0 1.1-8.9Z" />
           </svg>
-        </button>
+        </button>`
+            : ""
+        }
         <div
-          class="relative aspect-square bg-[var(--commerce-surface-raised)] overflow-hidden flex items-center justify-center p-2.5 sm:p-3 cursor-pointer"
-          data-product-link="/produto/${safeId}"
+          class="relative aspect-square bg-[var(--commerce-surface-raised)] overflow-hidden flex items-center justify-center p-2.5 sm:p-3 ${isAvailable ? "cursor-pointer" : "pointer-events-none"}"
+          ${isAvailable ? `data-product-link="/produto/${safeId}"` : ""}
         >
           <img
             src="${safeImage}"
             alt="${safeName}"
             loading="lazy"
-            class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105 ${!isAvailable ? "opacity-55 grayscale-[40%]" : ""}"
+            class="max-h-full max-w-full object-contain transition-transform duration-500 ${isAvailable ? "group-hover:scale-105" : ""}"
             onerror="this.src='/images/shop/cosmic-products.png'"
           />
-          ${!isAvailable ? `<span class="absolute bottom-2 inset-x-2 text-center py-1 rounded-lg bg-slate-900/80 text-white text-[10px] font-bold uppercase tracking-wider">Indisponível</span>` : ""}
+          ${!isAvailable ? `<span class="absolute bottom-2 inset-x-2 text-center py-1 rounded-lg bg-slate-900/85 text-white text-[10px] font-bold uppercase tracking-wider">Indisponível</span>` : ""}
         </div>
         <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between">
           <div>
@@ -599,8 +607,8 @@ const maxPrice = Math.ceil(
               ${safeCategory}
             </span>
             <h3
-              class="font-semibold text-xs sm:text-sm text-[var(--commerce-foreground)] line-clamp-2 group-hover:text-[var(--commerce-accent)] transition-colors leading-snug cursor-pointer min-h-[2.2rem] sm:min-h-[2.5rem]"
-              data-product-link="/produto/${safeId}"
+              class="font-semibold text-xs sm:text-sm text-[var(--commerce-foreground)] line-clamp-2 leading-snug min-h-[2.2rem] sm:min-h-[2.5rem] ${isAvailable ? "group-hover:text-[var(--commerce-accent)] transition-colors cursor-pointer" : ""}"
+              ${isAvailable ? `data-product-link="/produto/${safeId}"` : ""}
               title="${safeName}"
             >
               ${safeName}
