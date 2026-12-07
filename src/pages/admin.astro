@@ -386,6 +386,41 @@ import availableUploads from "../data/availableUploads.json";
             </div>
           </div>
 
+          <!-- Foto 2 (opcional — ex: Tabela Nutricional / Verso) -->
+          <div class="space-y-2 pt-1">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+              Foto 2 <span class="font-normal normal-case text-slate-400">(opcional — ex: tabela nutricional ou verso)</span>
+            </label>
+            <div class="flex gap-3 items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="w-14 h-14 bg-white border border-slate-200 rounded-lg overflow-hidden flex items-center justify-center shrink-0">
+                <img id="form-image-2-preview" src="" alt="Prévia Foto 2" class="w-full h-full object-contain hidden" />
+                <span id="form-image-2-placeholder" class="text-[11px] text-slate-400 text-center px-1">Foto 2</span>
+              </div>
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dashed border-slate-300 hover:border-[#dc2626] bg-white text-slate-700 text-xs font-semibold cursor-pointer transition">
+                    <span>Carregar Foto 2</span>
+                    <input type="file" id="form-product-file-2" accept="image/*" class="hidden" />
+                  </label>
+                  <button
+                    type="button"
+                    id="btn-clear-image-2"
+                    class="text-xs text-red-600 hover:text-red-700 px-2 py-1 rounded-lg hover:bg-red-50 transition hidden"
+                  >
+                    Remover
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="form-product-image-2"
+                  aria-label="URL da segunda foto"
+                  placeholder="Ou cole a URL da Foto 2 (opcional)..."
+                  class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-[#dc2626]"
+                />
+              </div>
+            </div>
+          </div>
+
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
               Descrição
@@ -476,14 +511,24 @@ import availableUploads from "../data/availableUploads.json";
               />
             </div>
 
-            <div class="flex items-center gap-3 pt-1">
-              <input
-                type="checkbox"
-                id="form-product-featured"
-                class="w-4 h-4 rounded text-[#dc2626] focus:ring-[#dc2626] bg-white border-slate-300"
-              />
-              <label for="form-product-featured" class="text-sm font-medium text-slate-800 cursor-pointer">
-                Exibir em Destaque na Vitrine
+            <div class="flex flex-wrap items-center gap-6 pt-1">
+              <label for="form-product-available" class="flex items-center gap-2.5 text-sm font-semibold text-emerald-800 cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="form-product-available"
+                  checked
+                  class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 bg-white border-slate-300"
+                />
+                <span>Disponível em Estoque</span>
+              </label>
+
+              <label for="form-product-featured" class="flex items-center gap-2.5 text-sm font-medium text-slate-800 cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="form-product-featured"
+                  class="w-4 h-4 rounded text-[#dc2626] focus:ring-[#dc2626] bg-white border-slate-300"
+                />
+                <span>Exibir em Destaque na Vitrine</span>
               </label>
             </div>
           </div>
@@ -714,6 +759,7 @@ import availableUploads from "../data/availableUploads.json";
         rating: number;
         reviews: number;
         image: string;
+        image_2?: string | null;
         description: string;
         category_id?: string | null;
         ficha_tecnica?: string;
@@ -721,6 +767,7 @@ import availableUploads from "../data/availableUploads.json";
         brand?: string;
         badge?: string;
         featured?: boolean;
+        available?: boolean;
       }
 
       /* ------------------------------------------------------------------ */
@@ -768,12 +815,14 @@ import availableUploads from "../data/availableUploads.json";
           rating: Number(item.rating ?? 5) || 5,
           reviews: Number(item.reviews ?? 0) || 0,
           image: String(item.image ?? ""),
+          image_2: item.image_2 ? String(item.image_2) : null,
           description: String(item.description ?? ""),
           ficha_tecnica: String(item.ficha_tecnica ?? ""),
           observacoes: String(item.observacoes ?? ""),
           brand: item.brand ? String(item.brand) : undefined,
           badge: item.badge ? String(item.badge) : undefined,
           featured: Boolean(item.featured),
+          available: item.available !== false,
         };
       }
 
@@ -789,6 +838,7 @@ import availableUploads from "../data/availableUploads.json";
           rating: item.rating,
           reviews: item.reviews,
           image: item.image,
+          image_2: item.image_2 ?? null,
           description: item.description,
           ficha_tecnica: item.ficha_tecnica ?? "",
           observacoes: item.observacoes ?? "",
@@ -796,6 +846,7 @@ import availableUploads from "../data/availableUploads.json";
           // string vazia limpa o selo no banco (o serviço converte para null)
           badge: item.badge ?? "",
           featured: Boolean(item.featured),
+          available: item.available !== false,
         };
       }
 
@@ -846,6 +897,12 @@ import availableUploads from "../data/availableUploads.json";
       const formPromoPrice = document.getElementById("form-product-promo-price") as HTMLInputElement;
       const formImg = document.getElementById("form-product-image") as HTMLInputElement;
       const formFileInput = document.getElementById("form-product-file") as HTMLInputElement;
+      const formImg2 = document.getElementById("form-product-image-2") as HTMLInputElement;
+      const formFileInput2 = document.getElementById("form-product-file-2") as HTMLInputElement;
+      const img2Preview = document.getElementById("form-image-2-preview") as HTMLImageElement;
+      const img2Placeholder = document.getElementById("form-image-2-placeholder") as HTMLSpanElement;
+      const btnClearImg2 = document.getElementById("btn-clear-image-2") as HTMLButtonElement;
+      const formAvailable = document.getElementById("form-product-available") as HTMLInputElement;
       const formDesc = document.getElementById("form-product-desc") as HTMLTextAreaElement;
       const formFicha = document.getElementById("form-product-ficha") as HTMLTextAreaElement;
       const formObs = document.getElementById("form-product-obs") as HTMLTextAreaElement;
@@ -1584,11 +1641,13 @@ import availableUploads from "../data/availableUploads.json";
           formPrice.value = String(isPromo ? prod.regular_price : prod.price);
           if (formPromoPrice) formPromoPrice.value = isPromo ? String(prod.price) : "";
           formImg.value = prod.image || "";
+          if (formImg2) formImg2.value = prod.image_2 || "";
           formDesc.value = prod.description || "";
           if (formFicha) formFicha.value = prod.ficha_tecnica || "";
           if (formObs) formObs.value = prod.observacoes || "";
           if (formBrand) formBrand.value = prod.brand || "";
           formFeatured.checked = Boolean(prod.featured);
+          if (formAvailable) formAvailable.checked = prod.available !== false;
 
           if (adminCategoryTree.length > 0) {
             // selects são por id: usa o category_id do produto
@@ -1633,7 +1692,9 @@ import availableUploads from "../data/availableUploads.json";
           formPrice.value = "15.00";
           if (formPromoPrice) formPromoPrice.value = "";
           formImg.value = "";
+          if (formImg2) formImg2.value = "";
           if (formBrand) formBrand.value = "";
+          if (formAvailable) formAvailable.checked = true;
           if (formCat.options.length > 0) formCat.selectedIndex = 0;
           formCatCustom.classList.add("hidden");
           formCatCustom.value = "";
@@ -1645,6 +1706,7 @@ import availableUploads from "../data/availableUploads.json";
 
         manualUrlContainer.classList.add("hidden");
         updateImagePreview();
+        updateImage2Preview();
         modal.classList.remove("hidden");
         modal.classList.add("flex");
         window.setTimeout(() => formName?.focus(), 60);
@@ -1720,6 +1782,43 @@ import availableUploads from "../data/availableUploads.json";
         formImg.value = "";
         if (formFileInput) formFileInput.value = "";
         updateImagePreview();
+      });
+
+      function updateImage2Preview() {
+        const val = (formImg2?.value || "").trim();
+        if (val) {
+          img2Preview.src = val;
+          img2Preview.classList.remove("hidden");
+          img2Placeholder.classList.add("hidden");
+          btnClearImg2?.classList.remove("hidden");
+        } else {
+          img2Preview.src = "";
+          img2Preview.classList.add("hidden");
+          img2Placeholder.classList.remove("hidden");
+          btnClearImg2?.classList.add("hidden");
+        }
+      }
+
+      formFileInput2?.addEventListener("change", async () => {
+        const file = formFileInput2.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file);
+          const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+          formImg2.value = dataUrl;
+          updateImage2Preview();
+          showToast(`Foto 2 otimizada (~${kb} KB) com sucesso.`, "success");
+        } catch {
+          showToast("Não foi possível processar a Foto 2.", "error");
+        }
+      });
+
+      formImg2?.addEventListener("input", updateImage2Preview);
+
+      btnClearImg2?.addEventListener("click", () => {
+        formImg2.value = "";
+        if (formFileInput2) formFileInput2.value = "";
+        updateImage2Preview();
       });
 
       document.getElementById("btn-toggle-manual-url")?.addEventListener("click", () => {
@@ -1917,6 +2016,7 @@ import availableUploads from "../data/availableUploads.json";
         const price = hasValidPromo ? promoParsed : basePrice;
         const regular_price: number | null = hasValidPromo ? basePrice : null;
         const image = formImg.value.trim() || "/images/shop/cosmic-products.png";
+        const image_2 = formImg2?.value.trim() || null;
         const description = formDesc.value.trim();
         const ficha_tecnica = formFicha?.value.trim() ?? "";
         const observacoes = formObs?.value.trim() ?? "";
@@ -1933,11 +2033,12 @@ import availableUploads from "../data/availableUploads.json";
         const badge: string | undefined = allBadges.length > 0 ? allBadges.join(", ") : undefined;
 
         const featured = formFeatured.checked;
+        const available = formAvailable ? formAvailable.checked : true;
         const existingIdx = catalog.findIndex((p) => p.id === id);
         const isEdit = existingIdx >= 0;
 
         const item: ProductItem = isEdit
-          ? { ...catalog[existingIdx], name, category, category_id, price, regular_price, image, description, ficha_tecnica, observacoes, brand, badge, featured }
+          ? { ...catalog[existingIdx], name, category, category_id, price, regular_price, image, image_2, description, ficha_tecnica, observacoes, brand, badge, featured, available }
           : {
               id,
               name,
@@ -1948,12 +2049,14 @@ import availableUploads from "../data/availableUploads.json";
               rating: 5.0,
               reviews: 1,
               image,
+              image_2,
               description,
               ficha_tecnica,
               observacoes,
               brand,
               badge,
               featured,
+              available,
             };
 
         const submitBtn = productForm.querySelector<HTMLButtonElement>('button[type="submit"]');

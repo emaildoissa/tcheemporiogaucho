@@ -98,6 +98,7 @@ export type ProductRow = {
   rating: number | null;
   reviews: number | null;
   image: string | null;
+  image_2: string | null;
   description: string | null;
   ficha_tecnica: string | null;
   observacoes: string | null;
@@ -105,6 +106,7 @@ export type ProductRow = {
   brand: string | null;
   badge: string | null;
   featured: boolean | null;
+  available: boolean | null;
   created_at?: string;
   updated_at?: string;
 };
@@ -118,6 +120,7 @@ export type ProductInsert = {
   rating?: number;
   reviews?: number;
   image?: string;
+  image_2?: string | null;
   description?: string;
   ficha_tecnica?: string;
   observacoes?: string;
@@ -125,6 +128,7 @@ export type ProductInsert = {
   brand?: string | null;
   badge?: string | null;
   featured?: boolean;
+  available?: boolean;
   updated_at?: string;
 };
 
@@ -200,12 +204,14 @@ export function toProduct(row: Partial<ProductRow> | null | undefined): Product 
     rating: toNumber(source.rating, 5),
     reviews: toNumber(source.reviews, 0),
     image: cleanText(source.image, "/images/shop/cosmic-products.png"),
+    image_2: cleanText(source.image_2) || null,
     description: cleanText(source.description),
     ficha_tecnica: cleanText(source.ficha_tecnica),
     observacoes: cleanText(source.observacoes),
     brand: cleanText(source.brand) || undefined,
     badge: cleanText(source.badge) || undefined,
     featured: Boolean(source.featured),
+    available: source.available !== false,
   };
 }
 
@@ -344,6 +350,7 @@ function buildUpdatePatch(input: Partial<ProductInput>): ProductUpdate {
   if (input.rating !== undefined) patch.rating = toNumber(input.rating, 5);
   if (input.reviews !== undefined) patch.reviews = Math.max(0, Math.trunc(toNumber(input.reviews, 0)));
   if (input.image !== undefined) patch.image = cleanText(input.image, "/images/shop/cosmic-products.png");
+  if (input.image_2 !== undefined) patch.image_2 = input.image_2 ? input.image_2.trim() : null;
   if (input.category_id !== undefined) patch.category_id = input.category_id || null;
   if (input.description !== undefined) patch.description = input.description;
   if (input.ficha_tecnica !== undefined) patch.ficha_tecnica = input.ficha_tecnica;
@@ -351,6 +358,7 @@ function buildUpdatePatch(input: Partial<ProductInput>): ProductUpdate {
   if (input.brand !== undefined) patch.brand = input.brand ? input.brand.trim() : null;
   if (input.badge !== undefined) patch.badge = input.badge || null;
   if (input.featured !== undefined) patch.featured = Boolean(input.featured);
+  if (input.available !== undefined) patch.available = Boolean(input.available);
 
   patch.updated_at = new Date().toISOString();
   return patch;
@@ -373,6 +381,7 @@ export async function createProduct(input: ProductInput): Promise<Product> {
     rating: toNumber(input.rating, 5),
     reviews: Math.max(0, Math.trunc(toNumber(input.reviews, 0))),
     image: cleanText(input.image, "/images/shop/cosmic-products.png"),
+    image_2: input.image_2 ? input.image_2.trim() : null,
     description: input.description ?? "",
     category_id: input.category_id || null,
     ficha_tecnica: input.ficha_tecnica ?? "",
@@ -380,6 +389,7 @@ export async function createProduct(input: ProductInput): Promise<Product> {
     brand: input.brand ? input.brand.trim() : null,
     badge: input.badge || null,
     featured: Boolean(input.featured),
+    available: input.available !== false,
   };
 
   const { data, error } = await client

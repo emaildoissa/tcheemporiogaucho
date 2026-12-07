@@ -9,6 +9,8 @@ export interface Product {
   rating: number;
   reviews: number;
   image: string;
+  /** Segunda foto opcional (ex: tabela nutricional / verso do rótulo). */
+  image_2?: string | null;
   description: string;
   /** Ingredientes, peso, embalagem, validade e (nos vinhos) dados de safra. */
   ficha_tecnica?: string;
@@ -18,6 +20,8 @@ export interface Product {
   brand?: string;
   badge?: string | null;
   featured?: boolean;
+  /** Estoque disponível (padrão true). */
+  available?: boolean;
 }
 
 export const products: Product[] = [

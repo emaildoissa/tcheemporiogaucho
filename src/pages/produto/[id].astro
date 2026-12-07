@@ -69,6 +69,9 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
             />
           </div>
 
+          <!-- Miniaturas (Foto 1 + Foto 2 / Tabela Nutricional) -->
+          <div id="product-gallery-thumbs" class="hidden flex items-center gap-3 mt-3"></div>
+
           <!-- Selos de Confiança -->
           <div class="grid grid-cols-3 gap-3 mt-4 text-center">
             <div class="p-3.5 rounded-2xl bg-[var(--commerce-surface)] border border-[var(--commerce-border)] shadow-xs">
@@ -104,7 +107,7 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
               <div class="flex text-[var(--commerce-ouro)] text-sm">★★★★★</div>
               <span class="text-xs text-[var(--commerce-muted)]">({product.reviews || 24} avaliações)</span>
               <span class="text-[var(--commerce-border)]">|</span>
-              <span class="text-xs text-[#166534] font-bold">✓ Disponível para Envio</span>
+              <span id="product-availability" class="text-xs text-[#166534] font-bold">✓ Disponível para Envio</span>
             </div>
 
             <!-- Bloco de Preço -->
@@ -511,6 +514,62 @@ const currentUrl = `https://tcheemporiogaucho.com.br/produto/${product.id}`;
           if (imgEl && live.image) {
             imgEl.src = live.image;
             imgEl.alt = live.name;
+          }
+
+          // Galeria Foto 1 + Foto 2 (ex: Tabela Nutricional)
+          const thumbsEl = document.getElementById("product-gallery-thumbs");
+          if (thumbsEl && imgEl && live.image_2) {
+            const photos = [
+              { src: live.image || "/images/shop/cosmic-products.png", label: "Foto 1" },
+              { src: live.image_2, label: "Foto 2" },
+            ];
+            thumbsEl.innerHTML = photos
+              .map(
+                (ph, idx) => `
+                <button
+                  type="button"
+                  data-thumb-src="${ph.src.replace(/"/g, "&quot;")}"
+                  class="thumb-btn w-16 h-16 rounded-xl bg-[var(--commerce-surface)] border-2 ${idx === 0 ? "border-[var(--commerce-accent)]" : "border-[var(--commerce-border)]"} p-1.5 flex items-center justify-center overflow-hidden cursor-pointer transition hover:border-[var(--commerce-accent)]"
+                  title="${ph.label}"
+                >
+                  <img src="${ph.src.replace(/"/g, "&quot;")}" alt="${ph.label}" class="max-h-full max-w-full object-contain" />
+                </button>
+              `
+              )
+              .join("");
+            thumbsEl.classList.remove("hidden");
+            thumbsEl.onclick = (ev) => {
+              const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>(".thumb-btn");
+              if (!btn) return;
+              const src = btn.dataset.thumbSrc;
+              if (src) {
+                imgEl.src = src;
+                thumbsEl.querySelectorAll(".thumb-btn").forEach((b) => {
+                  b.classList.toggle("border-[var(--commerce-accent)]", b === btn);
+                  b.classList.toggle("border-[var(--commerce-border)]", b !== btn);
+                });
+              }
+            };
+          }
+
+          // Disponibilidade (estoque)
+          const availEl = document.getElementById("product-availability");
+          if (availEl) {
+            if (live.available === false) {
+              availEl.textContent = "✕ Indisponível / Sem Estoque";
+              availEl.className = "text-xs text-red-600 font-bold";
+              if (addBtn) {
+                (addBtn as HTMLButtonElement).disabled = true;
+                addBtn.classList.add("opacity-50", "cursor-not-allowed");
+              }
+            } else {
+              availEl.textContent = "✓ Disponível para Envio";
+              availEl.className = "text-xs text-[#166534] font-bold";
+              if (addBtn) {
+                (addBtn as HTMLButtonElement).disabled = false;
+                addBtn.classList.remove("opacity-50", "cursor-not-allowed");
+              }
+            }
           }
 
           const badgeEl = document.getElementById("product-badge");
