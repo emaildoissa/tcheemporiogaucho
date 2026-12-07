@@ -1088,6 +1088,15 @@ import availableUploads from "../data/availableUploads.json";
       /** Árvore de categorias vinda do Supabase (vazia = usa texto do produto). */
       let adminCategoryTree: Category[] = [];
 
+      function updateCategoryCount() {
+        if (!statCatEl) return;
+        const count =
+          adminCategoryTree.length > 0
+            ? flattenTree(adminCategoryTree).length
+            : new Set(catalog.map((p) => p.category).filter(Boolean)).size;
+        statCatEl.textContent = String(count);
+      }
+
       function populateCategories() {
         if (!categorySelect || !formCat) return;
 
