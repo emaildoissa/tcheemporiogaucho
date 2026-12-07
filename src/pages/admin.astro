@@ -296,6 +296,21 @@ import availableUploads from "../data/availableUploads.json";
                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626]"
               />
             </div>
+
+            <div class="sm:col-span-2">
+              <label for="form-product-promo-price" class="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1.5">
+                Preço Promo (R$) <span class="font-normal normal-case text-slate-400">(opcional — preencha apenas quando em promoção)</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                id="form-product-promo-price"
+                aria-label="Preço promocional em reais"
+                placeholder="Deixe vazio se não estiver em promoção"
+                class="w-full bg-emerald-50/40 border border-emerald-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15"
+              />
+            </div>
           </div>
 
           <!-- Seção de Importação Simplificada de Fotos -->
@@ -770,7 +785,7 @@ import availableUploads from "../data/availableUploads.json";
           category: item.category,
           category_id: item.category_id ?? null,
           price: item.price,
-          regular_price: item.regular_price ?? undefined,
+          regular_price: item.regular_price ?? null,
           rating: item.rating,
           reviews: item.reviews,
           image: item.image,
@@ -828,6 +843,7 @@ import availableUploads from "../data/availableUploads.json";
       const formCat = document.getElementById("form-product-category") as HTMLSelectElement;
       const formCatCustom = document.getElementById("form-product-category-custom") as HTMLInputElement;
       const formPrice = document.getElementById("form-product-price") as HTMLInputElement;
+      const formPromoPrice = document.getElementById("form-product-promo-price") as HTMLInputElement;
       const formImg = document.getElementById("form-product-image") as HTMLInputElement;
       const formFileInput = document.getElementById("form-product-file") as HTMLInputElement;
       const formDesc = document.getElementById("form-product-desc") as HTMLTextAreaElement;
@@ -1564,7 +1580,9 @@ import availableUploads from "../data/availableUploads.json";
           if (modalTitle) modalTitle.textContent = "Editar Produto Colonial";
           formId.value = prod.id;
           formName.value = prod.name;
-          formPrice.value = String(prod.price);
+          const isPromo = Boolean(prod.regular_price && prod.regular_price > prod.price);
+          formPrice.value = String(isPromo ? prod.regular_price : prod.price);
+          if (formPromoPrice) formPromoPrice.value = isPromo ? String(prod.price) : "";
           formImg.value = prod.image || "";
           formDesc.value = prod.description || "";
           if (formFicha) formFicha.value = prod.ficha_tecnica || "";
@@ -1613,6 +1631,7 @@ import availableUploads from "../data/availableUploads.json";
           productForm.reset();
           formId.value = "tche-" + Date.now();
           formPrice.value = "15.00";
+          if (formPromoPrice) formPromoPrice.value = "";
           formImg.value = "";
           if (formBrand) formBrand.value = "";
           if (formCat.options.length > 0) formCat.selectedIndex = 0;
@@ -1891,7 +1910,12 @@ import availableUploads from "../data/availableUploads.json";
           category = formCat.value.trim();
         }
 
-        const price = parseFloat(formPrice.value) || 0;
+        const basePrice = parseFloat(formPrice.value) || 0;
+        const promoRaw = formPromoPrice?.value.trim() ?? "";
+        const promoParsed = promoRaw !== "" ? parseFloat(promoRaw) : NaN;
+        const hasValidPromo = Number.isFinite(promoParsed) && promoParsed > 0 && promoParsed < basePrice;
+        const price = hasValidPromo ? promoParsed : basePrice;
+        const regular_price: number | null = hasValidPromo ? basePrice : null;
         const image = formImg.value.trim() || "/images/shop/cosmic-products.png";
         const description = formDesc.value.trim();
         const ficha_tecnica = formFicha?.value.trim() ?? "";
@@ -1913,14 +1937,14 @@ import availableUploads from "../data/availableUploads.json";
         const isEdit = existingIdx >= 0;
 
         const item: ProductItem = isEdit
-          ? { ...catalog[existingIdx], name, category, category_id, price, image, description, ficha_tecnica, observacoes, brand, badge, featured }
+          ? { ...catalog[existingIdx], name, category, category_id, price, regular_price, image, description, ficha_tecnica, observacoes, brand, badge, featured }
           : {
               id,
               name,
               category,
               category_id,
               price,
-              regular_price: null,
+              regular_price,
               rating: 5.0,
               reviews: 1,
               image,

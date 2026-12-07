@@ -205,6 +205,16 @@ const maxPrice = Math.ceil(
                   Apenas Mais Vendidos / Selos
                 </span>
               </label>
+              <label class="flex items-center gap-2.5 cursor-pointer group py-1 mt-1">
+                <input
+                  type="checkbox"
+                  id="filter-promo"
+                  class="accent-[#166534] rounded cursor-pointer w-4 h-4"
+                />
+                <span class="text-xs sm:text-sm font-semibold text-[#166534] group-hover:text-[var(--commerce-accent)] transition">
+                  Promoções
+                </span>
+              </label>
             </div>
 
             <!-- Filtro de Marcas (populado dinamicamente) -->
@@ -250,6 +260,7 @@ const maxPrice = Math.ceil(
                   data-product-brand={(product.brand || "").toLowerCase()}
                   data-product-badges={(product.badge || "").toLowerCase()}
                   data-product-price={product.price}
+                  data-product-promo={product.regular_price && product.regular_price > product.price ? "true" : "false"}
                   data-product-rating={product.rating || 5}
                   data-product-featured={product.featured ? "true" : "false"}
                 >
@@ -530,6 +541,9 @@ const maxPrice = Math.ceil(
       .filter(Boolean);
     const safeBrand = escapeHtml((product.brand || "").trim());
     const price = Number(product.price || 0);
+    const regularPrice = product.regular_price ? Number(product.regular_price) : 0;
+    const isPromo = regularPrice > price && price > 0;
+    const discountPct = isPromo ? Math.round(((regularPrice - price) / regularPrice) * 100) : 0;
     const rating = product.rating ? Number(product.rating).toFixed(1) : "4.9";
     const reviews = product.reviews || 18;
 
@@ -543,6 +557,7 @@ const maxPrice = Math.ceil(
         data-product-brand="${safeBrand.toLowerCase()}"
         data-product-badges="${escapeHtml(badgesList.join(",").toLowerCase())}"
         data-product-price="${price}"
+        data-product-promo="${isPromo ? "true" : "false"}"
         data-product-rating="${product.rating || 5}"
         data-product-featured="${product.featured ? "true" : "false"}"
       >
@@ -598,7 +613,15 @@ const maxPrice = Math.ceil(
           </div>
           <div class="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-[var(--commerce-border)]">
             <div class="mb-2 sm:mb-2.5">
-              <span class="text-sm sm:text-lg font-black text-[var(--commerce-foreground)]">
+              ${
+                isPromo
+                  ? `<div class="flex items-center gap-1.5 mb-0.5">
+                      <span class="text-[11px] text-[var(--commerce-muted)] line-through">R$ ${regularPrice.toFixed(2).replace(".", ",")}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">-${discountPct}%</span>
+                    </div>`
+                  : ""
+              }
+              <span class="text-sm sm:text-lg font-black ${isPromo ? "text-[#166534]" : "text-[var(--commerce-foreground)]"}">
                 R$ ${price.toFixed(2).replace(".", ",")}
               </span>
             </div>
@@ -654,6 +677,7 @@ const maxPrice = Math.ceil(
     const priceRange = document.getElementById("price-range") as HTMLInputElement;
     const priceDisplay = document.getElementById("price-display");
     const filterFeatured = document.getElementById("filter-featured") as HTMLInputElement;
+    const filterPromo = document.getElementById("filter-promo") as HTMLInputElement;
     const filterBrandsSection = document.getElementById("filter-brands-section");
     const filterBrandsList = document.getElementById("filter-brands-list");
     const filterBadgesSection = document.getElementById("filter-badges-section");
@@ -782,6 +806,7 @@ const maxPrice = Math.ceil(
     let searchQuery = "";
     let maxPrice = Number(priceRange?.max || 280);
     let onlyFeatured = false;
+    let onlyPromo = false;
     let currentSort = "featured";
 
     // Read initial URL params (e.g. ?cat=Vinhos+Finos)
@@ -873,6 +898,7 @@ const maxPrice = Math.ceil(
       if (searchQuery) activeFiltersCount++;
       if (maxPrice < Number(priceRange?.max || 280)) activeFiltersCount++;
       if (onlyFeatured) activeFiltersCount++;
+      if (onlyPromo) activeFiltersCount++;
       if (selectedBrands.size > 0) activeFiltersCount += selectedBrands.size;
       if (selectedBadges.size > 0) activeFiltersCount += selectedBadges.size;
 
@@ -948,6 +974,8 @@ const maxPrice = Math.ceil(
 
         const matchesPrice = price <= maxPrice;
         const matchesFeatured = !onlyFeatured || isFeatured;
+        const isPromo = card.dataset.productPromo === "true";
+        const matchesPromo = !onlyPromo || isPromo;
 
         const prodBrand = (card.dataset.productBrand || "").toLowerCase();
         const matchesBrand = selectedBrands.size === 0 || selectedBrands.has(prodBrand);
@@ -960,7 +988,7 @@ const maxPrice = Math.ceil(
           selectedBadges.size === 0 ||
           Array.from(selectedBadges).some((b) => prodBadges.includes(b));
 
-        if (matchesCategory && matchesSearch && matchesPrice && matchesFeatured && matchesBrand && matchesBadge) {
+        if (matchesCategory && matchesSearch && matchesPrice && matchesFeatured && matchesPromo && matchesBrand && matchesBadge) {
           matchedCards.push(card);
         } else {
           card.style.display = "none";
@@ -1257,6 +1285,12 @@ const maxPrice = Math.ceil(
       applyFilters();
     });
 
+    // Promoções Checkbox (Instant Filter)
+    filterPromo?.addEventListener("change", () => {
+      onlyPromo = filterPromo.checked;
+      applyFilters();
+    });
+
     // Sort Dropdown
     sortSelect?.addEventListener("change", () => {
       currentSort = sortSelect.value;
@@ -1269,6 +1303,7 @@ const maxPrice = Math.ceil(
       searchQuery = "";
       maxPrice = Number(priceRange?.max || 280);
       onlyFeatured = false;
+      onlyPromo = false;
       currentSort = "featured";
       selectedBrands.clear();
       selectedBadges.clear();
@@ -1285,6 +1320,7 @@ const maxPrice = Math.ceil(
       if (priceRange) priceRange.value = String(maxPrice);
       if (priceDisplay) priceDisplay.textContent = `Até R$ ${maxPrice},00`;
       if (filterFeatured) filterFeatured.checked = false;
+      if (filterPromo) filterPromo.checked = false;
       if (sortSelect) sortSelect.value = "featured";
 
       const url = new URL(window.location.href);
