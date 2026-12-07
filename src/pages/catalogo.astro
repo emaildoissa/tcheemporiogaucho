@@ -28,7 +28,7 @@ const maxPrice = Math.ceil(
 >
   <div class="shop-all-page bg-[var(--background)] text-[var(--foreground)] min-h-screen pt-16 sm:pt-20 transition-colors duration-300">
     <AnnouncementBar
-      text="Catálogo Completo • Peça diretamente pelo WhatsApp: (51) 99325-7923 • Entregas para todo o Brasil"
+      text="Peça diretamente pelo WhatsApp: (51) 99325-7923"
       ctaLabel=""
     />
 
@@ -44,7 +44,7 @@ const maxPrice = Math.ceil(
       <section class="shop-collection-banner relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[var(--commerce-border)] bg-[var(--commerce-banner-gradient)] p-4 sm:p-8 mb-6 sm:mb-8 shadow-md transition-all duration-300">
         <div class="relative z-10 max-w-2xl">
           <p class="text-[10px] sm:text-xs font-bold uppercase tracking-[.2em] text-[var(--commerce-accent)] flex items-center gap-2">
-            Tradição & Sabor Colonial Gaúcho
+            Tradição & Sabor Gaúcho
           </p>
           <h1 class="mt-2 text-2xl sm:text-5xl font-black text-[var(--commerce-foreground)] tracking-tight leading-tight">
             O Autêntico Sabor do Rio Grande
@@ -54,10 +54,7 @@ const maxPrice = Math.ceil(
           </p>
           <div class="mt-4 sm:mt-6 flex flex-wrap gap-2 text-[11px] sm:text-xs font-semibold text-[var(--commerce-foreground)]">
             <span class="rounded-full bg-[var(--commerce-surface)] border border-[var(--commerce-border)] px-3 py-1 sm:px-3.5 sm:py-1.5 flex items-center gap-1.5 shadow-xs">
-              <svg class="size-3.5 stroke-current shrink-0 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg> 228 itens coloniais
-            </span>
-            <span class="rounded-full bg-[var(--commerce-surface)] border border-[var(--commerce-border)] px-3 py-1 sm:px-3.5 sm:py-1.5 flex items-center gap-1.5 shadow-xs">
-              <svg class="size-3.5 stroke-current shrink-0 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg> 100% Colonial & Artesanal
+              <svg class="size-3.5 stroke-current shrink-0 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg> 100% Gaúcho
             </span>
           </div>
         </div>
@@ -139,7 +136,7 @@ const maxPrice = Math.ceil(
         <!-- BARRA LATERAL FIXA SEM ITENS (Apenas Controles de Filtros) -->
         <aside
           id="filter-sidebar"
-          class="shop-sidebar w-64 shrink-0 hidden lg:block"
+          class="shop-sidebar lg:w-72 xl:w-80 shrink-0 hidden lg:block"
           aria-label="Filtros do Catálogo"
         >
           <div class="sticky top-24 space-y-6 bg-[var(--commerce-surface)] border border-[var(--commerce-border)] p-5 rounded-2xl shadow-lg transition-colors duration-300">
@@ -210,6 +207,18 @@ const maxPrice = Math.ceil(
               </label>
             </div>
 
+            <!-- Filtro de Marcas (populado dinamicamente) -->
+            <div id="filter-brands-section" class="hidden pt-4 border-t border-[var(--commerce-border)]">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-muted)] mb-3">Marcas</h4>
+              <div id="filter-brands-list" class="space-y-2 max-h-48 overflow-y-auto pr-1 custom-scrollbar"></div>
+            </div>
+
+            <!-- Filtro de Selos (populado dinamicamente) -->
+            <div id="filter-badges-section" class="hidden pt-4 border-t border-[var(--commerce-border)]">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--commerce-muted)] mb-3">Selos</h4>
+              <div id="filter-badges-list" class="space-y-2 max-h-48 overflow-y-auto pr-1 custom-scrollbar"></div>
+            </div>
+
             <!-- Botão Limpar Filtros no Rodapé da Barra -->
             <button
               type="button"
@@ -238,16 +247,33 @@ const maxPrice = Math.ceil(
                   data-product-id={product.id}
                   data-product-name={product.name.toLowerCase()}
                   data-product-category={product.category}
+                  data-product-brand={(product.brand || "").toLowerCase()}
+                  data-product-badges={(product.badge || "").toLowerCase()}
                   data-product-price={product.price}
                   data-product-rating={product.rating || 5}
                   data-product-featured={product.featured ? "true" : "false"}
                 >
-                  <!-- Selo Superior -->
-                  {product.badge && (
-                    <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-[var(--commerce-accent)] text-white text-[10px] font-black uppercase tracking-wider shadow">
-                      {product.badge}
-                    </span>
-                  )}
+                  <!-- Selo Superior (apenas o principal + contador discreto se houver mais) -->
+                  {product.badge && (() => {
+                    const selos = product.badge.split(",").map((s) => s.trim()).filter(Boolean);
+                    if (!selos.length) return null;
+                    const extra = selos.length - 1;
+                    return (
+                      <div
+                        class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 max-w-[72%]"
+                        title={selos.join(" • ")}
+                      >
+                        <span class="px-2.5 py-0.5 rounded-full bg-[var(--commerce-accent)]/95 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wide shadow-sm truncate">
+                          {selos[0]}
+                        </span>
+                        {extra > 0 && (
+                          <span class="px-1.5 py-0.5 rounded-full bg-white/95 text-slate-700 border border-slate-200 text-[10px] font-extrabold shadow-sm shrink-0">
+                            +{extra}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   <!-- Botão Favoritos -->
                   <button
@@ -498,7 +524,11 @@ const maxPrice = Math.ceil(
     const safeCategory = escapeHtml(product.category || "Geral");
     const safeId = escapeHtml(product.id);
     const safeImage = escapeHtml(product.image || "/images/shop/cosmic-products.png");
-    const safeBadge = product.badge ? escapeHtml(product.badge) : "";
+    const badgesList = (product.badge || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const safeBrand = escapeHtml((product.brand || "").trim());
     const price = Number(product.price || 0);
     const rating = product.rating ? Number(product.rating).toFixed(1) : "4.9";
     const reviews = product.reviews || 18;
@@ -510,11 +540,20 @@ const maxPrice = Math.ceil(
         data-product-name="${safeName.toLowerCase()}"
         data-product-category="${safeCategory}"
         data-product-category-id="${product.category_id || ""}"
+        data-product-brand="${safeBrand.toLowerCase()}"
+        data-product-badges="${escapeHtml(badgesList.join(",").toLowerCase())}"
         data-product-price="${price}"
         data-product-rating="${product.rating || 5}"
         data-product-featured="${product.featured ? "true" : "false"}"
       >
-        ${safeBadge ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-[var(--commerce-accent)] text-white text-[10px] font-black uppercase tracking-wider shadow">${safeBadge}</span>` : ""}
+        ${
+          badgesList.length > 0
+            ? `<div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 max-w-[72%]" title="${escapeHtml(badgesList.join(" • "))}">
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--commerce-accent)]/95 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wide shadow-sm truncate">${escapeHtml(badgesList[0])}</span>
+                ${badgesList.length > 1 ? `<span class="px-1.5 py-0.5 rounded-full bg-white/95 text-slate-700 border border-slate-200 text-[10px] font-extrabold shadow-sm shrink-0">+${badgesList.length - 1}</span>` : ""}
+              </div>`
+            : ""
+        }
         <button
           type="button"
           class="wish-btn absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 backdrop-blur text-slate-600 border border-slate-200 hover:text-[var(--commerce-accent)] hover:border-[var(--commerce-accent)] shadow-sm transition"
@@ -615,6 +654,112 @@ const maxPrice = Math.ceil(
     const priceRange = document.getElementById("price-range") as HTMLInputElement;
     const priceDisplay = document.getElementById("price-display");
     const filterFeatured = document.getElementById("filter-featured") as HTMLInputElement;
+    const filterBrandsSection = document.getElementById("filter-brands-section");
+    const filterBrandsList = document.getElementById("filter-brands-list");
+    const filterBadgesSection = document.getElementById("filter-badges-section");
+    const filterBadgesList = document.getElementById("filter-badges-list");
+    const selectedBrands = new Set<string>();
+    const selectedBadges = new Set<string>();
+
+    const renderBrandAndBadgeFilters = () => {
+      const brandCounts = new Map<string, { label: string; count: number }>();
+      const badgeCounts = new Map<string, { label: string; count: number }>();
+
+      catalog.forEach((p) => {
+        const b = (p.brand || "").trim();
+        if (b) {
+          const key = b.toLowerCase();
+          const existing = brandCounts.get(key);
+          if (existing) existing.count++;
+          else brandCounts.set(key, { label: b, count: 1 });
+        }
+
+        (p.badge || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((selo) => {
+            const key = selo.toLowerCase();
+            const existing = badgeCounts.get(key);
+            if (existing) existing.count++;
+            else badgeCounts.set(key, { label: selo, count: 1 });
+          });
+      });
+
+      if (filterBrandsSection && filterBrandsList) {
+        const sortedBrands = Array.from(brandCounts.entries()).sort((a, b) =>
+          a[1].label.localeCompare(b[1].label, "pt-BR")
+        );
+        if (sortedBrands.length === 0) {
+          filterBrandsSection.classList.add("hidden");
+        } else {
+          filterBrandsSection.classList.remove("hidden");
+          filterBrandsList.innerHTML = sortedBrands
+            .map(
+              ([key, info]) => `
+              <label class="flex items-center justify-between gap-2 text-xs text-[var(--commerce-foreground)] cursor-pointer group">
+                <span class="flex items-center gap-2 min-w-0">
+                  <input
+                    type="checkbox"
+                    value="${escapeHtml(key)}"
+                    ${selectedBrands.has(key) ? "checked" : ""}
+                    class="filter-brand-cb accent-[var(--commerce-accent)] rounded cursor-pointer w-4 h-4 shrink-0"
+                  />
+                  <span class="leading-snug group-hover:text-[var(--commerce-accent)] transition">${escapeHtml(info.label)}</span>
+                </span>
+                <span class="text-[11px] text-[var(--commerce-muted)] shrink-0">${info.count}</span>
+              </label>
+            `
+            )
+            .join("");
+        }
+      }
+
+      if (filterBadgesSection && filterBadgesList) {
+        const sortedBadges = Array.from(badgeCounts.entries()).sort((a, b) =>
+          a[1].label.localeCompare(b[1].label, "pt-BR")
+        );
+        if (sortedBadges.length === 0) {
+          filterBadgesSection.classList.add("hidden");
+        } else {
+          filterBadgesSection.classList.remove("hidden");
+          filterBadgesList.innerHTML = sortedBadges
+            .map(
+              ([key, info]) => `
+              <label class="flex items-center justify-between gap-2 text-xs text-[var(--commerce-foreground)] cursor-pointer group">
+                <span class="flex items-center gap-2 min-w-0">
+                  <input
+                    type="checkbox"
+                    value="${escapeHtml(key)}"
+                    ${selectedBadges.has(key) ? "checked" : ""}
+                    class="filter-badge-cb accent-[var(--commerce-accent)] rounded cursor-pointer w-4 h-4 shrink-0"
+                  />
+                  <span class="leading-snug group-hover:text-[var(--commerce-accent)] transition">${escapeHtml(info.label)}</span>
+                </span>
+                <span class="text-[11px] text-[var(--commerce-muted)] shrink-0">${info.count}</span>
+              </label>
+            `
+            )
+            .join("");
+        }
+      }
+    };
+
+    filterBrandsList?.addEventListener("change", (e) => {
+      const cb = (e.target as HTMLElement).closest<HTMLInputElement>(".filter-brand-cb");
+      if (!cb) return;
+      if (cb.checked) selectedBrands.add(cb.value);
+      else selectedBrands.delete(cb.value);
+      applyFilters();
+    });
+
+    filterBadgesList?.addEventListener("change", (e) => {
+      const cb = (e.target as HTMLElement).closest<HTMLInputElement>(".filter-badge-cb");
+      if (!cb) return;
+      if (cb.checked) selectedBadges.add(cb.value);
+      else selectedBadges.delete(cb.value);
+      applyFilters();
+    });
     const catRadios = document.querySelectorAll<HTMLInputElement>(".filter-cat-radio");
     const clearFiltersBtn = document.getElementById("clear-all-filters-btn");
     const clearFiltersBtn2 = document.getElementById("clear-filters-btn-secondary");
@@ -728,6 +873,8 @@ const maxPrice = Math.ceil(
       if (searchQuery) activeFiltersCount++;
       if (maxPrice < Number(priceRange?.max || 280)) activeFiltersCount++;
       if (onlyFeatured) activeFiltersCount++;
+      if (selectedBrands.size > 0) activeFiltersCount += selectedBrands.size;
+      if (selectedBadges.size > 0) activeFiltersCount += selectedBadges.size;
 
       if (mobileFilterBadge) {
         if (activeFiltersCount > 0) {
@@ -802,7 +949,18 @@ const maxPrice = Math.ceil(
         const matchesPrice = price <= maxPrice;
         const matchesFeatured = !onlyFeatured || isFeatured;
 
-        if (matchesCategory && matchesSearch && matchesPrice && matchesFeatured) {
+        const prodBrand = (card.dataset.productBrand || "").toLowerCase();
+        const matchesBrand = selectedBrands.size === 0 || selectedBrands.has(prodBrand);
+
+        const prodBadges = (card.dataset.productBadges || "")
+          .split(",")
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean);
+        const matchesBadge =
+          selectedBadges.size === 0 ||
+          Array.from(selectedBadges).some((b) => prodBadges.includes(b));
+
+        if (matchesCategory && matchesSearch && matchesPrice && matchesFeatured && matchesBrand && matchesBadge) {
           matchedCards.push(card);
         } else {
           card.style.display = "none";
@@ -906,8 +1064,8 @@ const maxPrice = Math.ceil(
       partes.push(`
         <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
           <div class="flex items-center gap-2 min-w-0">
-            <input type="radio" name="filter-category" value="all" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${selectedCategory === "all" ? "checked" : ""} />
-            <span class="text-xs sm:text-sm font-semibold text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate">Todas as Categorias</span>
+            <input type="radio" name="filter-category" value="all" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer shrink-0" ${selectedCategory === "all" ? "checked" : ""} />
+            <span class="text-xs sm:text-sm font-semibold text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition leading-snug">Todas as Categorias</span>
           </div>
           <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${totalGeral}</span>
         </label>`);
@@ -937,7 +1095,7 @@ const maxPrice = Math.ceil(
             <div class="flex items-center justify-between gap-1.5 py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition" ${padLeft}>
               <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer group">
                 <input type="radio" name="filter-category" value="${escapeHtml(cat.slug)}" data-cat-id="${escapeHtml(cat.id)}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer shrink-0" ${ativa(cat.slug) ? "checked" : ""} />
-                <span class="${tamanho} ${peso} text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title="${escapeHtml(cat.name)}">${escapeHtml(cat.name)}</span>
+                <span class="${tamanho} ${peso} text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition leading-snug" title="${escapeHtml(cat.name)}">${escapeHtml(cat.name)}</span>
               </label>
               <div class="flex items-center gap-1 shrink-0">
                 <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium">${total}</span>
@@ -964,7 +1122,7 @@ const maxPrice = Math.ceil(
             <label class="flex items-center justify-between gap-2 cursor-pointer group py-1.5 px-2 rounded-lg hover:bg-[var(--commerce-surface-raised)] transition">
               <div class="flex items-center gap-2 min-w-0">
                 <input type="radio" name="filter-category" value="${escapeHtml(item.value)}" class="filter-cat-radio accent-[var(--commerce-accent)] cursor-pointer" ${ativa(item.value) ? "checked" : ""} />
-                <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition truncate" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+                <span class="text-xs sm:text-sm text-[var(--commerce-foreground)] group-hover:text-[var(--commerce-accent)] transition leading-snug" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
               </div>
               <span class="text-[11px] text-[var(--commerce-muted)] bg-[var(--commerce-surface-raised)] px-2 py-0.5 rounded-full font-medium shrink-0">${item.total}</span>
             </label>`);
@@ -1112,6 +1270,9 @@ const maxPrice = Math.ceil(
       maxPrice = Number(priceRange?.max || 280);
       onlyFeatured = false;
       currentSort = "featured";
+      selectedBrands.clear();
+      selectedBadges.clear();
+      renderBrandAndBadgeFilters();
 
       expandedGroups.clear();
       renderCategorias();
@@ -1431,6 +1592,7 @@ const maxPrice = Math.ceil(
     // para a lista nunca depender do Supabase nem do .env estar configurado.
     renderCategorias();
     renderChips();
+    renderBrandAndBadgeFilters();
     applyFilters();
     renderCart();
     syncWishlist();
@@ -1464,6 +1626,7 @@ const maxPrice = Math.ceil(
           grid.innerHTML = catalog.map(renderProductCardHtml).join("");
           renderCategorias();
           renderChips();
+          renderBrandAndBadgeFilters();
           applyFilters(false);
           renderCart();
           syncWishlist();

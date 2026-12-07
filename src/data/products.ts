@@ -14,6 +14,8 @@ export interface Product {
   ficha_tecnica?: string;
   /** Conservação, alergênicos e selo de origem. */
   observacoes?: string;
+  /** Marca / produtor (ex: Amebom, Brehm, Zanotto). */
+  brand?: string;
   badge?: string | null;
   featured?: boolean;
 }

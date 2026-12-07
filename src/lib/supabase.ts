@@ -102,6 +102,7 @@ export type ProductRow = {
   ficha_tecnica: string | null;
   observacoes: string | null;
   category_id: string | null;
+  brand: string | null;
   badge: string | null;
   featured: boolean | null;
   created_at?: string;
@@ -121,6 +122,7 @@ export type ProductInsert = {
   ficha_tecnica?: string;
   observacoes?: string;
   category_id?: string | null;
+  brand?: string | null;
   badge?: string | null;
   featured?: boolean;
   updated_at?: string;
@@ -171,6 +173,19 @@ function cleanText(value: unknown, fallback = ""): string {
   return typeof value === "string" && value.trim() ? value : fallback;
 }
 
+/** Converte string de selos separados por vírgula em lista limpa. */
+export function parseBadges(badge?: string | null): string[] {
+  if (!badge) return [];
+  return Array.from(
+    new Set(
+      badge
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    )
+  );
+}
+
 /** Converte uma linha do PostgREST no `Product` usado pelo storefront. */
 export function toProduct(row: Partial<ProductRow> | null | undefined): Product {
   const source = row ?? {};
@@ -188,6 +203,7 @@ export function toProduct(row: Partial<ProductRow> | null | undefined): Product 
     description: cleanText(source.description),
     ficha_tecnica: cleanText(source.ficha_tecnica),
     observacoes: cleanText(source.observacoes),
+    brand: cleanText(source.brand) || undefined,
     badge: cleanText(source.badge) || undefined,
     featured: Boolean(source.featured),
   };
@@ -332,6 +348,7 @@ function buildUpdatePatch(input: Partial<ProductInput>): ProductUpdate {
   if (input.description !== undefined) patch.description = input.description;
   if (input.ficha_tecnica !== undefined) patch.ficha_tecnica = input.ficha_tecnica;
   if (input.observacoes !== undefined) patch.observacoes = input.observacoes;
+  if (input.brand !== undefined) patch.brand = input.brand ? input.brand.trim() : null;
   if (input.badge !== undefined) patch.badge = input.badge || null;
   if (input.featured !== undefined) patch.featured = Boolean(input.featured);
 
@@ -360,6 +377,7 @@ export async function createProduct(input: ProductInput): Promise<Product> {
     category_id: input.category_id || null,
     ficha_tecnica: input.ficha_tecnica ?? "",
     observacoes: input.observacoes ?? "",
+    brand: input.brand ? input.brand.trim() : null,
     badge: input.badge || null,
     featured: Boolean(input.featured),
   };

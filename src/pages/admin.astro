@@ -408,35 +408,60 @@ import availableUploads from "../data/availableUploads.json";
             ></textarea>
           </div>
 
-          <!-- Selo / Badge com Dropdown Predefinido -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <!-- Marca / Produtor -->
+          <div>
+            <label for="form-product-brand" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              Marca / Produtor
+            </label>
+            <input
+              type="text"
+              id="form-product-brand"
+              list="brands-datalist"
+              placeholder="Ex: Amebom, Brehm, Zanotto, Ludke, Silber..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626] focus:ring-2 focus:ring-red-500/15"
+            />
+            <datalist id="brands-datalist"></datalist>
+          </div>
+
+          <!-- Selos / Badges (Múltipla Escolha com Checkboxes) -->
+          <div class="pt-1 space-y-3">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Selo / Badge
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Selos do Produto (pode marcar mais de um)
               </label>
-              <select
-                id="form-product-badge" aria-label="Selo do produto"
-                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626]"
-              >
-                <option value="">Nenhum (Sem selo)</option>
-                <option value="Mais Vendido">Mais Vendido</option>
-                <option value="Artesanal">Artesanal</option>
-                <option value="Receita Tradicional">Receita Tradicional</option>
-                <option value="Reserva Especial">Reserva Especial</option>
-                <option value="Colonial Gaúcho">Colonial Gaúcho</option>
-                <option value="Edição Limitada">Edição Limitada</option>
-                <option value="Premiado">Premiado</option>
-                <option value="__custom__">+ Outro selo personalizado...</option>
-              </select>
+              <div id="form-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {[
+                  "Mais Vendido",
+                  "Artesanal",
+                  "Receita Tradicional",
+                  "Reserva Especial",
+                  "Colonial Gaúcho",
+                  "Edição Limitada",
+                  "Premiado",
+                  "Sabor Gaúcho",
+                  "Sem Açúcar",
+                  "Sem Glúten",
+                ].map((selo) => (
+                  <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-[#dc2626]/50 cursor-pointer text-xs font-medium text-slate-700 transition">
+                    <input
+                      type="checkbox"
+                      value={selo}
+                      class="form-badge-checkbox w-4 h-4 rounded text-[#dc2626] focus:ring-[#dc2626] bg-white border-slate-300 cursor-pointer"
+                    />
+                    <span class="truncate">{selo}</span>
+                  </label>
+                ))}
+              </div>
               <input
                 type="text"
-                id="form-product-badge-custom" aria-label="Selo personalizado"
-                placeholder="Digite o selo personalizado..."
-                class="hidden mt-2 w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626]"
+                id="form-product-badge-custom"
+                aria-label="Outros selos personalizados"
+                placeholder="Outros selos (opcional, separe por vírgula)..."
+                class="mt-2.5 w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626]"
               />
             </div>
 
-            <div class="flex items-center gap-3 pt-6">
+            <div class="flex items-center gap-3 pt-1">
               <input
                 type="checkbox"
                 id="form-product-featured"
@@ -678,6 +703,7 @@ import availableUploads from "../data/availableUploads.json";
         category_id?: string | null;
         ficha_tecnica?: string;
         observacoes?: string;
+        brand?: string;
         badge?: string;
         featured?: boolean;
       }
@@ -730,6 +756,7 @@ import availableUploads from "../data/availableUploads.json";
           description: String(item.description ?? ""),
           ficha_tecnica: String(item.ficha_tecnica ?? ""),
           observacoes: String(item.observacoes ?? ""),
+          brand: item.brand ? String(item.brand) : undefined,
           badge: item.badge ? String(item.badge) : undefined,
           featured: Boolean(item.featured),
         };
@@ -750,6 +777,7 @@ import availableUploads from "../data/availableUploads.json";
           description: item.description,
           ficha_tecnica: item.ficha_tecnica ?? "",
           observacoes: item.observacoes ?? "",
+          brand: item.brand ?? "",
           // string vazia limpa o selo no banco (o serviço converte para null)
           badge: item.badge ?? "",
           featured: Boolean(item.featured),
@@ -805,7 +833,10 @@ import availableUploads from "../data/availableUploads.json";
       const formDesc = document.getElementById("form-product-desc") as HTMLTextAreaElement;
       const formFicha = document.getElementById("form-product-ficha") as HTMLTextAreaElement;
       const formObs = document.getElementById("form-product-obs") as HTMLTextAreaElement;
-      const formBadge = document.getElementById("form-product-badge") as HTMLSelectElement;
+      const formBrand = document.getElementById("form-product-brand") as HTMLInputElement;
+      const brandsDatalist = document.getElementById("brands-datalist") as HTMLDataListElement | null;
+      const formBadgeCheckboxes = () =>
+        Array.from(document.querySelectorAll<HTMLInputElement>(".form-badge-checkbox"));
       const formBadgeCustom = document.getElementById("form-product-badge-custom") as HTMLInputElement;
       const formFeatured = document.getElementById("form-product-featured") as HTMLInputElement;
 
@@ -1511,9 +1542,23 @@ import availableUploads from "../data/availableUploads.json";
         }
       }
 
+      function populateBrandsDatalist() {
+        if (!brandsDatalist) return;
+        const brands = Array.from(
+          new Set(catalog.map((p) => (p.brand || "").trim()).filter(Boolean))
+        ).sort((a, b) => a.localeCompare(b, "pt-BR"));
+        brandsDatalist.innerHTML = brands
+          .map((b) => `<option value="${escapeHtml(b)}"></option>`)
+          .join("");
+      }
+
       function openModal(prod?: ProductItem) {
         if (!modal || !productForm) return;
         populateCategories();
+        populateBrandsDatalist();
+
+        const checkboxes = formBadgeCheckboxes();
+        const presetValues = new Set(checkboxes.map((cb) => cb.value.toLowerCase()));
 
         if (prod) {
           if (modalTitle) modalTitle.textContent = "Editar Produto Colonial";
@@ -1524,6 +1569,7 @@ import availableUploads from "../data/availableUploads.json";
           formDesc.value = prod.description || "";
           if (formFicha) formFicha.value = prod.ficha_tecnica || "";
           if (formObs) formObs.value = prod.observacoes || "";
+          if (formBrand) formBrand.value = prod.brand || "";
           formFeatured.checked = Boolean(prod.featured);
 
           if (adminCategoryTree.length > 0) {
@@ -1552,28 +1598,29 @@ import availableUploads from "../data/availableUploads.json";
             }
           }
 
-          const badgeVal = prod.badge || "";
-          const hasBadge = Array.from(formBadge.options).some((o) => o.value === badgeVal);
-          if (hasBadge) {
-            formBadge.value = badgeVal;
-            formBadgeCustom.classList.add("hidden");
-            formBadgeCustom.value = "";
-          } else {
-            formBadge.value = "__custom__";
-            formBadgeCustom.classList.remove("hidden");
-            formBadgeCustom.value = badgeVal;
-          }
+          const currentBadges = (prod.badge || "")
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const currentLower = new Set(currentBadges.map((s) => s.toLowerCase()));
+          checkboxes.forEach((cb) => {
+            cb.checked = currentLower.has(cb.value.toLowerCase());
+          });
+          const customOnes = currentBadges.filter((s) => !presetValues.has(s.toLowerCase()));
+          formBadgeCustom.value = customOnes.join(", ");
         } else {
           if (modalTitle) modalTitle.textContent = "Adicionar Novo Produto Colonial";
           productForm.reset();
           formId.value = "tche-" + Date.now();
           formPrice.value = "15.00";
           formImg.value = "";
+          if (formBrand) formBrand.value = "";
           if (formCat.options.length > 0) formCat.selectedIndex = 0;
           formCatCustom.classList.add("hidden");
           formCatCustom.value = "";
-          formBadge.value = "";
-          formBadgeCustom.classList.add("hidden");
+          checkboxes.forEach((cb) => {
+            cb.checked = false;
+          });
           formBadgeCustom.value = "";
         }
 
@@ -1597,16 +1644,6 @@ import availableUploads from "../data/availableUploads.json";
         } else {
           formCatCustom.classList.add("hidden");
           formCatCustom.value = "";
-        }
-      });
-
-      formBadge?.addEventListener("change", () => {
-        if (formBadge.value === "__custom__") {
-          formBadgeCustom.classList.remove("hidden");
-          formBadgeCustom.focus();
-        } else {
-          formBadgeCustom.classList.add("hidden");
-          formBadgeCustom.value = "";
         }
       });
 
@@ -1859,20 +1896,24 @@ import availableUploads from "../data/availableUploads.json";
         const description = formDesc.value.trim();
         const ficha_tecnica = formFicha?.value.trim() ?? "";
         const observacoes = formObs?.value.trim() ?? "";
+        const brand = formBrand?.value.trim() || undefined;
 
-        let badge: string | undefined = formBadge.value.trim();
-        if (badge === "__custom__") {
-          badge = formBadgeCustom.value.trim() || undefined;
-        } else if (!badge) {
-          badge = undefined;
-        }
+        const checkedBadges = formBadgeCheckboxes()
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.value.trim());
+        const customBadges = (formBadgeCustom?.value || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const allBadges = Array.from(new Set([...checkedBadges, ...customBadges]));
+        const badge: string | undefined = allBadges.length > 0 ? allBadges.join(", ") : undefined;
 
         const featured = formFeatured.checked;
         const existingIdx = catalog.findIndex((p) => p.id === id);
         const isEdit = existingIdx >= 0;
 
         const item: ProductItem = isEdit
-          ? { ...catalog[existingIdx], name, category, category_id, price, image, description, ficha_tecnica, observacoes, badge, featured }
+          ? { ...catalog[existingIdx], name, category, category_id, price, image, description, ficha_tecnica, observacoes, brand, badge, featured }
           : {
               id,
               name,
@@ -1886,7 +1927,8 @@ import availableUploads from "../data/availableUploads.json";
               description,
               ficha_tecnica,
               observacoes,
-              badge: badge || "Novo",
+              brand,
+              badge,
               featured,
             };
 
