@@ -6,7 +6,7 @@ interface Props {
 }
 
 const {
-  text = "Tradição & Sabor Colonial Gaúcho • Peça direto pelo WhatsApp",
+  text = "Tradição & Sabor Gaúcho • Peça direto pelo WhatsApp",
   ctaLabel = "Ver Catálogo",
   ctaHref = "/catalogo",
 } = Astro.props;
@@ -17,7 +17,7 @@ const {
     <span>{text}</span>
     {ctaLabel && (
       <a href={ctaHref}>
-        {ctaLabel}<span aria-hidden="true"> →</span>
+        {ctaLabel}
       </a>
     )}
   </div>
