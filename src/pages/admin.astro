@@ -509,6 +509,16 @@ import availableUploads from "../data/availableUploads.json";
                 placeholder="Outros selos (opcional, separe por vírgula)..."
                 class="mt-2.5 w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#dc2626]"
               />
+              <div id="primary-badge-container" class="hidden mt-2.5">
+                <label for="form-product-primary-badge" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  Selo Principal (exibido em destaque na foto)
+                </label>
+                <select
+                  id="form-product-primary-badge"
+                  aria-label="Selo principal exibido na foto"
+                  class="w-full bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:bg-white focus:border-[#dc2626]"
+                ></select>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-6 pt-1">
@@ -911,6 +921,41 @@ import availableUploads from "../data/availableUploads.json";
       const formBadgeCheckboxes = () =>
         Array.from(document.querySelectorAll<HTMLInputElement>(".form-badge-checkbox"));
       const formBadgeCustom = document.getElementById("form-product-badge-custom") as HTMLInputElement;
+      const primaryBadgeContainer = document.getElementById("primary-badge-container");
+      const formPrimaryBadge = document.getElementById("form-product-primary-badge") as HTMLSelectElement;
+
+      function getSelectedBadgesList(): string[] {
+        const checked = formBadgeCheckboxes()
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.value.trim());
+        const custom = (formBadgeCustom?.value || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        return Array.from(new Set([...checked, ...custom]));
+      }
+
+      function syncPrimaryBadgeOptions(preferred?: string) {
+        if (!primaryBadgeContainer || !formPrimaryBadge) return;
+        const selected = getSelectedBadgesList();
+        if (selected.length <= 1) {
+          primaryBadgeContainer.classList.add("hidden");
+          formPrimaryBadge.innerHTML = selected.length === 1
+            ? `<option value="${escapeHtml(selected[0])}">${escapeHtml(selected[0])}</option>`
+            : "";
+          return;
+        }
+        const prev = preferred ?? formPrimaryBadge.value;
+        primaryBadgeContainer.classList.remove("hidden");
+        formPrimaryBadge.innerHTML = selected
+          .map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`)
+          .join("");
+        const match = selected.find((s) => s.toLowerCase() === (prev || "").toLowerCase());
+        formPrimaryBadge.value = match || selected[0];
+      }
+
+      document.getElementById("form-badges-grid")?.addEventListener("change", () => syncPrimaryBadgeOptions());
+      formBadgeCustom?.addEventListener("input", () => syncPrimaryBadgeOptions());
       const formFeatured = document.getElementById("form-product-featured") as HTMLInputElement;
 
       const imgPreview = document.getElementById("form-image-preview") as HTMLImageElement;
@@ -1687,6 +1732,7 @@ import availableUploads from "../data/availableUploads.json";
           });
           const customOnes = currentBadges.filter((s) => !presetValues.has(s.toLowerCase()));
           formBadgeCustom.value = customOnes.join(", ");
+          syncPrimaryBadgeOptions(currentBadges[0]);
         } else {
           if (modalTitle) modalTitle.textContent = "Adicionar Novo Produto Colonial";
           productForm.reset();
@@ -1704,6 +1750,7 @@ import availableUploads from "../data/availableUploads.json";
             cb.checked = false;
           });
           formBadgeCustom.value = "";
+          syncPrimaryBadgeOptions("");
         }
 
         manualUrlContainer.classList.add("hidden");
@@ -2024,14 +2071,12 @@ import availableUploads from "../data/availableUploads.json";
         const observacoes = formObs?.value.trim() ?? "";
         const brand = formBrand?.value.trim() || undefined;
 
-        const checkedBadges = formBadgeCheckboxes()
-          .filter((cb) => cb.checked)
-          .map((cb) => cb.value.trim());
-        const customBadges = (formBadgeCustom?.value || "")
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const allBadges = Array.from(new Set([...checkedBadges, ...customBadges]));
+        const allBadges = getSelectedBadgesList();
+        const primary = formPrimaryBadge?.value?.trim();
+        if (primary && allBadges.includes(primary)) {
+          allBadges.splice(allBadges.indexOf(primary), 1);
+          allBadges.unshift(primary);
+        }
         const badge: string | undefined = allBadges.length > 0 ? allBadges.join(", ") : undefined;
 
         const featured = formFeatured.checked;
