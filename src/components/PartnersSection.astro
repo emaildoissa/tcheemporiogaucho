@@ -1,3 +1,26 @@
+---
+const partners = [
+  "Vilena",
+  "Castellamare",
+  "Zanotto",
+  "Santa Bárbara",
+  "Brehm",
+  "Casa Girelli",
+  "Della Famiglia",
+  "Foco Alternativo",
+  "Lüdke",
+  "Koldhe",
+  "Favo de Mel",
+  "Dom Olívio",
+  "San Diego",
+  "Três Forquilhas",
+  "Pérgola",
+  "Crochemore",
+  "Silber",
+  "Amebom",
+];
+---
+
 <section aria-labelledby="partner-title">
   <header data-mos="fade-up">
     <div>
@@ -7,14 +30,16 @@
     <span>Produtores Selecionados</span>
   </header>
 
-  <ul aria-label="Parceiros selecionados">
-    <li data-mos="fade-up">SÃO JOÃO</li>
-    <li data-mos="fade-up">AMEBOM</li>
-    <li data-mos="fade-up">CESCA</li>
-    <li data-mos="fade-up">SERRA GAÚCHA</li>
-    <li data-mos="fade-up">TAQUARI</li>
-    <li data-mos="fade-up">COLÔNIA</li>
-  </ul>
+  <div class="partners-carousel" aria-label="Parceiros selecionados">
+    <ul class="partners-track">
+      {partners.map((name) => (
+        <li>{name}</li>
+      ))}
+      {partners.map((name) => (
+        <li aria-hidden="true">{name}</li>
+      ))}
+    </ul>
+  </div>
 </section>
 
 <style>
@@ -55,34 +80,60 @@
     font-size: 10px;
     font-weight: 600;
   }
-  ul {
+  .partners-carousel {
     border: 1px solid var(--commerce-border);
     border-top: 0;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-radius: 0 0 12px 12px;
+    background: var(--commerce-surface);
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+  .partners-track {
+    display: flex;
+    width: max-content;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-radius: 0 0 12px 12px;
-    overflow: hidden;
-    display: grid;
+    animation: partners-scroll 42s linear infinite;
+  }
+  .partners-carousel:hover .partners-track {
+    animation-play-state: paused;
   }
   li {
     border-right: 1px solid var(--commerce-border);
-    min-height: 95px;
+    min-height: 88px;
+    padding: 0 32px;
     color: var(--commerce-muted);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
     place-items: center;
-    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    font-size: clamp(0.9rem, 1.3vw, 1.05rem);
     font-weight: 700;
     transition: background 0.2s, color 0.2s;
     display: grid;
-  }
-  li:last-child {
-    border-right: 0;
+    flex-shrink: 0;
   }
   li:hover {
     background: var(--commerce-surface-raised);
     color: var(--commerce-foreground);
+  }
+  @keyframes partners-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .partners-track {
+      animation: none;
+      overflow-x: auto;
+      width: 100%;
+    }
   }
   @media (width <= 600px) {
     header p {
@@ -92,16 +143,10 @@
       text-align: right;
       max-width: 80px;
     }
-    ul {
-      scroll-snap-type: x mandatory;
-      display: flex;
-      overflow-x: auto;
-    }
     li {
-      scroll-snap-align: start;
-      flex: none;
-      min-width: 42%;
-      min-height: 85px;
+      min-height: 76px;
+      padding: 0 22px;
+      font-size: 0.85rem;
     }
   }
 </style>
